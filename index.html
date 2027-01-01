@@ -1,236 +1,1307 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDY_X | Learn. Practise. Grow.</title>
 
-\<html lang="en">
-\<head>
-\<meta charset="UTF-8">
-\<meta name="viewport" content="width=device-width, initial-scale=1.0">
-\<title>STUDY_X | Learn. Practise. Grow.\</title>
-\<script src="[https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2](https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2)">\</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-\<style>
-\:root {
-&#x20; \--bg:#080d1b;
-&#x20; \--surface:#111a2e;
-&#x20; \--surface2:#18243b;
-&#x20; \--text:#f4f7ff;
-&#x20; \--muted:#9aa9c2;
-&#x20; \--accent:#718cff;
-&#x20; \--accent2:#a17bff;
-&#x20; \--border:#26344e;
-&#x20; \--shadow:0 15px 40px #0003;
+<style>
+:root {
+  --bg:#080e20;
+  --surface:#111b35;
+  --surface2:#1a2949;
+  --text:#f5f7ff;
+  --muted:#a9b6d0;
+  --accent:#648cff;
+  --accent2:#a47bff;
+  --border:#293b61;
+  --shadow:0 12px 35px #0004;
 }
-\*{box-sizing\:border-box;margin:0;padding:0}
-body{
-&#x20; font-family\:Inter,Segoe UI,Arial,sans-serif;
-&#x20; background\:var(--bg);color\:var(--text);
-&#x20; min-height:100vh;line-height:1.6;
-&#x20; transition\:background .25s,color .25s;
-}
-body.light{
-&#x20;\--bg:#f3f6fc;--surface:#fff;--surface2:#eaf0fa;
-&#x20;\--text:#17233b;--muted:#66738a;--accent:#4267e8;
-&#x20;\--accent2:#7856d9;--border:#dce4f1;--shadow:0 12px 35px #24395c12;
-}
-body.ocean{
-&#x20;\--bg:#071c2b;--surface:#0e2b40;--surface2:#153950;
-&#x20;\--text:#edfbff;--muted:#a5c8d8;--accent:#29c4db;
-&#x20;\--accent2:#3e91ed;--border:#24516a;
-}
-body.sunset{
-&#x20;\--bg:#211322;--surface:#351e36;--surface2:#482748;
-&#x20;\--text:#fff3f1;--muted:#d2b8c9;--accent:#ff936f;
-&#x20;\--accent2:#e66b9b;--border:#633c5b;
-}
-body.forest{
-&#x20;\--bg:#0b1c16;--surface:#142b20;--surface2:#1c3a2b;
-&#x20;\--text:#effff3;--muted:#b1cfba;--accent:#68d995;
-&#x20;\--accent2:#a2cf6c;--border:#31513d;
-}
-button,input,select{font\:inherit}
-button{cursor\:pointer}
-header{
-&#x20;position\:sticky;top:0;z-index:20;
-&#x20;background\:var(--surface);
-&#x20;border-bottom:1px solid var(--border);
-&#x20;padding:13px 4%;
-&#x20;display\:flex;align-items\:center;
-&#x20;justify-content\:space-between;gap:16px;
-&#x20;box-shadow:0 5px 20px #0002;
-}
-.logo{
-&#x20;font-size:27px;font-weight:900;letter-spacing:2px;
-&#x20;color\:var(--accent);
-}
-.logo span{color\:var(--text)}
-nav{display\:flex;gap:6px;flex-wrap\:wrap}
-nav button{
-&#x20;background\:transparent;color\:var(--muted);
-&#x20;border:0;padding:10px 12px;border-radius:9px;
-&#x20;font-weight:650;transition:.2s;
-}
-nav button\:hover{background\:var(--surface2);color\:var(--accent)}
-.menu-wrap{position\:relative}
-.menu-button{
-&#x20;background\:var(--surface2);color\:var(--text);
-&#x20;border:1px solid var(--border);border-radius:11px;
-&#x20;padding:8px 13px;font-size:23px;
-}
-.menu-panel{
-&#x20;display\:none;position\:absolute;right:0;top:52px;
-&#x20;width:210px;padding:17px;background\:var(--surface);
-&#x20;border:1px solid var(--border);border-radius:14px;
-&#x20;box-shadow\:var(--shadow);
-}
-.menu-panel.open{display\:block}
-.menu-panel button{
-&#x20;display\:block;width:100%;padding:10px;margin-top:7px;
-&#x20;border:1px solid var(--border);border-radius:8px;
-&#x20;background\:var(--surface2);color\:var(--text);text-align\:left;
-}
-.container{width\:min(1120px,92%);margin\:auto}
-.page{display\:none;min-height:75vh;padding:35px 0 65px}
-.page.active{display\:block}
-.hero{
-&#x20;position\:relative;overflow\:hidden;
-&#x20;padding:75px 35px;text-align\:center;
-&#x20;border:1px solid #8299ff35;border-radius:25px;
-&#x20;background\:linear-gradient(130deg,#172b58,#263b78 55%,#513c91);
-&#x20;box-shadow\:var(--shadow);
-}
-.hero\:before{
-&#x20;content:"";position\:absolute;width:300px;height:300px;
-&#x20;border-radius:50%;background:#9aabff18;
-&#x20;top:-180px;right:-60px;
-}
-.hero .eyebrow{
-&#x20;color:#c4d0ff;letter-spacing:3px;
-&#x20;font-size:12px;font-weight:800;
-}
-.hero h1{
-&#x20;font-size\:clamp(40px,7vw,75px);
-&#x20;line-height:1.1;margin:20px 0;
-&#x20;letter-spacing:-2px;
-}
-.hero p{max-width:620px;margin:0 auto 22px;color:#d8e0ff}
-.primary,.secondary,.back{
-&#x20;border:0;border-radius:10px;padding:12px 19px;
-&#x20;font-weight:750;transition:.2s;
-}
-.primary{background\:var(--accent);color\:white}
-.secondary{background:#ffffff18;color\:white;border:1px solid #ffffff40}
-.primary\:hover,.secondary\:hover{transform\:translateY(-2px);filter\:brightness(1.1)}
-.creator{margin-top:28px;font-size:13px;color:#d5ddff}
-.section-heading{margin:0 0 8px;font-size:29px}
-.muted{color\:var(--muted)}
-.grid{
-&#x20;display\:grid;grid-template-columns\:repeat(auto-fit,minmax(230px,1fr));
-&#x20;gap:18px;margin-top:23px;
-}
-.card{
-&#x20;background\:var(--surface);border:1px solid var(--border);
-&#x20;border-radius:17px;padding:23px;
-&#x20;box-shadow\:var(--shadow);
-}
-.subject-card{cursor\:pointer;transition:.22s}
-.subject-card\:hover{
-&#x20;transform\:translateY(-5px);border-color\:var(--accent);
-}
-.icon{
-&#x20;width:53px;height:53px;display\:grid;place-items\:center;
-&#x20;border-radius:14px;background\:var(--surface2);
-&#x20;font-size:27px;margin-bottom:15px;
-}
-.subject-card h3{font-size:19px;margin-bottom:5px}
-.subject-card p{font-size:14px}
-.resource-card{cursor\:pointer;transition:.2s}
-.resource-card\:hover{border-color\:var(--accent);transform\:translateY(-3px)}
-.resource-card h3{margin-bottom:7px}
-.back{
-&#x20;background\:var(--surface2);color\:var(--text);
-&#x20;border:1px solid var(--border);margin-bottom:22px;
-}
-input,select{
-&#x20;display\:block;width:100%;padding:13px;
-&#x20;margin:8px 0 15px;border-radius:10px;
-&#x20;border:1px solid var(--border);
-&#x20;background\:var(--bg);color\:var(--text);
-&#x20;outline\:none;
-}
-input\:focus,select\:focus{border-color\:var(--accent)}
-label{font-weight:700;font-size:14px}
-.resource-item{
-&#x20;display\:flex;align-items\:center;justify-content\:space-between;
-&#x20;flex-wrap\:wrap;gap:12px;margin-top:15px;
-&#x20;padding:15px;background\:var(--surface2);border-radius:10px;
-}
-.status{color\:var(--accent);margin-top:15px;font-weight:650}
-.hidden{display\:none!important}
-footer{
-&#x20;border-top:1px solid var(--border);
-&#x20;text-align\:center;padding:30px 15px;
-&#x20;color\:var(--muted);font-size:14px;
-}
-footer strong{color\:var(--accent)}
-.quiz-option{
-&#x20;display\:block;width:100%;text-align\:left;padding:13px;
-&#x20;margin:10px 0;border:1px solid var(--border);
-&#x20;border-radius:10px;background\:var(--surface2);color\:var(--text);
-}
-.quiz-option\:hover{border-color\:var(--accent)}
-@media(max-width:850px){
-&#x20;header{flex-wrap\:wrap}
-&#x20;nav{order:3;width:100%;overflow-x\:auto;flex-wrap\:nowrap}
-&#x20;nav button{white-space\:nowrap}
-&#x20;.hero{padding:50px 20px}
-}
-\</style>
 
-\</head>
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
-\<body>
-\<header>
-&#x20;\<div class="logo">STUDY\<span>\_X\</span>\</div>
-&#x20;\<nav>
-&#x20; \<button onclick="showPage('home')">Home\</button>
-&#x20; \<button onclick="showPage('subjects')">Subjects\</button>
-&#x20; \<button onclick="openLibrary('Notes')">Notes\</button>
-&#x20; \<button onclick="openLibrary('Lectures')">Lectures\</button>
-&#x20; \<button onclick="openLibrary('MCQ Test')">MCQ Tests\</button>
-&#x20; \<button onclick="showPage('quiz')">Quiz\</button>
-&#x20; \<button onclick="showPage('upload')">Upload\</button>
-&#x20; \<button onclick="showPage('about')">About\</button>
-&#x20;\</nav>
-&#x20;\<div class="menu-wrap">
-&#x20; \<button class="menu-button" onclick="toggleMenu()">☰\</button>
-&#x20; \<div class="menu-panel" id="settingsPanel">
-&#x20;  \<h3>Appearance\</h3>
-&#x20;  \<button onclick="setTheme('')">🌙 Midnight\</button>
-&#x20;  \<button onclick="setTheme('light')">☀️ Light\</button>
-&#x20;  \<button onclick="setTheme('ocean')">🌊 Ocean\</button>
-&#x20;  \<button onclick="setTheme('sunset')">🌅 Sunset\</button>
-&#x20;  \<button onclick="setTheme('forest')">🌿 Forest\</button>
-&#x20; \</div>
-&#x20;\</div>
-\</header>
+body {
+  font-family:Arial,Segoe UI,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.6;
+}
 
-\<main class="container">
+body.light {
+  --bg:#f2f5fc;
+  --surface:#ffffff;
+  --surface2:#e8eefb;
+  --text:#17233b;
+  --muted:#68758e;
+  --accent:#4169e8;
+  --accent2:#8055db;
+  --border:#d7e0f0;
+  --shadow:0 12px 35px #24395c15;
+}
 
-\<section class="page active" id="home">  \<div class="hero">   \<div class="eyebrow">YOUR LEARNING SPACE • CLASS X\</div>   \<h1>Learn smarter.\<br>Grow stronger.\</h1>   \<p>    Welcome to STUDY_X. Discover study materials, explore subjects,    practise questions and make every study session count.   \</p>   \<button class="primary" onclick="showPage('subjects')">Explore Subjects →\</button>   \<button class="secondary" onclick="openLibrary('All')">Study Resources\</button>   \<div class="creator">CREATED BY \<strong>OMKAR NEMANE\</strong>\</div>  \</div> \</section>
+body.ocean {
+  --bg:#061c2a;
+  --surface:#0d2b40;
+  --surface2:#17415a;
+  --text:#effcff;
+  --muted:#a6cbd8;
+  --accent:#29c4dc;
+  --accent2:#438fee;
+  --border:#24536b;
+}
 
-\<section class="page" id="subjects">  \<h2 class="section-heading">Explore Subjects\</h2>  \<p class="muted">Choose a subject to access its learning materials.\</p>  \<div class="grid">   \<div class="card subject-card" onclick="openSubject('Mathematics')">    \<div class="icon">➗\</div>\<h3>Mathematics\</h3>\<p class="muted">Concepts, formulas and practice.\</p>   \</div>   \<div class="card subject-card" onclick="openSubject('Science')">    \<div class="icon">🔬\</div>\<h3>Science\</h3>\<p class="muted">Physics, Chemistry and Biology.\</p>   \</div>   \<div class="card subject-card" onclick="openSubject('Social Science')">    \<div class="icon">🌍\</div>\<h3>Social Science\</h3>\<p class="muted">History, Geography, Civics and Economics.\</p>   \</div>   \<div class="card subject-card" onclick="openSubject('English')">    \<div class="icon">📘\</div>\<h3>English\</h3>\<p class="muted">Literature, grammar and writing.\</p>   \</div>   \<div class="card subject-card" onclick="openSubject('Hindi')">    \<div class="icon">अ\</div>\<h3>Hindi\</h3>\<p class="muted">पाठ, व्याकरण और लेखन अभ्यास।\</p>   \</div>   \<div class="card subject-card" onclick="openSubject('Marathi')">    \<div class="icon">मराठी\</div>\<h3>Marathi\</h3>\<p class="muted">पाठ, व्याकरण आणि लेखन सराव.\</p>   \</div>  \</div> \</section>
+body.sunset {
+  --bg:#211323;
+  --surface:#351e37;
+  --surface2:#492849;
+  --text:#fff4f4;
+  --muted:#d2b8ca;
+  --accent:#ff946f;
+  --accent2:#e66a9b;
+  --border:#67405f;
+}
 
-\<section class="page" id="library">  \<button class="back" onclick="showPage('subjects')">← Back\</button>  \<h2 class="section-heading" id="libraryHeading">Study Resources\</h2>  \<p class="muted">Find the material you need.\</p>  \<input id="searchInput" placeholder="Search materials..." oninput="renderLibrary()">  \<select id="libraryType" onchange="renderLibrary()">   \<option value="All">All categories\</option>   \<option value="Notes">Notes\</option>   \<option value="Lectures">Lectures\</option>   \<option value="MCQ Test">MCQ Tests\</option>  \</select>  \<div class="grid" id="materialsList">\</div>  \<p class="status" id="libraryStatus">\</p> \</section>
+body.forest {
+  --bg:#0b1d16;
+  --surface:#142d21;
+  --surface2:#1d402d;
+  --text:#f0fff3;
+  --muted:#b2cfba;
+  --accent:#68d995;
+  --accent2:#a4d36d;
+  --border:#315440;
+}
 
-\<section class="page" id="quiz">  \<h2 class="section-heading">Knowledge Check\</h2>  \<div class="card">   \<p class="muted" id="quizProgress">\</p>   \<h3 id="quizQuestion">\</h3>   \<div id="quizOptions">\</div>   \<p id="quizFeedback">\</p>   \<button class="primary hidden" id="nextQuestion" onclick="nextQuizQuestion()">Next →\</button>   \<button class="primary hidden" id="restartQuiz" onclick="startQuiz()">Restart Quiz\</button>  \</div> \</section>
+button,input,select {
+  font:inherit;
+}
 
-\<section class="page" id="upload">  \<h2 class="section-heading">Admin Upload Centre\</h2>  \<p class="muted">Sign in to publish learning materials.\</p>  \<div class="card" id="loginBox">   \<h3>Administrator Login\</h3>   \<label>Email\</label>\<input type="email" id="adminEmail">   \<label>Password\</label>\<input type="password" id="adminPassword">   \<button class="primary" onclick="adminLogin()">Login\</button>  \</div>  \<div class="card hidden" id="uploadBox">   \<h3>Publish Study Material\</h3>   \<p id="adminWelcome" class="muted">\</p>   \<label>Title\</label>\<input id="materialTitle" placeholder="Enter material title">   \<label>Subject\</label>   \<select id="materialSubject">    \<option>Mathematics\</option>\<option>Science\</option>    \<option>Social Science\</option>\<option>English\</option>    \<option>Hindi\</option>\<option>Marathi\</option>   \</select>   \<label>Category\</label>   \<select id="materialType">    \<option>Notes\</option>\<option>Lectures\</option>\<option>MCQ Test\</option>   \</select>   \<label>PDF File\</label>   \<input type="file" id="pdfFile" accept=".pdf,application/pdf">   \<button class="primary" id="uploadButton" onclick="uploadPDF()">Upload PDF\</button>   \<button class="back" onclick="adminLogout()">Logout\</button>  \</div>  \<p class="status" id="status">\</p> \</section>
+button {
+  cursor:pointer;
+}
 
-\<section class="page" id="about">  \<div class="card">   \<h2 class="section-heading">About STUDY_X\</h2>   \<p class="muted">    STUDY_X is an educational platform created to organise    school learning resources and make learning easier.   \</p>   \<br>\<h3>Our Purpose\</h3>   \<p class="muted">Learn every day. Practise regularly. Grow with knowledge.\</p>   \<br>\<h3>Website Creator\</h3>   \<p>\<strong>OMKAR NEMANE\</strong>\</p>  \</div> \</section>
+/* HEADER */
 
-\</main>
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
 
-\<footer>  \<strong>STUDY_X\</strong>\<br>  Learn. Practise. Grow.\<br>  Created by \<strong>OMKAR NEMANE\</strong>\<br>  © 2027 STUDY_X. All rights reserved. \</footer>
+.header-top {
+  min-height:75px;
+  padding:12px 4%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
 
-\<script> const SUPABASE_URL="[https://qcujscovpxdundkenwej.supabase.co](https://qcujscovpxdundkenwej.supabase.co)"; const SUPABASE_KEY="sb_publishable_M9W9eNYTcsT7lmL_IFiidA_fh1IIMMr"; const BUCKET="studyx-pdfs"; const ADMIN_UID="a92ff5a0-9d8c-41f8-94ef-258c49979928"; const db=window\.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);  let allMaterials=[]; let currentSubject="All";  function showPage(id){  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));  document.getElementById(id).classList.add("active");  document.getElementById("settingsPanel").classList.remove("open");  if(id==="library")fetchMaterials();  if(id==="upload")updateLoginView();  window\.scrollTo({top:0,behavior:"smooth"}); } function toggleMenu(){  document.getElementById("settingsPanel").classList.toggle("open"); } document.addEventListener("click",e=>{  if(!e.target.closest(".menu-wrap"))  document.getElementById("settingsPanel").classList.remove("open"); }); function setTheme(theme){  document.body.className=theme;  localStorage.setItem("studyx-theme",theme);  document.getElementById("settingsPanel").classList.remove("open"); } setTheme(localStorage.getItem("studyx-theme")||"");  function openSubject(subject){  currentSubject=subject;  document.getElementById("libraryHeading").textContent=subject;  document.getElementById("libraryType").value="All";  document.getElementById("searchInput").value="";  showPage("library"); } function openLibrary(type){  currentSubject="All";  document.getElementById("libraryHeading").textContent=  type==="All"?"All Study Resources"\:type;  document.getElementById("libraryType").value=type;  document.getElementById("searchInput").value="";  showPage("library"); }  async function fetchMaterials(){  const status=document.getElementById("libraryStatus");  status.textContent="Loading materials...";  const {data,error}=await db.from("study_materials")  .select("id,title,subject,file_path,material_type,created_at")  .order("created_at",{ascending\:false});  if(error){status.textContent="Error: "+error.message;return;}  allMaterials=data||[];  renderLibrary(); } function renderLibrary(){  const list=document.getElementById("materialsList");  const search=document.getElementById("searchInput").value.toLowerCase();  const type=document.getElementById("libraryType").value;  list.innerHTML="";  const filtered=allMaterials.filter(x=>  (currentSubject==="All"||x.subject===currentSubject)&&  (type==="All"||x.material_type===type)&&  (x.title.toLowerCase().includes(search)||x.subject.toLowerCase().includes(search))  );  document.getElementById("libraryStatus").textContent=filtered.length+" material(s) found.";  if(!filtered.length){  list.innerHTML='\<div class="card">\<h3>No materials available\</h3>\<p class="muted">Check back after materials are uploaded.\</p>\</div>';  return;  }  filtered.forEach(item=>{  const card=document.createElement("div");  card.className="card";  const title=document.createElement("h3");  title.textContent="📄 "+item.title;  const details=document.createElement("p");  details.className="muted";  details.textContent=item.subject+" • "+(item.material_type||"Notes");  const button=document.createElement("button");  button.className="primary";  button.textContent="Open PDF";  button.onclick=()=>openPDF(item.file_path);  card.append(title,details,button);  list.appendChild(card);  }); } async function openPDF(path){  const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,3600);  if(error){alert("Could not open PDF: "+error.message);return;}  window\.open(data.signedUrl,"\_blank"); }  async function adminLogin(){  const email=document.getElementById("adminEmail").value.trim();  const password=document.getElementById("adminPassword").value;  const status=document.getElementById("status");  if(!email||!password){status.textContent="Enter email and password.";return;}  status.textContent="Signing in...";  const {data,error}=await db.auth.signInWithPassword({email,password});  if(error){status.textContent=error.message;return;}  if(data.user.id!==ADMIN_UID){  await db.auth.signOut();  status.textContent="This account is not authorised.";  return;  }  status.textContent="Login successful.";  updateLoginView(); } async function updateLoginView(){  const {data}=await db.auth.getSession();  const user=data.session?.user;  const isAdmin=!!user&&user.id===ADMIN_UID;  document.getElementById("loginBox").classList.toggle("hidden",isAdmin);  document.getElementById("uploadBox").classList.toggle("hidden",!isAdmin);  if(isAdmin)document.getElementById("adminWelcome").textContent="Administrator: "+user.email; } async function adminLogout(){  await db.auth.signOut();  document.getElementById("status").textContent="Logged out.";  document.getElementById("adminPassword").value="";  updateLoginView(); } db.auth.onAuthStateChange(()=>updateLoginView());  async function uploadPDF(){  const status=document.getElementById("status");  const button=document.getElementById("uploadButton");  const title=document.getElementById("materialTitle").value.trim();  const subject=document.getElementById("materialSubject").value;  const materialType=document.getElementById("materialType").value;  const file=document.getElementById("pdfFile").files[0];  const {data\:auth}=await db.auth.getSession();  const user=auth.session?.user;  if(!user||user.id!==ADMIN_UID){status.textContent="Admin login required.";return;}  if(!title||!file){status.textContent="Enter a title and select a PDF.";return;}  if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){  status.textContent="Only PDF files are allowed.";return;  }  if(file.size>50\*1024\*1024){status.textContent="PDF exceeds 50 MB.";return;}  button.disabled=true;  status.textContent="Uploading PDF...";  const safe=file.name.replace(/[^a-zA-Z0-9.\_-]/g,"\_");  const path=user.id+"/"+Date.now()+"\_"+safe;  const {error\:uploadError}=await db.storage.from(BUCKET).upload(path,file,{contentType:"application/pdf"});  if(uploadError){status.textContent="Upload failed: "+uploadError.message;button.disabled=false;return;}  const {error\:insertError}=await db.from("study_materials").insert([{  title,subject,file_path\:path,material_type\:materialType  }]);  if(insertError){  status.textContent="PDF uploaded, but saving its details failed: "+insertError.message;  button.disabled=false;return;  }  status.textContent="PDF uploaded successfully!";  document.getElementById("materialTitle").value="";  document.getElementById("pdfFile").value="";  button.disabled=false;  await fetchMaterials(); }  const questions=[  {q:"Which of these is a prime number?",o:["21","17","27","33"],a:1},  {q:"What is 5 squared?",o:["10","15","20","25"],a:3},  {q:"Which gas do plants absorb?",o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],a:2},  {q:"What is the capital of India?",o:["Mumbai","New Delhi","Pune","Kolkata"],a:1},  {q:"How many sides does a hexagon have?",o:["5","6","7","8"],a:1} ]; let qi=0,score=0,answered=false; function startQuiz(){qi=0;score=0;showPage("quiz");displayQuestion();} function displayQuestion(){  answered=false;  const q=questions[qi];  document.getElementById("quizProgress").textContent="Question "+(qi+1)+" of "+questions.length;  document.getElementById("quizQuestion").textContent=q.q;  document.getElementById("quizFeedback").textContent="";  document.getElementById("nextQuestion").classList.add("hidden");  document.getElementById("restartQuiz").classList.add("hidden");  const box=document.getElementById("quizOptions");  box.innerHTML="";  q.o.forEach((option,index)=>{  const b=document.createElement("button");  b.className="quiz-option";b.textContent=option;  b.onclick=()=>checkAnswer(index);  box.appendChild(b);  }); } function checkAnswer(index){  if(answered)return;  answered=true;  const q=questions[qi];  if(index===q.a){score++;document.getElementById("quizFeedback").textContent="Correct! ✓";}  else document.getElementById("quizFeedback").textContent="Correct answer: "+q.o[q.a];  document.querySelectorAll(".quiz-option").forEach(b=>b.disabled=true);  document.getElementById("nextQuestion").classList.remove("hidden"); } function nextQuizQuestion(){  qi++;  if(qi\<questions.length){displayQuestion();return;}  document.getElementById("quizProgress").textContent="Quiz completed";  document.getElementById("quizQuestion").textContent="Your score: "+score+" / "+questions.length;  document.getElementById("quizOptions").innerHTML="";  document.getElementById("quizFeedback").textContent="Keep learning and improving!";  document.getElementById("nextQuestion").classList.add("hidden");  document.getElementById("restartQuiz").classList.remove("hidden"); }  fetchMaterials(); updateLoginView(); \</script>
+.logo {
+  font-size:29px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--accent);
+  white-space:nowrap;
+}
 
-\</body> \</html>
+.logo span {
+  color:var(--text);
+}
+
+.menu-wrap {
+  position:relative;
+}
+
+.menu-button {
+  background:var(--surface2);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:9px 15px;
+  font-size:23px;
+}
+
+.menu-panel {
+  display:none;
+  position:absolute;
+  right:0;
+  top:52px;
+  width:210px;
+  padding:15px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+}
+
+.menu-panel.open {
+  display:block;
+}
+
+.menu-panel button {
+  display:block;
+  width:100%;
+  padding:11px;
+  margin-top:8px;
+  text-align:left;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--surface2);
+  color:var(--text);
+}
+
+/* LARGE SCROLLABLE NAVIGATION */
+
+.nav-container {
+  padding:12px 3%;
+  border-top:1px solid var(--border);
+  overflow-x:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--accent) var(--surface);
+}
+
+nav {
+  display:flex;
+  gap:12px;
+  width:max-content;
+  min-width:100%;
+}
+
+nav button {
+  padding:14px 25px;
+  min-height:52px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--surface2);
+  color:var(--muted);
+  font-size:15px;
+  font-weight:750;
+  white-space:nowrap;
+  transition:.2s;
+}
+
+nav button:hover,
+nav button.active {
+  background:linear-gradient(120deg,var(--accent),var(--accent2));
+  color:white;
+  border-color:transparent;
+  transform:translateY(-2px);
+}
+
+/* MAIN LAYOUT */
+
+.container {
+  width:min(1150px,92%);
+  margin:auto;
+}
+
+.page {
+  display:none;
+  min-height:75vh;
+  padding:40px 0 70px;
+}
+
+.page.active {
+  display:block;
+}
+
+/* HOME BANNER */
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:100px 30px;
+  border-radius:28px;
+  border:1px solid #819cff55;
+  background:
+    radial-gradient(circle at 85% 15%,#a47bff55,transparent 30%),
+    linear-gradient(125deg,#10275a,#244a9a 55%,#583a94);
+  box-shadow:0 20px 55px #0005;
+}
+
+.hero:before {
+  content:"";
+  position:absolute;
+  width:320px;
+  height:320px;
+  border:1px solid #ffffff20;
+  border-radius:50%;
+  top:-180px;
+  left:-100px;
+}
+
+.hero .eyebrow {
+  color:#d5ddff;
+  letter-spacing:4px;
+  font-size:13px;
+  font-weight:800;
+}
+
+.hero h1 {
+  font-size:clamp(43px,7vw,78px);
+  line-height:1.1;
+  margin:24px 0;
+  letter-spacing:-2px;
+}
+
+.hero p {
+  max-width:650px;
+  margin:0 auto 30px;
+  color:#e0e7ff;
+  font-size:17px;
+}
+
+.creator {
+  margin-top:38px;
+  color:#e0e7ff;
+  font-size:14px;
+  letter-spacing:1px;
+}
+
+.creator strong {
+  color:white;
+}
+
+/* BUTTONS */
+
+.primary,
+.secondary,
+.back {
+  padding:13px 21px;
+  border-radius:11px;
+  font-weight:750;
+  border:0;
+  transition:.2s;
+}
+
+.primary {
+  background:var(--accent);
+  color:white;
+}
+
+.secondary {
+  background:#ffffff18;
+  color:white;
+  border:1px solid #ffffff55;
+}
+
+.primary:hover,
+.secondary:hover {
+  transform:translateY(-3px);
+  filter:brightness(1.1);
+}
+
+.back {
+  background:var(--surface2);
+  color:var(--text);
+  border:1px solid var(--border);
+  margin-bottom:22px;
+}
+
+/* SECTIONS AND CARDS */
+
+.section-heading {
+  font-size:32px;
+  margin-bottom:8px;
+}
+
+.muted {
+  color:var(--muted);
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+  margin-top:25px;
+}
+
+.card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:25px;
+  box-shadow:var(--shadow);
+}
+
+.subject-card {
+  cursor:pointer;
+  transition:.25s;
+}
+
+.subject-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--accent);
+}
+
+.icon {
+  width:58px;
+  height:58px;
+  display:grid;
+  place-items:center;
+  background:var(--surface2);
+  border-radius:15px;
+  font-size:27px;
+  margin-bottom:15px;
+}
+
+.subject-card h3 {
+  font-size:20px;
+  margin-bottom:6px;
+}
+
+/* INPUTS */
+
+input,select {
+  display:block;
+  width:100%;
+  padding:14px;
+  margin:9px 0 17px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--bg);
+  color:var(--text);
+  outline:none;
+}
+
+input:focus,select:focus {
+  border-color:var(--accent);
+}
+
+label {
+  font-weight:750;
+  font-size:14px;
+}
+
+/* MATERIALS */
+
+.material-card {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.material-card .primary {
+  align-self:flex-start;
+}
+
+.status {
+  margin-top:18px;
+  color:var(--accent);
+  font-weight:700;
+}
+
+.hidden {
+  display:none !important;
+}
+
+/* QUIZ */
+
+.quiz-option {
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:14px;
+  margin:11px 0;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--surface2);
+  color:var(--text);
+}
+
+.quiz-option:hover {
+  border-color:var(--accent);
+}
+
+footer {
+  text-align:center;
+  padding:35px 15px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:14px;
+}
+
+footer strong {
+  color:var(--accent);
+}
+
+@media(max-width:650px) {
+  .header-top {
+    min-height:65px;
+  }
+
+  .logo {
+    font-size:24px;
+  }
+
+  nav button {
+    padding:12px 18px;
+    min-height:48px;
+  }
+
+  .hero {
+    padding:65px 20px;
+  }
+
+  .hero p {
+    font-size:15px;
+  }
+
+  .page {
+    padding-top:25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="header-top">
+    <div class="logo">STUDY<span>_X</span></div>
+
+    <div class="menu-wrap">
+      <button class="menu-button" onclick="toggleMenu()">☰</button>
+
+      <div class="menu-panel" id="settingsPanel">
+        <h3>Choose Theme</h3>
+        <button onclick="setTheme('')">🌙 Midnight</button>
+        <button onclick="setTheme('light')">☀️ Light</button>
+        <button onclick="setTheme('ocean')">🌊 Ocean</button>
+        <button onclick="setTheme('sunset')">🌅 Sunset</button>
+        <button onclick="setTheme('forest')">🌿 Forest</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-container">
+    <nav>
+      <button class="active" data-page="home" onclick="showPage('home',this)">⌂ Home</button>
+      <button data-page="subjects" onclick="showPage('subjects',this)">📚 Subjects</button>
+      <button data-page="library" onclick="openLibrary('Notes',this)">📝 Notes</button>
+      <button data-page="library" onclick="openLibrary('Lectures',this)">🎥 Lectures</button>
+      <button data-page="library" onclick="openLibrary('MCQ Test',this)">📋 MCQ Tests</button>
+      <button data-page="quiz" onclick="showPage('quiz',this)">🧠 Quiz</button>
+      <button data-page="upload" onclick="showPage('upload',this)">⬆ Upload</button>
+      <button data-page="about" onclick="showPage('about',this)">ⓘ About</button>
+    </nav>
+  </div>
+
+</header>
+
+<main class="container">
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+  <div class="hero">
+
+    <div class="eyebrow">YOUR LEARNING SPACE • CLASS X</div>
+
+    <h1>Learn Smarter.<br>Grow Stronger.</h1>
+
+    <p>
+      Welcome to STUDY_X — your learning destination.
+      Explore subjects, access notes, study lectures
+      and practise questions in one place.
+    </p>
+
+    <button class="primary" onclick="showPage('subjects')">
+      Explore Subjects →
+    </button>
+
+    <button class="secondary" onclick="openLibrary('All')">
+      Study Materials
+    </button>
+
+    <div class="creator">
+      CREATED BY <strong>OMKAR NEMANE</strong>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SUBJECTS -->
+
+<section class="page" id="subjects">
+
+  <h2 class="section-heading">Explore Subjects</h2>
+  <p class="muted">Select a subject to find its study materials.</p>
+
+  <div class="grid">
+
+    <div class="card subject-card" onclick="openSubject('Mathematics')">
+      <div class="icon">➗</div>
+      <h3>Mathematics</h3>
+      <p class="muted">Formulas, concepts and practice.</p>
+    </div>
+
+    <div class="card subject-card" onclick="openSubject('Science')">
+      <div class="icon">🔬</div>
+      <h3>Science</h3>
+      <p class="muted">Physics, Chemistry and Biology.</p>
+    </div>
+
+    <div class="card subject-card" onclick="openSubject('Social Science')">
+      <div class="icon">🌍</div>
+      <h3>Social Science</h3>
+      <p class="muted">History, Geography, Civics and Economics.</p>
+    </div>
+
+    <div class="card subject-card" onclick="openSubject('English')">
+      <div class="icon">📘</div>
+      <h3>English</h3>
+      <p class="muted">Literature, grammar and writing.</p>
+    </div>
+
+    <div class="card subject-card" onclick="openSubject('Hindi')">
+      <div class="icon">अ</div>
+      <h3>Hindi</h3>
+      <p class="muted">पाठ, व्याकरण और लेखन अभ्यास।</p>
+    </div>
+
+    <div class="card subject-card" onclick="openSubject('Marathi')">
+      <div class="icon">मराठी</div>
+      <h3>Marathi</h3>
+      <p class="muted">पाठ, व्याकरण आणि लेखन सराव.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- NOTES / LECTURES / MCQ LIBRARY -->
+
+<section class="page" id="library">
+
+  <button class="back" onclick="showPage('subjects')">← Back</button>
+
+  <h2 class="section-heading" id="libraryHeading">Study Materials</h2>
+  <p class="muted">Search and access your learning resources.</p>
+
+  <input
+    id="searchInput"
+    placeholder="🔍 Search materials..."
+    oninput="renderLibrary()"
+  >
+
+  <select id="libraryType" onchange="renderLibrary()">
+    <option value="All">All Categories</option>
+    <option value="Notes">Notes</option>
+    <option value="Lectures">Lectures</option>
+    <option value="MCQ Test">MCQ Tests</option>
+  </select>
+
+  <div class="grid" id="materialsList"></div>
+
+  <p class="status" id="libraryStatus"></p>
+
+</section>
+
+<!-- QUIZ -->
+
+<section class="page" id="quiz">
+
+  <h2 class="section-heading">Knowledge Check</h2>
+  <p class="muted">Test your knowledge with a quick quiz.</p>
+
+  <div class="card" style="margin-top:22px">
+
+    <p class="muted" id="quizProgress"></p>
+
+    <h3 id="quizQuestion"></h3>
+
+    <div id="quizOptions"></div>
+
+    <p id="quizFeedback"></p>
+
+    <button class="primary hidden" id="nextQuestion" onclick="nextQuizQuestion()">
+      Next →
+    </button>
+
+    <button class="primary hidden" id="restartQuiz" onclick="startQuiz()">
+      Restart Quiz
+    </button>
+
+    <button class="primary" id="startQuizButton" onclick="startQuiz()">
+      Start Quiz
+    </button>
+
+  </div>
+
+</section>
+
+<!-- UPLOAD -->
+
+<section class="page" id="upload">
+
+  <h2 class="section-heading">Admin Upload Centre</h2>
+
+  <p class="muted">Administrator access for publishing study materials.</p>
+
+  <div class="card" id="loginBox" style="margin-top:22px">
+
+    <h3>Administrator Login</h3>
+
+    <label>Email</label>
+    <input type="email" id="adminEmail" placeholder="Admin email">
+
+    <label>Password</label>
+    <input type="password" id="adminPassword" placeholder="Password">
+
+    <button class="primary" onclick="adminLogin()">Login</button>
+
+  </div>
+
+  <div class="card hidden" id="uploadBox" style="margin-top:22px">
+
+    <h3>Publish Study Material</h3>
+
+    <p class="muted" id="adminWelcome"></p>
+
+    <br>
+
+    <label>Material Title</label>
+    <input id="materialTitle" placeholder="Enter material title">
+
+    <label>Subject</label>
+    <select id="materialSubject">
+      <option>Mathematics</option>
+      <option>Science</option>
+      <option>Social Science</option>
+      <option>English</option>
+      <option>Hindi</option>
+      <option>Marathi</option>
+    </select>
+
+    <label>Category</label>
+    <select id="materialType">
+      <option>Notes</option>
+      <option>Lectures</option>
+      <option>MCQ Test</option>
+    </select>
+
+    <label>Select PDF</label>
+    <input type="file" id="pdfFile" accept=".pdf,application/pdf">
+
+    <button class="primary" id="uploadButton" onclick="uploadPDF()">
+      Upload PDF
+    </button>
+
+    <button class="back" onclick="adminLogout()">Logout</button>
+
+  </div>
+
+  <p class="status" id="status"></p>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="page" id="about">
+
+  <div class="card">
+
+    <h2 class="section-heading">About STUDY_X</h2>
+
+    <p class="muted">
+      STUDY_X is an educational platform designed to organise
+      school learning resources and make studying easier.
+    </p>
+
+    <br>
+
+    <h3>Our Purpose</h3>
+
+    <p class="muted">
+      Learn every day. Practise regularly. Grow with knowledge.
+    </p>
+
+    <br>
+
+    <h3>Website Creator</h3>
+
+    <p><strong>OMKAR NEMANE</strong></p>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  <strong>STUDY_X</strong><br>
+  Learn. Practise. Grow.<br>
+  Created by <strong>OMKAR NEMANE</strong><br>
+  © 2027 STUDY_X. All rights reserved.
+
+</footer>
+
+<script>
+
+/* SUPABASE SETTINGS */
+
+const SUPABASE_URL =
+"https://qcujscovpxdundkenwej.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_M9W9eNYTcsT7lmL_IFiidA_fh1IIMMr";
+
+const BUCKET = "studyx-pdfs";
+
+const ADMIN_UID =
+"a92ff5a0-9d8c-41f8-94ef-258c49979928";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let allMaterials = [];
+let currentSubject = "All";
+
+/* NAVIGATION */
+
+function showPage(id,button) {
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if(button) {
+    button.classList.add("active");
+  } else {
+    const matching = document.querySelector(
+      'nav button[data-page="' + id + '"]'
+    );
+    if(matching) matching.classList.add("active");
+  }
+
+  document.getElementById("settingsPanel").classList.remove("open");
+
+  if(id === "library") fetchMaterials();
+  if(id === "upload") updateLoginView();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* MENU AND THEMES */
+
+function toggleMenu() {
+  document.getElementById("settingsPanel").classList.toggle("open");
+}
+
+document.addEventListener("click",event => {
+  if(!event.target.closest(".menu-wrap")) {
+    document.getElementById("settingsPanel").classList.remove("open");
+  }
+});
+
+function setTheme(theme) {
+  document.body.className = theme;
+  localStorage.setItem("studyx-theme",theme);
+  document.getElementById("settingsPanel").classList.remove("open");
+}
+
+setTheme(localStorage.getItem("studyx-theme") || "");
+
+/* SUBJECTS */
+
+function openSubject(subject) {
+
+  currentSubject = subject;
+
+  document.getElementById("libraryHeading").textContent = subject;
+  document.getElementById("libraryType").value = "All";
+  document.getElementById("searchInput").value = "";
+
+  showPage("library");
+
+}
+
+/* LIBRARY */
+
+function openLibrary(type,button) {
+
+  currentSubject = "All";
+
+  document.getElementById("libraryHeading").textContent =
+    type === "All" ? "All Study Materials" : type;
+
+  document.getElementById("libraryType").value = type;
+  document.getElementById("searchInput").value = "";
+
+  showPage("library",button);
+
+}
+
+async function fetchMaterials() {
+
+  const status = document.getElementById("libraryStatus");
+
+  status.textContent = "Loading materials...";
+
+  const {data,error} = await db
+    .from("study_materials")
+    .select("id,title,subject,file_path,material_type,created_at")
+    .order("created_at",{ascending:false});
+
+  if(error) {
+    status.textContent = "Error: " + error.message;
+    return;
+  }
+
+  allMaterials = data || [];
+
+  renderLibrary();
+
+}
+
+function renderLibrary() {
+
+  const list = document.getElementById("materialsList");
+
+  const search = document
+    .getElementById("searchInput")
+    .value.toLowerCase();
+
+  const type = document.getElementById("libraryType").value;
+
+  list.innerHTML = "";
+
+  const filtered = allMaterials.filter(item => {
+
+    const subjectMatch =
+      currentSubject === "All" ||
+      item.subject === currentSubject;
+
+    const typeMatch =
+      type === "All" ||
+      item.material_type === type;
+
+    const searchMatch =
+      item.title.toLowerCase().includes(search) ||
+      item.subject.toLowerCase().includes(search);
+
+    return subjectMatch && typeMatch && searchMatch;
+
+  });
+
+  document.getElementById("libraryStatus").textContent =
+    filtered.length + " material(s) found.";
+
+  if(filtered.length === 0) {
+
+    list.innerHTML = `
+      <div class="card">
+        <h3>No materials available</h3>
+        <p class="muted">
+          Study materials will appear here after they are uploaded.
+        </p>
+      </div>
+    `;
+
+    return;
+  }
+
+  filtered.forEach(item => {
+
+    const card = document.createElement("div");
+    card.className = "card material-card";
+
+    const title = document.createElement("h3");
+    title.textContent = "📄 " + item.title;
+
+    const details = document.createElement("p");
+    details.className = "muted";
+    details.textContent =
+      item.subject + " • " + (item.material_type || "Notes");
+
+    const button = document.createElement("button");
+    button.className = "primary";
+    button.textContent = "Open PDF";
+
+    button.onclick = () => openPDF(item.file_path);
+
+    card.append(title,details,button);
+
+    list.appendChild(card);
+
+  });
+
+}
+
+async function openPDF(path) {
+
+  const {data,error} = await db.storage
+    .from(BUCKET)
+    .createSignedUrl(path,3600);
+
+  if(error) {
+    alert("Could not open PDF: " + error.message);
+    return;
+  }
+
+  window.open(data.signedUrl,"_blank");
+
+}
+
+/* ADMIN LOGIN */
+
+async function adminLogin() {
+
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+
+  const status = document.getElementById("status");
+
+  if(!email || !password) {
+    status.textContent = "Enter email and password.";
+    return;
+  }
+
+  status.textContent = "Signing in...";
+
+  const {data,error} = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if(error) {
+    status.textContent = error.message;
+    return;
+  }
+
+  if(data.user.id !== ADMIN_UID) {
+
+    await db.auth.signOut();
+
+    status.textContent = "This account is not authorised.";
+
+    return;
+  }
+
+  status.textContent = "Login successful.";
+
+  updateLoginView();
+
+}
+
+async function updateLoginView() {
+
+  const {data} = await db.auth.getSession();
+
+  const user = data.session?.user;
+
+  const isAdmin = !!user && user.id === ADMIN_UID;
+
+  document.getElementById("loginBox")
+    .classList.toggle("hidden",isAdmin);
+
+  document.getElementById("uploadBox")
+    .classList.toggle("hidden",!isAdmin);
+
+  if(isAdmin) {
+    document.getElementById("adminWelcome").textContent =
+      "Administrator: " + user.email;
+  }
+
+}
+
+async function adminLogout() {
+
+  await db.auth.signOut();
+
+  document.getElementById("status").textContent = "Logged out.";
+
+  document.getElementById("adminPassword").value = "";
+
+  updateLoginView();
+
+}
+
+db.auth.onAuthStateChange(() => {
+  updateLoginView();
+});
+
+/* PDF UPLOAD */
+
+async function uploadPDF() {
+
+  const status = document.getElementById("status");
+
+  const button = document.getElementById("uploadButton");
+
+  const title =
+    document.getElementById("materialTitle").value.trim();
+
+  const subject =
+    document.getElementById("materialSubject").value;
+
+  const materialType =
+    document.getElementById("materialType").value;
+
+  const file =
+    document.getElementById("pdfFile").files[0];
+
+  const {data:auth} = await db.auth.getSession();
+
+  const user = auth.session?.user;
+
+  if(!user || user.id !== ADMIN_UID) {
+    status.textContent = "Admin login required.";
+    return;
+  }
+
+  if(!title || !file) {
+    status.textContent = "Enter a title and select a PDF.";
+    return;
+  }
+
+  if(
+    file.type !== "application/pdf" &&
+    !file.name.toLowerCase().endsWith(".pdf")
+  ) {
+    status.textContent = "Only PDF files are allowed.";
+    return;
+  }
+
+  if(file.size > 50 * 1024 * 1024) {
+    status.textContent = "PDF exceeds 50 MB.";
+    return;
+  }
+
+  button.disabled = true;
+
+  status.textContent = "Uploading PDF...";
+
+  const safe = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+
+  const path =
+    user.id + "/" + Date.now() + "_" + safe;
+
+  const {error:uploadError} = await db.storage
+    .from(BUCKET)
+    .upload(path,file,{
+      contentType:"application/pdf"
+    });
+
+  if(uploadError) {
+
+    status.textContent = "Upload failed: " + uploadError.message;
+
+    button.disabled = false;
+
+    return;
+  }
+
+  const {error:insertError} = await db
+    .from("study_materials")
+    .insert([{
+      title,
+      subject,
+      file_path:path,
+      material_type:materialType
+    }]);
+
+  if(insertError) {
+
+    status.textContent =
+      "PDF uploaded, but saving details failed: " +
+      insertError.message;
+
+    button.disabled = false;
+
+    return;
+  }
+
+  status.textContent = "PDF uploaded successfully!";
+
+  document.getElementById("materialTitle").value = "";
+  document.getElementById("pdfFile").value = "";
+
+  button.disabled = false;
+
+  await fetchMaterials();
+
+}
+
+/* QUIZ */
+
+const questions = [
+
+  {
+    q:"Which of these is a prime number?",
+    o:["21","17","27","33"],
+    a:1
+  },
+
+  {
+    q:"What is 5 squared?",
+    o:["10","15","20","25"],
+    a:3
+  },
+
+  {
+    q:"Which gas do plants absorb?",
+    o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],
+    a:2
+  },
+
+  {
+    q:"What is the capital of India?",
+    o:["Mumbai","New Delhi","Pune","Kolkata"],
+    a:1
+  },
+
+  {
+    q:"How many sides does a hexagon have?",
+    o:["5","6","7","8"],
+    a:1
+  }
+
+];
+
+let qi = 0;
+let score = 0;
+let answered = false;
+
+function startQuiz() {
+
+  qi = 0;
+  score = 0;
+
+  document.getElementById("startQuizButton")
+    .classList.add("hidden");
+
+  showPage("quiz");
+
+  displayQuestion();
+
+}
+
+function displayQuestion() {
+
+  answered = false;
+
+  const q = questions[qi];
+
+  document.getElementById("quizProgress").textContent =
+    "Question " + (qi + 1) + " of " + questions.length;
+
+  document.getElementById("quizQuestion").textContent = q.q;
+
+  document.getElementById("quizFeedback").textContent = "";
+
+  document.getElementById("nextQuestion").classList.add("hidden");
+
+  document.getElementById("restartQuiz").classList.add("hidden");
+
+  const box = document.getElementById("quizOptions");
+
+  box.innerHTML = "";
+
+  q.o.forEach((option,index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "quiz-option";
+
+    button.textContent = option;
+
+    button.onclick = () => checkAnswer(index);
+
+    box.appendChild(button);
+
+  });
+
+}
+
+function checkAnswer(index) {
+
+  if(answered) return;
+
+  answered = true;
+
+  const q = questions[qi];
+
+  if(index === q.a) {
+
+    score++;
+
+    document.getElementById("quizFeedback").textContent =
+      "Correct! ✓";
+
+  } else {
+
+    document.getElementById("quizFeedback").textContent =
+      "Correct answer: " + q.o[q.a];
+
+  }
+
+  document.querySelectorAll(".quiz-option").forEach(button => {
+    button.disabled = true;
+  });
+
+  document.getElementById("nextQuestion")
+    .classList.remove("hidden");
+
+}
+
+function nextQuizQuestion() {
+
+  qi++;
+
+  if(qi < questions.length) {
+    displayQuestion();
+    return;
+  }
+
+  document.getElementById("quizProgress").textContent =
+    "Quiz completed";
+
+  document.getElementById("quizQuestion").textContent =
+    "Your score: " + score + " / " + questions.length;
+
+  document.getElementById("quizOptions").innerHTML = "";
+
+  document.getElementById("quizFeedback").textContent =
+    "Keep learning and improving!";
+
+  document.getElementById("nextQuestion").classList.add("hidden");
+
+  document.getElementById("restartQuiz").classList.remove("hidden");
+
+}
+
+/* INITIAL LOAD */
+
+fetchMaterials();
+updateLoginView();
+
+</script>
+
+</body>
+</html>
