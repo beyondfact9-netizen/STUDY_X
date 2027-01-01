@@ -167,7 +167,21 @@ footer strong { color:var(--accent); }
     <div class="card"><div class="icon">मराठी</div><h3>मराठी</h3><p>पाठ, व्याकरण आणि लेखन सराव.</p></div>
   </div>
 </section>
+<section id="subjectPage" class="hidden">
 
+  <button onclick="closeSubject()">← Back to Subjects</button>
+
+  <div class="tag">STUDY_X SUBJECT LIBRARY</div>
+
+  <h2 id="subjectHeading"></h2>
+
+  <p>Study materials for this subject.</p>
+
+  <div id="subjectPdfList">
+    <p class="small">Loading...</p>
+  </div>
+
+</section>
 <section id="resources">
   <div class="tag">LEARN AND REVISE</div>
   <h2>Study Resources</h2>
@@ -455,7 +469,88 @@ async function loadPDFs() {
     list.appendChild(row);
   });
 }
+async function openSubject(subjectName) {
 
+  document.getElementById("subjectHeading").textContent = subjectName;
+
+  document.getElementById("subjectPage").classList.remove("hidden");
+
+  document.getElementById("subjectPage").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  const list = document.getElementById("subjectPdfList");
+
+  list.innerHTML = "<p>Loading PDFs...</p>";
+
+  const { data, error } = await supabaseClient
+    .from("study_materials")
+    .select("id,title,subject,file_path,created_at")
+    .eq("subject", subjectName)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.innerHTML = "<p>Could not load PDFs.</p>";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "<p>No PDFs uploaded for this subject yet.</p>";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  data.forEach(item => {
+
+    const row = document.createElement("div");
+    row.className = "file-item";
+
+    const details = document.createElement("div");
+
+    const heading = document.createElement("strong");
+    heading.textContent = item.title;
+
+    const subject = document.createElement("div");
+    subject.className = "small";
+    subject.textContent = item.subject;
+
+    details.append(heading, subject);
+
+    const view = document.createElement("button");
+    view.textContent = "View / Download";
+
+    view.onclick = async () => {
+
+      const { data: urlData, error: urlError } =
+        await supabaseClient.storage
+          .from(BUCKET)
+          .createSignedUrl(item.file_path, 3600);
+
+      if (urlError) {
+        alert("Could not open PDF: " + urlError.message);
+        return;
+      }
+
+      window.open(urlData.signedUrl, "_blank", "noopener");
+    };
+
+    row.append(details, view);
+    list.appendChild(row);
+
+  });
+
+}
+
+function closeSubject() {
+
+  document.getElementById("subjectPage").classList.add("hidden");
+
+  document.getElementById("subjects").scrollIntoView({
+    behavior: "smooth"
+  });
+
+}
 supabaseClient.auth.onAuthStateChange(() => {
   updateLoginView();
 });
