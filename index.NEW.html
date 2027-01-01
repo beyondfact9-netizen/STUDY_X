@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>STUDY_X | Learn. Practise. Grow.</title>
+<style>
+:root{--bg:#0b1220;--surface:#121d30;--surface2:#192840;--text:#edf4ff;--muted:#a8b7cc;--primary:#56a8ff;--accent:#9b8cff;--border:#293b55;--shadow:0 16px 40px #0003}
+[data-theme="light"]{--bg:#f3f7fc;--surface:#fff;--surface2:#eaf1fb;--text:#182338;--muted:#607089;--primary:#1769d2;--accent:#7755d9;--border:#d9e3f0;--shadow:0 14px 35px #1e3c6417}
+[data-theme="ocean"]{--bg:#071f2b;--surface:#0d3040;--surface2:#144254;--text:#e7fbff;--muted:#a6cbd5;--primary:#36d6c5;--accent:#62aaff;--border:#245568;--shadow:0 16px 40px #0003}
+[data-theme="sunset"]{--bg:#241523;--surface:#382039;--surface2:#4a2a3c;--text:#fff0e9;--muted:#d7b8ba;--primary:#ff9875;--accent:#ffc45e;--border:#654052;--shadow:0 16px 40px #0004}
+[data-theme="forest"]{--bg:#101f19;--surface:#1b3026;--surface2:#254332;--text:#effff3;--muted:#b4cbbb;--primary:#73d69a;--accent:#d1c66c;--border:#345442;--shadow:0 16px 40px #0003}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6;transition:.25s}
+.container{width:min(1160px,92%);margin:auto}header{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--border)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:1.55rem;font-weight:900;letter-spacing:1px}.brand span{color:var(--primary)}
+.navlinks{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.navlinks a{color:var(--muted);text-decoration:none}.navlinks a:hover{color:var(--primary)}
+.theme-wrap{display:flex;align-items:center;gap:8px}.theme-wrap label{font-size:.85rem;color:var(--muted)}
+select,input,button{font:inherit}select,input{background:var(--surface2);color:var(--text);border:1px solid var(--border);padding:10px;border-radius:10px}
+.menu-btn{display:none;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:8px 12px}
+.hero{padding:70px 0 55px;background:radial-gradient(ellipse at 80% 10%,#56a8ff22,transparent 42%)}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:40px}.eyebrow{color:var(--primary);font-weight:700;letter-spacing:2px;font-size:.8rem}
+h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.05;margin:15px 0}.gradient{background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:620px;color:var(--muted);font-size:1.08rem}.hero-card,.card,.panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}
+.hero-card{padding:25px}.hero-card .big{font-size:3.4rem;font-weight:900;color:var(--primary);line-height:1.2}.hero-card p,.card p{color:var(--muted)}
+.btn{display:inline-block;background:var(--primary);color:#071321;padding:11px 18px;border-radius:11px;font-weight:800;margin:10px 8px 0 0;border:0;cursor:pointer;text-decoration:none}.btn.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+section{padding:45px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.section-head h2{font-size:2rem;margin:0}.section-head p,.small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);border-color:var(--primary)}.icon{font-size:2rem}.card h3{margin:10px 0 5px}.tag{display:inline-block;color:var(--primary);background:var(--surface2);padding:4px 9px;border-radius:20px;font-size:.78rem;font-weight:700}
+.panel{padding:24px}.searchbar{display:flex;gap:10px;max-width:600px}.searchbar input{flex:1;min-width:0}.resource-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}.resource{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px}.hidden{display:none!important}
+.upload-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-weight:700}.field input,.field select{width:100%}
+.dropzone{border:2px dashed var(--primary);border-radius:15px;padding:28px;text-align:center;background:var(--surface2);cursor:pointer}.dropzone.drag{outline:3px solid var(--accent)}.dropzone p{color:var(--muted);margin:5px}
+.upload-note{font-size:.88rem;color:var(--muted)}.uploaded-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;margin-top:10px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--border);padding:28px 0;background:var(--surface)}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.creator{color:var(--primary);font-weight:800}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:var(--surface);padding:18px 4%;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu-btn{display:block}.theme-wrap label{display:none}}
+@media(max-width:560px){.grid,.resource-list,.upload-form{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{padding:48px 0 30px}.section-head{display:block}.theme-wrap select{max-width:125px}}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+<a class="brand" href="#home">STUDY<span>_X</span></a>
+<nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#subjects">Subjects</a><a href="#resources">Resources</a><a href="#upload">Upload</a><a href="#quiz">Quiz</a><a href="#about">About</a></nav>
+<div class="theme-wrap"><label for="themePicker">THEME</label><select id="themePicker" aria-label="Choose theme"><option value="dark">🌙 Midnight</option><option value="light">☀️ Light</option><option value="ocean">🌊 Ocean</option><option value="sunset">🌅 Sunset</option><option value="forest">🌿 Forest</option></select><button class="menu-btn" id="menuBtn">☰</button></div>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="container hero-grid"><div>
+<span class="eyebrow">YOUR LEARNING SPACE • CLASS 10</span><h1>Learn smarter.<br><span class="gradient">Grow stronger.</span></h1>
+<p>Welcome to STUDY_X — a learning space for notes, practice, revision and educational resources. Build your understanding one topic at a time.</p>
+<a class="btn" href="#subjects">Explore Subjects →</a><a class="btn secondary" href="#resources">Study Resources</a>
+<p class="creator">Created by OMKAR NEMANE</p>
+</div><div class="hero-card"><div class="big">10<sup>th</sup></div><h2>Your Class. Your Goals.</h2><p>Organise your study journey with subject-wise learning sections and quick revision tools.</p><span class="tag">STUDY_X • LEARN EVERY DAY</span></div></div></section>
+
+<section id="subjects"><div class="container"><div class="section-head"><div><h2>Explore Subjects</h2><p>Choose a subject to begin learning.</p></div><span class="tag">CLASS X</span></div>
+<div class="grid">
+<article class="card"><div class="icon">➗</div><h3>Mathematics</h3><p>Concepts, formulas, examples and practice.</p><span class="tag">MATHS</span></article>
+<article class="card"><div class="icon">🔬</div><h3>Science</h3><p>Physics, Chemistry and Biology revision.</p><span class="tag">SCIENCE</span></article>
+<article class="card"><div class="icon">🌍</div><h3>Social Science</h3><p>History, Geography, Civics and Economics.</p><span class="tag">SST</span></article>
+<article class="card"><div class="icon">📘</div><h3>English</h3><p>Literature, grammar and writing skills.</p><span class="tag">ENGLISH</span></article>
+<article class="card"><div class="icon">अ</div><h3>हिंदी</h3><p>पाठ, व्याकरण और लेखन अभ्यास।</p><span class="tag">HINDI</span></article>
+<article class="card"><div class="icon">मराठी</div><h3>मराठी</h3><p>पाठ, व्याकरण आणि लेखन सराव.</p><span class="tag">MARATHI</span></article>
+</div></div></section>
+
+<section id="resources"><div class="container"><div class="section-head"><div><h2>Study Resources</h2><p>Search the resource categories.</p></div></div>
+<div class="panel"><div class="searchbar"><input id="searchInput" type="search" placeholder="Search notes, lectures, tests..."><button class="btn" id="searchBtn">Search</button></div>
+<div class="resource-list" id="resourceList">
+<div class="resource" data-search="notes chapter summaries"><b>📄 Notes</b><div class="small">Chapter-wise notes and summaries</div></div>
+<div class="resource" data-search="lectures videos lessons"><b>▶️ Lectures</b><div class="small">Video lessons and explanations</div></div>
+<div class="resource" data-search="tests mcq quiz practice"><b>📝 Tests & MCQs</b><div class="small">Practice questions and quizzes</div></div>
+<div class="resource" data-search="revision formulas important questions"><b>⚡ Quick Revision</b><div class="small">Formulas and important points</div></div>
+</div><p class="small" id="searchMessage" aria-live="polite"></p></div></div></section>
+
+<section id="upload"><div class="container"><div class="section-head"><div><h2>📤 Upload Study Content</h2><p>Select a subject and choose a file from your computer.</p></div></div>
+<div class="panel">
+<form id="uploadForm" class="upload-form">
+<div class="field"><label for="contentTitle">Content title</label><input id="contentTitle" type="text" placeholder="e.g. Nationalism notes" required></div>
+<div class="field"><label for="contentSubject">Subject</label><select id="contentSubject" required><option value="">Choose subject</option><option>Mathematics</option><option>Science</option><option>Social Science</option><option>English</option><option>Hindi</option><option>Marathi</option></select></div>
+<div class="field full"><label>Choose your file</label><label class="dropzone" id="dropzone" for="fileInput"><strong>📁 Click to choose or drag a file here</strong><p>PDF, DOC, DOCX, PPT, PPTX, JPG, PNG, MP4</p><span id="fileName" class="small">No file selected</span></label><input id="fileInput" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.mp4" required hidden></div>
+<div class="field full"><button class="btn" type="submit">Add to this browser's list</button><p class="upload-note">Demo note: this page can select and list files locally, but it does not send them to a server. To share uploads with friends or keep them online, connect a secure backend and file storage.</p></div>
+</form>
+<h3>Selected study materials</h3><div id="uploadedList" class="small">No files added yet.</div>
+</div></div></section>
+
+<section id="quiz"><div class="container"><div class="section-head"><div><h2>Quick Knowledge Check</h2><p>Try this sample question.</p></div></div><div class="panel">
+<h3>Which of these is a prime number?</h3><div id="quizOptions"><button class="btn secondary" data-answer="wrong">21</button><button class="btn secondary" data-answer="correct">17</button><button class="btn secondary" data-answer="wrong">27</button><button class="btn secondary" data-answer="wrong">33</button></div><p id="quizResult" class="creator" aria-live="polite"></p>
+</div></div></section>
+<section id="about"><div class="container"><div class="panel"><span class="eyebrow">ABOUT STUDY_X</span><h2>A focused space for learning.</h2><p class="small">STUDY_X is an educational website concept made to keep school learning resources organised and easy to explore.</p><p class="creator">Created by OMKAR NEMANE</p></div></div></section>
+</main>
+<footer><div class="container footer-row"><div><div class="brand">STUDY<span>_X</span></div><div class="small">Learn. Practise. Grow.</div></div><div class="creator">Created by OMKAR NEMANE</div><div class="small">© <span id="year"></span> STUDY_X. All rights reserved.</div></div></footer>
+<script>
+const picker=document.getElementById('themePicker');
+function applyTheme(theme){document.documentElement.dataset.theme=theme;picker.value=theme;localStorage.setItem('studyx-theme',theme)}
+applyTheme(localStorage.getItem('studyx-theme')||'dark');
+picker.addEventListener('change',e=>applyTheme(e.target.value));
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));
+document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+function searchResources(){const q=document.getElementById('searchInput').value.trim().toLowerCase();let count=0;document.querySelectorAll('.resource').forEach(item=>{const show=!q||item.innerText.toLowerCase().includes(q)||item.dataset.search.includes(q);item.classList.toggle('hidden',!show);if(show)count++});document.getElementById('searchMessage').textContent=count?`${count} section(s) found.`:'No matching section found.'}
+document.getElementById('searchBtn').addEventListener('click',searchResources);
+document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')searchResources()});
+document.querySelectorAll('#quizOptions button').forEach(b=>b.addEventListener('click',()=>document.getElementById('quizResult').textContent=b.dataset.answer==='correct'?'Correct! 17 has exactly two factors: 1 and 17.':'Try again. A prime number has exactly two factors.'));
+const fileInput=document.getElementById('fileInput'),dropzone=document.getElementById('dropzone');
+fileInput.addEventListener('change',()=>document.getElementById('fileName').textContent=fileInput.files[0]?.name||'No file selected');
+['dragenter','dragover'].forEach(type=>dropzone.addEventListener(type,e=>{e.preventDefault();dropzone.classList.add('drag')}));
+['dragleave','drop'].forEach(type=>dropzone.addEventListener(type,e=>{e.preventDefault();dropzone.classList.remove('drag')}));
+dropzone.addEventListener('drop',e=>{if(e.dataTransfer.files.length){fileInput.files=e.dataTransfer.files;document.getElementById('fileName').textContent=fileInput.files[0].name}});
+document.getElementById('uploadForm').addEventListener('submit',e=>{
+ e.preventDefault();const file=fileInput.files[0],title=document.getElementById('contentTitle').value.trim(),subject=document.getElementById('contentSubject').value;
+ if(!file)return;const row=document.createElement('div');row.className='uploaded-item';
+ const info=document.createElement('span');info.textContent=`📎 ${title} — ${subject} — ${file.name}`;
+ const download=document.createElement('a');download.className='btn secondary';download.textContent='Open file';download.href=URL.createObjectURL(file);download.target='_blank';download.rel='noopener';
+ row.append(info,download);const list=document.getElementById('uploadedList');if(list.textContent==='No files added yet.')list.textContent='';list.appendChild(row);
+ e.target.reset();document.getElementById('fileName').textContent='No file selected';
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
