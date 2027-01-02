@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1021,4 +1020,244 @@ async function toggleMic() {
       !micOn
     );
 
-    mic
+    micOn = !micOn;
+
+    $("micButton").textContent =
+      micOn
+        ? "🎙️ Microphone ON"
+        : "🎙️ Microphone OFF";
+
+  } catch(error) {
+
+    roomStatus(error.message);
+
+  }
+
+}
+
+
+/* =====================================
+   11. END LIVE CLASS
+===================================== */
+
+async function endClass() {
+
+  if (!room || !isTeacher) return;
+
+  $("endButton").disabled = true;
+
+  try {
+
+    await room.localParticipant.setScreenShareEnabled(false);
+
+    await room.localParticipant.setMicrophoneEnabled(false);
+
+  } catch(error) {
+
+    console.warn(error);
+
+  }
+
+  intentionalDisconnect = true;
+
+  await room.disconnect();
+
+  room = null;
+
+  screenOn = false;
+
+  micOn = false;
+
+  $("startButton").disabled = false;
+
+  $("screenButton").disabled = true;
+
+  $("micButton").disabled = true;
+
+  $("endButton").disabled = true;
+
+  $("screenButton").textContent = "🖥️ Share Screen";
+
+  $("micButton").textContent = "🎙️ Microphone";
+
+  $("classVideo").style.display = "none";
+
+  $("placeholder").classList.remove("hidden");
+
+  setBadge("● CLASS ENDED","#ff6478");
+
+  roomStatus("You ended the live class.");
+
+  intentionalDisconnect = false;
+
+}
+
+
+/* =====================================
+   12. CLASSROOM CHAT
+===================================== */
+
+function addMessage(name,message) {
+
+  const div = document.createElement("div");
+
+  div.className = "message";
+
+  const strong = document.createElement("strong");
+
+  strong.textContent = name + ": ";
+
+  const span = document.createElement("span");
+
+  span.textContent = message;
+
+  div.append(strong,span);
+
+  $("chatMessages").appendChild(div);
+
+  $("chatMessages").scrollTop =
+    $("chatMessages").scrollHeight;
+
+}
+
+
+async function sendMessage() {
+
+  if (!room || !room.localParticipant) {
+
+    roomStatus("Connect to the classroom first.");
+
+    return;
+
+  }
+
+  const input = $("chatInput");
+
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  const name = String(
+    currentUser.user_metadata?.display_name ||
+    currentUser.email.split("@")[0]
+  ).slice(0,60);
+
+  const payload = new TextEncoder().encode(
+
+    JSON.stringify({
+
+      type:"chat",
+
+      name:name,
+
+      message:message.slice(0,500)
+
+    })
+
+  );
+
+  try {
+
+    await room.localParticipant.publishData(
+      payload,
+      {reliable:true}
+    );
+
+    addMessage("You",message);
+
+    input.value = "";
+
+  } catch(error) {
+
+    roomStatus("Message could not be sent.");
+
+  }
+
+}
+
+
+/* =====================================
+   13. LOGOUT
+===================================== */
+
+async function logout() {
+
+  try {
+
+    if (room) {
+
+      await room.disconnect();
+
+      room = null;
+
+    }
+
+    await db.auth.signOut();
+
+    location.reload();
+
+  } catch(error) {
+
+    status("Logout error: " + error.message);
+
+  }
+
+}
+
+
+/* =====================================
+   14. ENTER KEY CHAT
+===================================== */
+
+$("chatInput").addEventListener("keydown",event => {
+
+  if (event.key === "Enter") {
+
+    sendMessage();
+
+  }
+
+});
+
+
+/* =====================================
+   15. AUTHENTICATION LISTENER
+===================================== */
+
+db.auth.onAuthStateChange((event,session) => {
+
+  if (event === "SIGNED_OUT") {
+
+    currentUser = null;
+
+    if (room) {
+
+      room.disconnect();
+
+      room = null;
+
+    }
+
+    $("loginCard").classList.remove("hidden");
+
+    $("classCard").classList.add("hidden");
+
+    $("chatCard").classList.add("hidden");
+
+    setBadge("● CLASS OFFLINE","#ff6478");
+
+  }
+
+});
+
+
+/* =====================================
+   16. START APPLICATION
+===================================== */
+
+initialise();
+
+</script>
+
+</body>
+</html>
