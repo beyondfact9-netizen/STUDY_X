@@ -4,123 +4,402 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1b">
-<title>STUDY_X | Learn Smarter. Grow Stronger.</title>
+
+<title>STUDY_X | Learn Smarter</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{
- --bg:#080d1b;--text:#f5f7ff;--muted:#a6b0c7;
- --glass:rgba(255,255,255,.075);--border:rgba(255,255,255,.14);
- --accent:#8b9cff;--accent2:#b18cff;
- --shadow:0 18px 55px rgba(0,0,0,.22)
+:root {
+  --bg:#080d1b;
+  --text:#f5f7ff;
+  --muted:#a6b0c7;
+  --glass:rgba(255,255,255,.075);
+  --border:rgba(255,255,255,.14);
+  --accent:#8b9cff;
+  --accent2:#b18cff;
+  --shadow:0 18px 55px rgba(0,0,0,.22);
 }
-body.light{--bg:#eaf0fa;--text:#172033;--muted:#667085;--glass:rgba(255,255,255,.55);--border:rgba(255,255,255,.75);--accent:#596ee8;--accent2:#9b68e8}
-body.ocean{--bg:#061c2a;--text:#edfbff;--muted:#a0c7d7;--glass:rgba(100,210,255,.09);--border:rgba(100,210,255,.2);--accent:#45c8ed;--accent2:#548bff}
-body.sunset{--bg:#26111c;--text:#fff3f0;--muted:#d9b6b4;--glass:rgba(255,150,120,.09);--border:rgba(255,190,160,.2);--accent:#ff956f;--accent2:#e66bc1}
-body.forest{--bg:#0b1c17;--text:#effff5;--muted:#a6c6b2;--glass:rgba(100,220,150,.08);--border:rgba(120,230,170,.18);--accent:#60d69b;--accent2:#a3cf73}
 
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- min-height:100vh;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- background:radial-gradient(circle at 15% 10%,rgba(100,110,255,.18),transparent 35%),
- radial-gradient(circle at 85% 80%,rgba(170,90,255,.12),transparent 35%),var(--bg);
- color:var(--text);transition:.3s
+body.light {
+  --bg:#eaf0fa;
+  --text:#172033;
+  --muted:#667085;
+  --glass:rgba(255,255,255,.55);
+  --border:rgba(255,255,255,.75);
+  --accent:#596ee8;
+  --accent2:#9b68e8;
 }
-button,input,select{font:inherit}
-button{cursor:pointer;transition:.2s}
-button:hover{transform:translateY(-2px)}
-.glass{
- background:var(--glass);border:1px solid var(--border);
- backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
- box-shadow:var(--shadow)
-}
-header{
- position:sticky;top:10px;z-index:100;width:min(1200px,94%);
- margin:12px auto;padding:13px 20px;border-radius:22px;
- display:flex;align-items:center;justify-content:space-between
-}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--accent)}
-.primary,.secondary,.menu-btn{
- border:0;border-radius:13px;padding:11px 17px;font-weight:700
-}
-.primary,.menu-btn{color:white;background:linear-gradient(135deg,var(--accent),var(--accent2))}
-.secondary{background:var(--glass);border:1px solid var(--border);color:var(--text)}
-.nav{
- width:min(1200px,94%);margin:15px auto;padding:10px;border-radius:20px;
- display:flex;gap:8px;overflow-x:auto
-}
-.nav button{
- white-space:nowrap;border:1px solid transparent;border-radius:13px;
- background:transparent;color:var(--muted);padding:11px 16px;font-weight:650
-}
-.nav button.active,.nav button:hover{color:var(--text);background:var(--glass);border-color:var(--border)}
-main{width:min(1200px,94%);margin:25px auto 60px}
-.page{display:none;animation:appear .3s ease}
-.page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-.hero{
- min-height:360px;border-radius:30px;padding:50px;display:flex;
- flex-direction:column;justify-content:center;
- background:linear-gradient(120deg,rgba(100,120,255,.2),rgba(170,100,255,.12)),var(--glass);
- border:1px solid var(--border);backdrop-filter:blur(25px)
-}
-.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:18px}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.08;letter-spacing:-2px}
-h2{font-size:30px;margin-bottom:15px}
-h3{margin-bottom:10px}
-p{color:var(--muted);line-height:1.7}
-.hero p{max-width:600px;margin:20px 0;font-size:17px}
-.hero-actions,.row{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
-.creator{margin-top:25px;font-size:12px;letter-spacing:2px;font-weight:800;color:var(--accent)}
-.section-heading{margin:25px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
-.card{padding:23px;border-radius:22px;transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:var(--accent)}
-.card-icon{font-size:30px;margin-bottom:17px}
-.card button{margin-top:17px}
-.field{
- width:100%;border:1px solid var(--border);background:var(--glass);
- color:var(--text);padding:13px 15px;border-radius:13px;outline:none;margin:7px 0
-}
-.field option{color:#172033}
-.form-box{max-width:700px;padding:25px;border-radius:23px;margin-top:20px}
-.row>*{flex:1}
-.empty{padding:25px;text-align:center;border-radius:18px;color:var(--muted)}
-.menu-panel{
- display:none;position:absolute;right:0;top:65px;width:250px;padding:18px;border-radius:20px
-}
-.menu-panel.open{display:block}
-.menu-panel button{display:block;width:100%;margin:7px 0;text-align:left}
-footer{width:min(1200px,94%);margin:30px auto;padding:28px;border-radius:22px;text-align:center}
-a{color:var(--accent);text-decoration:none}
-.status{margin-top:12px;color:var(--muted);font-size:13px}
-.quiz-option{
- display:block;width:100%;text-align:left;padding:14px;margin:9px 0;
- border-radius:13px;background:var(--glass);border:1px solid var(--border);color:var(--text)
-}
-.quiz-option.selected{border:2px solid var(--accent);background:rgba(130,145,255,.16)}
-.quiz-option.correct{border:2px solid #39c98a}
-.quiz-option.wrong{border:2px solid #ff6577}
-.quiz-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0}
-.progress{height:8px;background:var(--glass);border-radius:20px;overflow:hidden;margin:15px 0}
-.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.score-number{font-size:48px;font-weight:900;color:var(--accent);margin:15px 0}
-.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:20px 0}
-.score-box{padding:17px;border-radius:16px;text-align:center}
-.score-box strong{display:block;font-size:25px;margin-top:7px}
-.review-item{padding:17px;border-radius:16px;margin:12px 0}
-.review-item p{margin-top:7px}
-.hidden{display:none!important}
-footer .creator{margin-top:12px}
 
-@media(max-width:600px){
- .hero{padding:30px 22px;min-height:320px}
- h1{letter-spacing:-1px}
- header{padding:12px}
- .logo{font-size:19px}
- .nav{margin-top:10px}
+body.ocean {
+  --bg:#061c2a;
+  --text:#edfbff;
+  --muted:#a0c7d7;
+  --glass:rgba(100,210,255,.09);
+  --border:rgba(100,210,255,.2);
+  --accent:#45c8ed;
+  --accent2:#548bff;
+}
+
+body.sunset {
+  --bg:#26111c;
+  --text:#fff3f0;
+  --muted:#d9b6b4;
+  --glass:rgba(255,150,120,.09);
+  --border:rgba(255,190,160,.2);
+  --accent:#ff956f;
+  --accent2:#e66bc1;
+}
+
+body.forest {
+  --bg:#0b1c17;
+  --text:#effff5;
+  --muted:#a6c6b2;
+  --glass:rgba(100,220,150,.08);
+  --border:rgba(120,230,170,.18);
+  --accent:#60d69b;
+  --accent2:#a3cf73;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  min-height:100vh;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(100,110,255,.18),transparent 35%),
+    radial-gradient(circle at 85% 80%,rgba(170,90,255,.12),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  transition:background .35s,color .35s;
+}
+
+button,input,select {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.glass {
+  background:var(--glass);
+  border:1px solid var(--border);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  box-shadow:var(--shadow);
+}
+
+header {
+  position:sticky;
+  top:12px;
+  z-index:100;
+  margin:12px auto;
+  width:min(1200px,94%);
+  padding:13px 20px;
+  border-radius:22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.logo span {
+  color:var(--accent);
+}
+
+.menu-btn,.primary,.secondary {
+  border:0;
+  border-radius:13px;
+  padding:11px 17px;
+  color:white;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  font-weight:700;
+  transition:.2s;
+}
+
+button:hover {
+  transform:translateY(-2px);
+}
+
+.nav {
+  width:min(1200px,94%);
+  margin:15px auto;
+  padding:10px;
+  border-radius:20px;
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  scrollbar-width:thin;
+}
+
+.nav button {
+  white-space:nowrap;
+  border:1px solid transparent;
+  border-radius:13px;
+  background:transparent;
+  color:var(--muted);
+  padding:11px 16px;
+  font-weight:650;
+}
+
+.nav button.active,.nav button:hover {
+  color:var(--text);
+  background:var(--glass);
+  border-color:var(--border);
+}
+
+main {
+  width:min(1200px,94%);
+  margin:25px auto 60px;
+}
+
+.page {
+  display:none;
+  animation:appear .3s ease;
+}
+
+.page.active {
+  display:block;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(9px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.hero {
+  min-height:390px;
+  border-radius:30px;
+  padding:55px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:
+    linear-gradient(120deg,rgba(100,120,255,.2),rgba(170,100,255,.12)),
+    var(--glass);
+  border:1px solid var(--border);
+  backdrop-filter:blur(25px);
+  overflow:hidden;
+}
+
+.eyebrow {
+  color:var(--accent);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:18px;
+}
+
+h1 {
+  font-size:clamp(38px,6vw,68px);
+  line-height:1.08;
+  letter-spacing:-2px;
+  max-width:800px;
+}
+
+h2 {
+  font-size:30px;
+  margin-bottom:15px;
+}
+
+h3 {
+  margin-bottom:10px;
+}
+
+p {
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.hero p {
+  max-width:600px;
+  margin:20px 0;
+  font-size:17px;
+}
+
+.hero-actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.secondary {
+  background:var(--glass);
+  border:1px solid var(--border);
+  color:var(--text);
+}
+
+.creator {
+  margin-top:30px;
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:800;
+  color:var(--accent);
+}
+
+.section-heading {
+  margin:25px 0;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:17px;
+}
+
+.card {
+  padding:23px;
+  border-radius:22px;
+  transition:.25s;
+}
+
+.card:hover {
+  transform:translateY(-5px);
+  border-color:var(--accent);
+}
+
+.card-icon {
+  font-size:30px;
+  margin-bottom:17px;
+}
+
+.card button {
+  margin-top:17px;
+}
+
+.field {
+  width:100%;
+  border:1px solid var(--border);
+  background:var(--glass);
+  color:var(--text);
+  padding:13px 15px;
+  border-radius:13px;
+  outline:none;
+  margin:7px 0;
+}
+
+.field option {
+  color:#172033;
+}
+
+.form-box {
+  max-width:570px;
+  padding:25px;
+  border-radius:23px;
+  margin-top:20px;
+}
+
+.row {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:15px 0;
+}
+
+.row>* {
+  flex:1;
+}
+
+.material-card {
+  min-width:0;
+}
+
+.material-card small {
+  color:var(--accent);
+  display:block;
+  margin-bottom:8px;
+}
+
+.empty {
+  padding:25px;
+  text-align:center;
+  border-radius:18px;
+  color:var(--muted);
+}
+
+.menu-panel {
+  display:none;
+  position:absolute;
+  right:0;
+  top:65px;
+  width:250px;
+  padding:18px;
+  border-radius:20px;
+}
+
+.menu-panel.open {
+  display:block;
+}
+
+.menu-panel button {
+  display:block;
+  width:100%;
+  margin:7px 0;
+  text-align:left;
+}
+
+footer {
+  width:min(1200px,94%);
+  margin:30px auto;
+  padding:28px;
+  border-radius:22px;
+  text-align:center;
+}
+
+footer .creator {
+  margin-top:12px;
+}
+
+a {
+  color:var(--accent);
+  text-decoration:none;
+}
+
+.status {
+  margin-top:12px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+#quizOptions button {
+  display:block;
+  width:100%;
+  margin:9px 0;
+  text-align:left;
+}
+
+@media(max-width:600px) {
+  .hero {
+    padding:30px 22px;
+    min-height:350px;
+  }
+
+  h1 {
+    letter-spacing:-1px;
+  }
+
+  header {
+    padding:12px;
+  }
+
+  .logo {
+    font-size:19px;
+  }
+
+  .nav {
+    margin-top:10px;
+  }
 }
 </style>
 </head>
@@ -128,766 +407,587 @@ footer .creator{margin-top:12px}
 <body>
 
 <header class="glass">
- <div class="logo">STUDY<span>_X</span></div>
- <button class="menu-btn" id="menuButton">☰</button>
- <div class="menu-panel glass" id="menuPanel">
-  <h3>Appearance</h3>
-  <button class="secondary" data-theme="midnight">🌙 Midnight</button>
-  <button class="secondary" data-theme="light">☀️ Light</button>
-  <button class="secondary" data-theme="ocean">🌊 Ocean</button>
-  <button class="secondary" data-theme="sunset">🌅 Sunset</button>
-  <button class="secondary" data-theme="forest">🌿 Forest</button>
-  <hr style="margin:12px 0;opacity:.2">
-  <button class="secondary" id="soundToggle">🔇 Sound: OFF</button>
-  <a href="community.html" class="secondary" style="display:block;padding:12px;border-radius:12px;margin-top:8px">Community Chat</a>
- </div>
+  <div class="logo">STUDY<span>_X</span></div>
+
+  <button class="menu-btn" id="menuButton">☰</button>
+
+  <div class="menu-panel glass" id="menuPanel">
+    <h3>Appearance</h3>
+    <button class="secondary" data-theme="midnight">🌙 Midnight</button>
+    <button class="secondary" data-theme="light">☀️ Light</button>
+    <button class="secondary" data-theme="ocean">🌊 Ocean</button>
+    <button class="secondary" data-theme="sunset">🌅 Sunset</button>
+    <button class="secondary" data-theme="forest">🌿 Forest</button>
+    <hr style="margin:12px 0;opacity:.2">
+    <button class="secondary" id="soundToggle">🔇 Sound: OFF</button>
+    <a href="community.html" class="secondary" style="display:block;padding:12px;border-radius:12px;margin-top:8px">Community Chat</a>
+  </div>
 </header>
 
 <nav class="nav glass" id="navigation">
- <button class="active" data-page="home">Home</button>
- <button data-page="subjects">Subjects</button>
- <button data-page="notes">Notes</button>
- <button data-page="lectures">Lectures</button>
- <button data-page="mcq">MCQ Tests</button>
- <button data-page="quiz">Quiz</button>
- <button data-page="upload">Upload</button>
- <button data-page="about">About</button>
- <button id="communityNav">Community</button>
+  <button class="active" data-page="home">Home</button>
+  <button data-page="subjects">Subjects</button>
+  <button data-page="notes">Notes</button>
+  <button data-page="lectures">Lectures</button>
+  <button id="liveClassNav">🎥 Live Classroom</button>
+  <button data-page="mcq">MCQ Tests</button>
+  <button data-page="quiz">Quiz</button>
+  <button data-page="upload">Upload</button>
+  <button data-page="about">About</button>
+  <button id="communityNav">Community</button>
 </nav>
 
 <main>
 
 <section class="page active" id="home">
- <div class="hero">
-  <div class="eyebrow">YOUR LEARNING SPACE · CLASS X</div>
-  <h1>Learn Smarter.<br>Grow Stronger.</h1>
-  <p>Your dedicated learning space for notes, lectures, practice tests and academic resources.</p>
-  <div class="hero-actions">
-   <button class="primary" data-go="subjects">Explore Subjects</button>
-   <button class="secondary" data-go="quiz">Attempt MCQ Tests</button>
+  <div class="hero">
+    <div class="eyebrow">YOUR LEARNING SPACE · CLASS X</div>
+    <h1>Learn Smarter.<br>Grow Stronger.</h1>
+    <p>Your dedicated learning space for notes, lectures, practice tests and academic resources.</p>
+    <div class="hero-actions">
+      <button class="primary" data-go="subjects">Explore Subjects</button>
+      <button class="secondary" data-go="notes">Study Materials</button>
+    </div>
+    <div class="creator">CREATED BY OMKAR NEMANE</div>
   </div>
-  <div class="creator">CREATED BY OMKAR NEMANE</div>
- </div>
- <div class="section-heading"><h2>Your Learning Platform</h2></div>
- <div class="grid">
-  <article class="card glass"><div class="card-icon">📚</div><h3>Study Materials</h3><p>Access your learning resources.</p></article>
-  <article class="card glass"><div class="card-icon">📝</div><h3>Online Tests</h3><p>Attempt eight subject-wise tests.</p></article>
-  <article class="card glass"><div class="card-icon">📊</div><h3>Scorecards</h3><p>Review your performance after each test.</p></article>
- </div>
 </section>
 
 <section class="page" id="subjects">
- <div class="section-heading"><div class="eyebrow">YOUR ACADEMIC LIBRARY</div><h2>Explore Subjects</h2><p>Choose a subject to access its learning materials.</p></div>
- <div class="grid" id="subjectGrid"></div>
+  <div class="section-heading">
+    <div class="eyebrow">YOUR ACADEMIC LIBRARY</div>
+    <h2>Explore Subjects</h2>
+    <p>Choose a subject to access its learning materials.</p>
+  </div>
+  <div class="grid" id="subjectGrid"></div>
 </section>
 
 <section class="page" id="library">
- <button class="secondary" data-go="subjects">← Back to Subjects</button>
- <div class="section-heading"><h2 id="libraryTitle">Subject Library</h2><p>Find your study materials.</p></div>
- <div class="row">
-  <input class="field" id="librarySearch" placeholder="Search materials...">
-  <select class="field" id="libraryCategory">
-   <option value="">All categories</option><option>Notes</option><option>Lectures</option><option>MCQ Tests</option>
-  </select>
- </div>
- <div class="grid" id="libraryGrid"></div>
+  <button class="secondary" data-go="subjects">← Back to Subjects</button>
+  <div class="section-heading">
+    <h2 id="libraryTitle">Subject Library</h2>
+    <p>Find your study materials.</p>
+  </div>
+  <div class="row">
+    <input class="field" id="librarySearch" placeholder="Search materials...">
+    <select class="field" id="libraryCategory">
+      <option value="">All categories</option>
+      <option>Notes</option>
+      <option>Lectures</option>
+      <option>MCQ Tests</option>
+    </select>
+  </div>
+  <div class="grid" id="libraryGrid"></div>
 </section>
 
 <section class="page" id="notes">
- <div class="section-heading"><h2>Notes Library</h2><p>Explore your uploaded notes.</p></div>
- <div class="grid" id="notesGrid"></div>
+  <div class="section-heading"><h2>Notes Library</h2><p>Explore your uploaded notes.</p></div>
+  <div class="grid" id="notesGrid"></div>
 </section>
 
 <section class="page" id="lectures">
- <div class="section-heading"><h2>Lectures</h2><p>Access your lecture resources.</p></div>
- <div class="grid" id="lecturesGrid"></div>
+  <div class="section-heading"><h2>Lectures</h2><p>Access your lecture resources.</p></div>
+  <div class="grid" id="lecturesGrid"></div>
+  <div class="card glass" style="margin-top:20px">
+    <div class="card-icon">🎥</div>
+    <h3>STUDY_X Live Classroom</h3>
+    <p>Join live classes and view the teacher’s screen.</p>
+    <button class="primary" id="openLiveClassroom">Enter Live Classroom</button>
+  </div>
 </section>
 
 <section class="page" id="mcq">
- <div class="section-heading"><h2>MCQ Tests</h2><p>Access your uploaded MCQ PDFs and online tests.</p></div>
- <div class="grid" id="mcqGrid"></div>
- <button class="primary" data-go="quiz">Attempt Online Subject Tests</button>
+  <div class="section-heading"><h2>MCQ Tests</h2><p>Access practice tests and question papers.</p></div>
+  <div class="grid" id="mcqGrid"></div>
 </section>
 
 <section class="page" id="quiz">
- <div class="section-heading">
-  <div class="eyebrow">CBSE CLASS 10 · SESSION 2026–27</div>
-  <h2>Online Examination Centre</h2>
-  <p>Eight subjects · 20 questions each · 100 maximum marks.</p>
- </div>
+  <div class="section-heading">
+    <div class="eyebrow">TEST YOUR KNOWLEDGE</div>
+    <h2>Quick Knowledge Check</h2>
+  </div>
 
- <div class="form-box glass" id="studentAuth">
-  <h3>Student Login</h3>
-  <p>Sign in to save your result and participate in percentile calculations.</p>
-  <input class="field" id="studentName" placeholder="Your display name">
-  <input class="field" id="studentEmail" type="email" placeholder="Email address">
-  <input class="field" id="studentPassword" type="password" placeholder="Password">
-  <div class="row">
-   <button class="primary" id="studentLogin">Sign In</button>
-   <button class="secondary" id="studentSignup">Create Account</button>
+  <div class="form-box glass">
+    <h3 id="quizQuestion">Ready to begin?</h3>
+    <div id="quizOptions"></div>
+    <p id="quizStatus" class="status">Press Start Quiz to begin.</p>
+    <div class="row">
+      <button class="primary" id="quizStart">Start Quiz</button>
+      <button class="secondary" id="quizNext" disabled>Next</button>
+      <button class="secondary" id="quizRestart">Restart</button>
+    </div>
   </div>
-  <p class="status" id="authStatus">You can also attempt a test without signing in. Saving results and percentile comparison require an account.</p>
-  <button class="secondary" id="guestContinue">Continue as Guest</button>
- </div>
-
- <div id="quizDashboard" class="hidden">
-  <div class="glass form-box" style="max-width:none">
-   <div class="row" style="align-items:center">
-    <div><h3 id="studentWelcome">Welcome</h3><p id="studentAccountStatus">Guest mode</p></div>
-    <button class="secondary" id="studentLogout">Sign Out</button>
-   </div>
-  </div>
-  <div class="section-heading"><h2>Select Your Subject</h2></div>
-  <div class="grid" id="testSubjects"></div>
- </div>
-
- <div id="testArea" class="form-box glass hidden" style="max-width:none">
-  <div class="quiz-top">
-   <div><div class="eyebrow" id="testSubjectName"></div><h2 id="testHeading">Subject Test</h2></div>
-   <div><strong id="questionCounter">Question 1 of 20</strong><p id="testMarks">+5 correct · −1 incorrect</p></div>
-  </div>
-  <div class="progress"><div id="testProgress"></div></div>
-  <div class="quiz-top">
-   <span id="answeredCount">Answered: 0/20</span>
-   <span id="questionStatus">Not answered</span>
-  </div>
-  <h3 id="questionText" style="margin:22px 0"></h3>
-  <div id="questionOptions"></div>
-  <div class="row">
-   <button class="secondary" id="previousQuestion">← Previous</button>
-   <button class="secondary" id="nextQuestion">Next →</button>
-   <button class="primary" id="submitTest">Submit Test</button>
-  </div>
-  <div class="section-heading"><h3>Question Navigator</h3></div>
-  <div id="questionNavigator" class="grid"></div>
-  <p class="status">You can change your answers before submitting. Unanswered questions receive zero marks.</p>
- </div>
-
- <div id="resultArea" class="form-box glass hidden" style="max-width:none">
-  <div class="eyebrow">EXAMINATION RESULT</div>
-  <h2 id="resultTitle">Test Completed</h2>
-  <div class="score-number" id="finalScore">0/100</div>
-  <p id="resultSubject"></p>
-  <div class="score-grid">
-   <div class="score-box glass">Correct<strong id="resultCorrect">0</strong></div>
-   <div class="score-box glass">Incorrect<strong id="resultWrong">0</strong></div>
-   <div class="score-box glass">Unanswered<strong id="resultUnanswered">0</strong></div>
-   <div class="score-box glass">Positive marks<strong id="positiveMarks">0</strong></div>
-   <div class="score-box glass">Negative marks<strong id="negativeMarks">0</strong></div>
-   <div class="score-box glass">Percentage<strong id="resultPercentage">0%</strong></div>
-   <div class="score-box glass">Percentile<strong id="resultPercentile">—</strong></div>
-  </div>
-  <p id="percentileMessage" class="status"></p>
-  <div class="row">
-   <button class="primary" id="reviewAnswers">Review Answers</button>
-   <button class="secondary" id="retakeTest">Retake Test</button>
-   <button class="secondary" id="backToTests">All Tests</button>
-  </div>
-  <div id="reviewArea" class="hidden"></div>
- </div>
 </section>
 
 <section class="page" id="upload">
- <div class="section-heading"><div class="eyebrow">ADMINISTRATION</div><h2>Material Management</h2><p>Authorised administrator access only.</p></div>
- <div class="form-box glass" id="loginBox">
-  <h3>Admin Login</h3>
-  <input class="field" type="email" id="adminEmail" placeholder="Admin email">
-  <input class="field" type="password" id="adminPassword" placeholder="Password">
-  <button class="primary" id="loginButton">Login</button>
-  <p class="status" id="loginStatus"></p>
- </div>
- <div class="form-box glass hidden" id="uploadBox">
-  <h3>Upload Study Material</h3>
-  <input class="field" id="materialTitle" placeholder="Material title">
-  <select class="field" id="materialSubject">
-   <option>Mathematics</option><option>Science</option><option>Social Science</option>
-   <option>English</option><option>Hindi</option><option>Marathi</option>
-  </select>
-  <select class="field" id="materialType"><option>Notes</option><option>Lectures</option><option>MCQ Tests</option></select>
-  <input class="field" type="file" id="pdfFile" accept="application/pdf">
-  <button class="primary" id="uploadButton">Upload PDF</button>
-  <button class="secondary" id="logoutButton">Logout</button>
-  <p class="status" id="uploadStatus"></p>
- </div>
+  <div class="section-heading">
+    <div class="eyebrow">ADMINISTRATION</div>
+    <h2>Material Management</h2>
+    <p>Authorised administrator access only.</p>
+  </div>
+
+  <div class="form-box glass" id="loginBox">
+    <h3>Admin Login</h3>
+    <input class="field" type="email" id="adminEmail" placeholder="Admin email">
+    <input class="field" type="password" id="adminPassword" placeholder="Password">
+    <button class="primary" id="loginButton">Login</button>
+    <p class="status" id="loginStatus"></p>
+  </div>
+
+  <div class="form-box glass" id="uploadBox" hidden>
+    <h3>Upload Study Material</h3>
+    <input class="field" id="materialTitle" placeholder="Material title">
+
+    <select class="field" id="materialSubject">
+      <option>Mathematics</option>
+      <option>Science</option>
+      <option>Social Science</option>
+      <option>English</option>
+      <option>Hindi</option>
+      <option>Marathi</option>
+    </select>
+
+    <select class="field" id="materialType">
+      <option>Notes</option>
+      <option>Lectures</option>
+      <option>MCQ Tests</option>
+    </select>
+
+    <input class="field" type="file" id="pdfFile" accept="application/pdf">
+    <button class="primary" id="uploadButton">Upload PDF</button>
+    <button class="secondary" id="logoutButton">Logout</button>
+    <p class="status" id="uploadStatus"></p>
+  </div>
 </section>
 
 <section class="page" id="about">
- <div class="hero">
-  <div class="eyebrow">ABOUT OUR PLATFORM</div>
-  <h1>STUDY_X</h1>
-  <p>STUDY_X is an educational platform designed to organise study materials, support learning and make academic resources accessible.</p>
-  <p>Learn. Practise. Grow.</p>
-  <div class="creator">CREATED BY OMKAR NEMANE</div>
-  <div class="row">
-   <a href="https://www.instagram.com/mr_omkar_99x/" target="_blank" rel="noopener">Instagram</a>
-   <a href="https://www.snapchat.com/add/omkar_99x" target="_blank" rel="noopener">Snapchat</a>
-   <a href="mailto:omkarnemane6@gmail.com">Email</a>
+  <div class="hero">
+    <div class="eyebrow">ABOUT OUR PLATFORM</div>
+    <h1>STUDY_X</h1>
+    <p>STUDY_X is an educational platform designed to organise study materials, support learning and make academic resources accessible.</p>
+    <p>Learn. Practise. Grow.</p>
+    <div class="creator">CREATED BY OMKAR NEMANE</div>
+    <div class="row">
+      <a href="https://www.instagram.com/mr_omkar_99x/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.snapchat.com/add/omkar_99x" target="_blank" rel="noopener">Snapchat</a>
+      <a href="mailto:omkarnemane6@gmail.com">Email</a>
+    </div>
   </div>
- </div>
 </section>
 
 </main>
 
 <footer class="glass">
- <div class="logo">STUDY<span>_X</span></div>
- <p>Learn. Practise. Grow.</p>
- <div class="creator">CREATED BY OMKAR NEMANE</div>
- <p style="margin-top:15px">© <span id="year"></span> STUDY_X</p>
+  <div class="logo">STUDY<span>_X</span></div>
+  <p>Learn. Practise. Grow.</p>
+  <div class="creator">CREATED BY OMKAR NEMANE</div>
+  <p style="margin-top:15px">© <span id="year"></span> STUDY_X</p>
 </footer>
 
 <script>
 /* SUPABASE CONFIGURATION */
-const SUPABASE_URL="https://qcujscovpxdundkenwej.supabase.co";
-const SUPABASE_KEY="sb_publishable_M9W9eNYTcsT7lmL_IFiidA_fh1IIMMr";
-const BUCKET="studyx-pdfs";
-const ADMIN_UID="a92ff5a0-9d8c-41f8-94ef-258c49979928";
+const SUPABASE_URL = "https://qcujscovpxdundkenwej.supabase.co";
+const SUPABASE_KEY = "sb_publishable_M9W9eNYTcsT7lmL_IFiidA_fh1IIMMr";
+const BUCKET = "studyx-pdfs";
+const ADMIN_UID = "a92ff5a0-9d8c-41f8-94ef-258c49979928";
 
-let db=null,adminUser=null,materials=[],currentSubject="";
-let studentUser=null,guestMode=false;
-let currentTest=null,currentIndex=0,answers=[],lastResult=null;
+let db = null;
+let adminUser = null;
+let materials = [];
+let currentSubject = "";
 
-/* QUESTION BANK
-   Each answer is the zero-based correct option index.
-*/
-const questionBank={
-Biology:[
-["Which part of the alimentary canal is mainly responsible for the absorption of digested food?",["Stomach","Small intestine","Large intestine","Oesophagus"],1],
-["Which enzyme is responsible for the digestion of proteins in the stomach?",["Amylase","Pepsin","Lipase","Trypsin"],1],
-["What prevents the backflow of blood in the heart?",["Septum","Valves","Arteries","Capillaries"],1],
-["Which component of blood transports oxygen?",["Platelets","Plasma","RBCs","WBCs"],2],
-["In which part of the nephron does filtration of blood take place?",["Collecting duct","Glomerulus","Loop of Henle","Ureter"],1],
-["Which hormone regulates the blood sugar level?",["Thyroxine","Adrenaline","Insulin","Growth hormone"],2],
-["Which part of the brain controls involuntary actions such as blood pressure?",["Cerebrum","Cerebellum","Medulla","Hypothalamus"],2],
-["The movement of a plant shoot towards light is called:",["Geotropism","Phototropism","Hydrotropism","Chemotropism"],1],
-["Which plant hormone promotes cell elongation?",["Auxin","Abscisic acid","Ethylene","Cytokinin"],0],
-["Which of the following is a sexually transmitted disease?",["Malaria","Typhoid","Gonorrhoea","Dengue"],2],
-["The transfer of pollen grains from anther to stigma is called:",["Fertilisation","Pollination","Germination","Reproduction"],1],
-["Where does fertilisation normally occur in human females?",["Uterus","Ovary","Oviduct","Vagina"],2],
-["Which structure connects the foetus to the mother's body for exchange of materials?",["Placenta","Uterus","Ovary","Cervix"],0],
-["What is the phenotypic ratio of a monohybrid cross in the F2 generation?",["1:1","3:1","9:3:3:1","2:1"],1],
-["Which of the following represents a dominant trait?",["Trait expressed only in homozygous condition","Trait expressed in heterozygous condition","Trait that disappears permanently","Trait acquired during lifetime"],1],
-["Which of the following is an acquired trait?",["Eye colour","Blood group","Muscular development through exercise","Natural hair colour"],2],
-["Which trophic level generally contains the maximum amount of energy?",["Primary consumers","Secondary consumers","Producers","Tertiary consumers"],2],
-["Approximately what percentage of energy is transferred from one trophic level to the next?",["1%","10%","50%","90%"],1],
-["Which of the following is biodegradable?",["Plastic bottle","Glass","Vegetable peels","Aluminium foil"],2],
-["The ozone layer protects living organisms from:",["Infrared radiation","Ultraviolet radiation","Radio waves","Visible light"],1]
-],
+/* INDEPENDENT WEBSITE FEATURES */
+const pages = [...document.querySelectorAll(".page")];
+const navButtons = [...document.querySelectorAll(".nav [data-page]")];
 
-Physics:[
-["The SI unit of power of a lens is:",["Metre","Dioptre","Watt","Joule"],1],
-["A concave mirror forms a virtual, erect and enlarged image when the object is:",["At infinity","Beyond C","Between P and F","At C"],2],
-["The focal length of a spherical mirror is 20 cm. Its radius of curvature is:",["10 cm","20 cm","40 cm","80 cm"],2],
-["A ray of light passes from air into glass. Which quantity remains unchanged?",["Speed","Wavelength","Frequency","Direction"],2],
-["The refractive index of a medium is 1.5. The speed of light in that medium is:",["3 × 10⁸ m/s","2 × 10⁸ m/s","1.5 × 10⁸ m/s","4.5 × 10⁸ m/s"],1],
-["Which defect of vision is corrected using a concave lens?",["Hypermetropia","Myopia","Presbyopia","Cataract"],1],
-["The splitting of white light into its constituent colours is called:",["Reflection","Refraction","Dispersion","Scattering"],2],
-["Which colour of visible light has the shortest wavelength?",["Red","Yellow","Green","Violet"],3],
-["The resistance of a conductor depends on:",["Length","Area of cross-section","Material","All of these"],3],
-["If the length of a wire is doubled while its area remains constant, its resistance becomes:",["Half","Double","Four times","Unchanged"],1],
-["Two resistors of 4 Ω and 6 Ω are connected in series. Their equivalent resistance is:",["2 Ω","10 Ω","24 Ω","1.5 Ω"],1],
-["Two resistors of 6 Ω each are connected in parallel. Their equivalent resistance is:",["12 Ω","6 Ω","3 Ω","36 Ω"],2],
-["A current of 2 A flows through a resistance of 5 Ω. The potential difference is:",["2.5 V","7 V","10 V","20 V"],2],
-["The heating effect of electric current is based on:",["Joule's law","Ohm's law","Newton's law","Faraday's law"],0],
-["The commercial unit of electrical energy is:",["Watt","Kilowatt-hour","Joule/second","Ampere"],1],
-["The magnetic field lines around a straight current-carrying conductor are:",["Straight lines","Concentric circles","Parallel lines","Elliptical lines"],1],
-["The direction of the magnetic field around a straight conductor is determined by:",["Fleming's left-hand rule","Fleming's right-hand rule","Right-hand thumb rule","Ohm's law"],2],
-["The frequency of AC supply in India is:",["25 Hz","50 Hz","60 Hz","100 Hz"],1],
-["Which device converts electrical energy into mechanical energy?",["Generator","Electric motor","Transformer","Fuse"],1],
-["Why is a fuse connected in series with an electrical appliance?",["To increase current","To reduce voltage","To break the circuit during excessive current","To increase resistance"],2]
-],
+function showPage(id) {
+  pages.forEach(p => p.classList.toggle("active",p.id === id));
+  navButtons.forEach(b => b.classList.toggle("active",b.dataset.page === id));
+  document.getElementById("menuPanel").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 
-Chemistry:[
-["Which of the following is a combination reaction?",["CaO + H₂O → Ca(OH)₂","CaCO₃ → CaO + CO₂","Zn + CuSO₄ → ZnSO₄ + Cu","AgCl → Ag + Cl₂"],0],
-["Which gas is released when a metal reacts with a dilute acid?",["Oxygen","Hydrogen","Nitrogen","Carbon dioxide"],1],
-["The reaction between an acid and a base is known as:",["Oxidation","Reduction","Neutralisation","Decomposition"],2],
-["Which of the following has a pH value of less than 7?",["Soap solution","Lime water","Hydrochloric acid","Sodium hydroxide"],2],
-["The chemical formula of washing soda is:",["NaHCO₃","Na₂CO₃·10H₂O","CaSO₄·2H₂O","NaOH"],1],
-["Plaster of Paris is chemically:",["CaSO₄·2H₂O","CaSO₄·½H₂O","CaCO₃","CaO"],1],
-["Which metal is stored in kerosene?",["Copper","Iron","Sodium","Gold"],2],
-["Which of the following metals is the most reactive?",["Copper","Silver","Potassium","Gold"],2],
-["Which metal can displace copper from copper sulphate solution?",["Silver","Gold","Zinc","Platinum"],2],
-["The process of coating iron with zinc to prevent rusting is called:",["Alloying","Galvanisation","Electrolysis","Crystallisation"],1],
-["Which of the following is an amphoteric oxide?",["CO₂","SO₂","Al₂O₃","Na₂O"],2],
-["The number of covalent bonds in methane (CH₄) is:",["2","3","4","5"],2],
-["The functional group present in ethanol is:",["–COOH","–CHO","–OH","–CO–"],2],
-["Which of the following is the molecular formula of ethanoic acid?",["C₂H₆","CH₃COOH","C₂H₅OH","CH₄"],1],
-["The reaction of ethanol with ethanoic acid produces:",["Soap","Ester","Alkane","Aldehyde"],1],
-["Which allotrope of carbon conducts electricity?",["Diamond","Graphite","Charcoal","Fullerene only"],1],
-["Which element is present in all organic compounds?",["Oxygen","Nitrogen","Carbon","Sulphur"],2],
-["Across a period in the modern periodic table, atomic size generally:",["Increases","Decreases","Remains constant","First increases then decreases"],1],
-["Elements in the same group have the same number of:",["Electron shells","Valence electrons","Neutrons","Total electrons"],1],
-["Which element has the largest atomic size among Li, Na, K and Rb?",["Li","Na","K","Rb"],3]
-],
+navButtons.forEach(b => b.addEventListener("click",()=>showPage(b.dataset.page)));
 
-History:[
-["Who hosted the Congress of Vienna in 1815?",["Giuseppe Mazzini","Duke Metternich","Otto von Bismarck","Napoleon"],1],
-["Who founded Young Italy?",["Garibaldi","Cavour","Giuseppe Mazzini","Victor Emmanuel II"],2],
-["The Zollverein was a:",["Military alliance","Customs union","Religious organisation","Political party"],1],
-["Who played the leading role in the unification of Germany?",["Napoleon","Otto von Bismarck","Mazzini","Metternich"],1],
-["The allegory of the German nation was:",["Marianne","Germania","Bharat Mata","Liberty"],1],
-["The Rowlatt Act was passed in:",["1915","1917","1919","1922"],2],
-["Who led the peasants of Awadh during the Non-Cooperation Movement?",["Baba Ramchandra","Alluri Sitarama Raju","Sardar Patel","Subhas Chandra Bose"],0],
-["The Non-Cooperation Movement was withdrawn after:",["Jallianwala Bagh incident","Chauri Chaura incident","Dandi March","Simon Commission"],1],
-["Who designed the Swaraj flag in 1921?",["Rabindranath Tagore","Mahatma Gandhi","Jawaharlal Nehru","Bal Gangadhar Tilak"],1],
-["The Salt March started from:",["Wardha","Sabarmati Ashram","Champaran","Bombay"],1],
-["The Great Depression began in:",["1914","1929","1939","1945"],1],
-["The Bretton Woods Conference was held in:",["1919","1930","1944","1950"],2],
-["Who invented the printing press in Europe?",["Marco Polo","Gutenberg","Martin Luther","Erasmus"],1],
-["The first printed edition of the Bible was produced by:",["James Watt","Gutenberg","Galileo","Rousseau"],1],
-["The Vernacular Press Act was passed in:",["1857","1878","1885","1905"],1],
-["The Silk Routes connected:",["Only India and China","Asia with Europe and North Africa","Only Africa and America","Only Europe and America"],1],
-["Which crop was introduced into Europe and Asia from the Americas?",["Wheat","Rice","Potato","Barley"],2],
-["Who was the author of Hind Swaraj?",["Jawaharlal Nehru","Mahatma Gandhi","B.R. Ambedkar","Subhas Chandra Bose"],1],
-["The Jallianwala Bagh massacre took place in:",["Delhi","Amritsar","Lahore","Lucknow"],1],
-["The image of Bharat Mata was painted by:",["Nandalal Bose","Abanindranath Tagore","Raja Ravi Varma","Jamini Roy"],1]
-],
+document.querySelectorAll("[data-go]").forEach(b=>{
+  b.addEventListener("click",()=>showPage(b.dataset.go));
+});
 
-Civics:[
-["Which community was in majority in Sri Lanka?",["Tamil","Sinhala","French","Dutch"],1],
-["Which language was declared the only official language of Sri Lanka in 1956?",["Tamil","English","Sinhala","Hindi"],2],
-["The system of power sharing among different organs of government is called:",["Vertical distribution","Horizontal distribution","Community government","Federalism"],1],
-["Which country is an example of a successful power-sharing arrangement between linguistic communities?",["Sri Lanka","Belgium","Nepal","Pakistan"],1],
-["Federalism involves:",["One level of government","Two or more levels of government","Military government","Rule by one political party"],1],
-["Which subject belongs to the Union List?",["Police","Agriculture","Defence","Public health"],2],
-["Which institution conducts elections in India?",["Parliament","Supreme Court","Election Commission","President alone"],2],
-["The constitutional status of local self-government was strengthened through:",["42nd Amendment","44th Amendment","73rd and 74th Amendments","86th Amendment"],2],
-["The third tier of government in India refers to:",["Central government","State government","Local government","Judiciary"],2],
-["Which is a major challenge faced by political parties?",["Lack of internal democracy","Excessive transparency","No competition","No elections"],0],
-["Which institution is responsible for making laws at the national level?",["Supreme Court","Parliament","Election Commission","Municipal Corporation"],1],
-["Communal politics is based on the idea that:",["Religion is the principal basis of social community","All religions are identical","Language is the only identity","Politics should be eliminated"],0],
-["The proportion of women in India's legislatures has traditionally been:",["Very high","Equal to men","Relatively low","Always above 50%"],2],
-["Which of these is a national political party?",["BJP","A local village council","Gram Panchayat","Resident Welfare Association"],0],
-["Democracy is considered accountable because:",["Citizens elect representatives","Leaders cannot be questioned","Elections never happen","Courts are abolished"],0],
-["Which country adopted majoritarian policies towards its Tamil minority?",["Belgium","Sri Lanka","Switzerland","Canada"],1],
-["The basic idea of decentralisation is:",["Concentrating power at the centre","Transferring power to lower levels","Removing local government","Ending elections"],1],
-["Which form of government is based on the accommodation of social diversity?",["Dictatorship","Democracy","Monarchy","Military rule"],1],
-["Which of the following is an outcome of democracy?",["Dignity and freedom of citizens","Elimination of all conflicts","Guaranteed economic equality","Absence of political competition"],0],
-["The anti-defection law aims to:",["Prevent political defections","Abolish political parties","Stop elections","Remove the judiciary"],0]
-],
-
-Geography:[
-["Which soil is ideal for growing cotton?",["Laterite soil","Black soil","Arid soil","Forest soil"],1],
-["Which is the most widespread soil in India?",["Black soil","Alluvial soil","Red soil","Laterite soil"],1],
-["Which of the following is a renewable resource?",["Coal","Petroleum","Solar energy","Natural gas"],2],
-["The Chipko Movement was associated with:",["Water conservation","Forest conservation","Wildlife hunting","Mining"],1],
-["Which state is famous for rooftop rainwater harvesting?",["Rajasthan","Punjab","Kerala","Assam"],0],
-["Which crop is known as a Kharif crop?",["Wheat","Gram","Rice","Mustard"],2],
-["Rabi crops are generally sown in:",["Summer","Winter","Monsoon","Spring only"],1],
-["Which crop requires high temperature and heavy rainfall?",["Wheat","Rice","Gram","Mustard"],1],
-["Which mineral is the basic raw material for the iron and steel industry?",["Mica","Bauxite","Iron ore","Limestone"],2],
-["Which mineral is mainly used in the electrical and electronic industries?",["Mica","Coal","Limestone","Gypsum"],0],
-["Which of the following is a conventional source of energy?",["Solar energy","Wind energy","Coal","Tidal energy"],2],
-["The first successful textile mill in India was established in:",["Mumbai","Kolkata","Chennai","Delhi"],0],
-["Which industry is called the basic industry?",["Sugar","Iron and steel","Textile","Cement"],1],
-["Which mode of transportation is most suitable for transporting petroleum through long distances?",["Roadways","Pipelines","Airways","Ropeways"],1],
-["The Golden Quadrilateral connects:",["Four major metropolitan cities","Only coastal cities","Four international airports","Four industrial villages"],0],
-["Which port is located in Maharashtra?",["Kandla","Mumbai","Paradip","Haldia"],1],
-["Which of the following is a major environmental problem caused by industries?",["Soil formation","Air and water pollution","Increased biodiversity","Rainwater harvesting"],1],
-["Which state is the largest producer of coffee in India?",["Punjab","Karnataka","Haryana","Rajasthan"],1],
-["Which type of farming is practised mainly to meet the needs of the farmer's family?",["Commercial farming","Plantation farming","Subsistence farming","Mixed industrial farming"],2],
-["Which dam is built on the river Narmada?",["Bhakra Nangal","Hirakud","Sardar Sarovar","Tehri"],2]
-],
-
-Economics:[
-["Which of the following is the most appropriate indicator for comparing the development of countries?",["Total population","Per capita income","Total area","Number of villages"],1],
-["Per capita income is calculated by:",["Dividing total income by total population","Multiplying income by population","Dividing population by total income","Subtracting population from income"],0],
-["Which organisation publishes the Human Development Report?",["WTO","UNDP","IMF","RBI"],1],
-["Which of the following is a public facility?",["Private car","Government hospital","Personal mobile phone","Private television"],1],
-["The primary sector includes:",["Banking","Manufacturing","Agriculture","Transport"],2],
-["Which sector converts raw materials into finished goods?",["Primary","Secondary","Tertiary","Public"],1],
-["The tertiary sector is also known as:",["Agricultural sector","Industrial sector","Service sector","Mining sector"],2],
-["Disguised unemployment is most commonly found in:",["Agriculture","Banking","Information technology","Aviation"],0],
-["MGNREGA guarantees how many days of wage employment in a year to eligible rural households?",["50 days","100 days","150 days","200 days"],1],
-["Which institution issues currency notes in India?",["SBI","RBI","SEBI","NABARD"],1],
-["Which of the following is a formal source of credit?",["Moneylender","Trader","Commercial bank","Employer"],2],
-["Collateral refers to:",["Interest paid on a loan","An asset used as security for a loan","Total income","A bank account"],1],
-["Self-Help Groups generally consist of:",["Large industrialists","Rural people who save and lend collectively","Government officials only","Foreign investors"],1],
-["The main function of money is:",["Medium of exchange","Production of goods","Creating unemployment","Controlling rainfall"],0],
-["Globalisation refers to:",["Isolation of economies","Integration of economies","Ending international trade","Reducing communication"],1],
-["Which organisation aims to liberalise international trade?",["WHO","WTO","UNESCO","UNICEF"],1],
-["A multinational corporation is a company that:",["Operates in only one village","Owns or controls production in more than one country","Produces only agricultural goods","Cannot invest abroad"],1],
-["Foreign trade helps to:",["Restrict consumer choices","Integrate markets across countries","Eliminate competition","Stop international investment"],1],
-["Which of the following is an example of investment by an MNC?",["Setting up a factory in another country","Buying household groceries","Paying school fees","Purchasing local vegetables"],0],
-["Which factor has greatly facilitated globalisation?",["Decline of technology","Improvement in transportation and communication","Complete closure of markets","Reduction in international connectivity"],1]
-],
-
-Mathematics:[
-["The HCF of 96 and 404 is:",["2","4","8","12"],1],
-["The decimal expansion of 13/125 terminates after:",["1 decimal place","2 decimal places","3 decimal places","4 decimal places"],2],
-["If α and β are the zeroes of x² - 5x + 6, then α + β is:",["6","5","−5","−6"],1],
-["The pair of equations 2x + 3y = 7 and 4x + 6y = 14 has:",["No solution","Unique solution","Infinitely many solutions","Exactly two solutions"],2],
-["The discriminant of 2x² - 4x + 2 = 0 is:",["4","0","−4","8"],1],
-["The roots of x² - 7x + 12 = 0 are:",["2, 6","3, 4","−3, −4","1, 12"],1],
-["The 15th term of the AP 3, 7, 11, 15, ... is:",["55","59","63","67"],1],
-["If the sum of the first n terms of an AP is Sn = 3n² + 2n, its common difference is:",["3","5","6","8"],2],
-["The distance between (3, 4) and (7, 1) is:",["3","4","5","7"],2],
-["The midpoint of (−2, 5) and (4, −3) is:",["(1, 1)","(2, 1)","(1, 2)","(−1, 1)"],0],
-["If two triangles are similar, the ratio of their areas is equal to:",["Ratio of corresponding sides","Square of the ratio of corresponding sides","Cube of the ratio of corresponding sides","Sum of corresponding sides"],1],
-["If tan θ = 3/4, then sin θ is:",["3/4","4/5","3/5","5/3"],2],
-["The value of sin²θ + cos²θ is:",["0","1","2","−1"],1],
-["The angle of elevation of the top of a tower is 45°. If the distance from its foot is 20 m, its height is:",["10 m","20 m","40 m","20√3 m"],1],
-["The area of a sector of radius 7 cm and angle 90° is:",["38.5 cm²","77 cm²","154 cm²","49 cm²"],0],
-["The volume of a cone with radius 3 cm and height 4 cm is:",["12π cm³","24π cm³","36π cm³","48π cm³"],0],
-["The mean of 5, 7, 9, 11 and 13 is:",["7","8","9","11"],2],
-["The probability of getting a prime number when a die is thrown once is:",["1/6","1/3","1/2","2/3"],2],
-["The number of tangents that can be drawn to a circle from a point outside it is:",["0","1","2","3"],2],
-["The curved surface area of a cylinder with radius 7 cm and height 10 cm is:",["220 cm²","440 cm²","154 cm²","308 cm²"],1]
-]
+document.getElementById("communityNav").onclick=()=>{
+  location.href="community.html";
 };
 
-/* WEBSITE NAVIGATION */
-const pages=[...document.querySelectorAll(".page")];
-const navButtons=[...document.querySelectorAll(".nav [data-page]")];
+document.getElementById("liveClassNav").onclick=()=>{
+  location.href="live.html";
+};
 
-function showPage(id){
- pages.forEach(p=>p.classList.toggle("active",p.id===id));
- navButtons.forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- document.getElementById("menuPanel").classList.remove("open");
- window.scrollTo({top:0,behavior:"smooth"});
-}
-navButtons.forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showPage(b.dataset.go));
-document.getElementById("communityNav").onclick=()=>location.href="community.html";
-document.getElementById("menuButton").onclick=()=>document.getElementById("menuPanel").classList.toggle("open");
+document.getElementById("openLiveClassroom").onclick=()=>{
+  location.href="live.html";
+};
 
-/* THEMES */
-document.querySelectorAll("[data-theme]").forEach(b=>{
- b.onclick=()=>{
-  const t=b.dataset.theme;
-  document.body.className=t==="midnight"?"":t;
-  localStorage.setItem("studyx-theme",t);
- };
+document.getElementById("menuButton").onclick=()=>{
+  document.getElementById("menuPanel").classList.toggle("open");
+};
+
+document.querySelectorAll("[data-theme]").forEach(button=>{
+  button.onclick=()=>{
+    const theme=button.dataset.theme;
+    document.body.className=theme==="midnight"?"":theme;
+    localStorage.setItem("studyx-theme",theme);
+    clickSound();
+  };
 });
+
 const savedTheme=localStorage.getItem("studyx-theme")||"midnight";
 document.body.className=savedTheme==="midnight"?"":savedTheme;
 
 /* MECHANICAL SOUND */
 let soundEnabled=localStorage.getItem("studyx-sound")==="on";
+
 function updateSoundButton(){
- document.getElementById("soundToggle").textContent=soundEnabled?"🔊 Sound: ON":"🔇 Sound: OFF";
+  document.getElementById("soundToggle").textContent=
+    soundEnabled?"🔊 Sound: ON":"🔇 Sound: OFF";
 }
+
 function clickSound(){
- if(!soundEnabled)return;
- try{
-  const AC=window.AudioContext||window.webkitAudioContext;
-  const ctx=new AC(),osc=ctx.createOscillator(),gain=ctx.createGain();
-  osc.type="square";osc.frequency.value=850;
-  gain.gain.setValueAtTime(.035,ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.035);
-  osc.connect(gain);gain.connect(ctx.destination);
-  osc.start();osc.stop(ctx.currentTime+.04);osc.onended=()=>ctx.close();
- }catch(e){}
+  if(!soundEnabled)return;
+  try{
+    const AudioContext=window.AudioContext||window.webkitAudioContext;
+    const ctx=new AudioContext();
+    const oscillator=ctx.createOscillator();
+    const gain=ctx.createGain();
+    oscillator.type="square";
+    oscillator.frequency.value=850;
+    gain.gain.setValueAtTime(.035,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.035);
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+    oscillator.start();
+    oscillator.stop(ctx.currentTime+.04);
+    oscillator.onended=()=>ctx.close();
+  }catch(e){}
 }
+
 document.getElementById("soundToggle").onclick=()=>{
- soundEnabled=!soundEnabled;localStorage.setItem("studyx-sound",soundEnabled?"on":"off");
- updateSoundButton();clickSound();
+  soundEnabled=!soundEnabled;
+  localStorage.setItem("studyx-sound",soundEnabled?"on":"off");
+  updateSoundButton();
+  clickSound();
 };
+
 updateSoundButton();
+
 document.addEventListener("click",e=>{
- if(e.target.closest("button")&&!e.target.closest("#soundToggle"))clickSound();
+  if(e.target.closest("button") && !e.target.closest("#soundToggle"))clickSound();
 });
 
-/* SUBJECT LIBRARY */
-const subjects=[["Mathematics","📐"],["Science","🔬"],["Social Science","🌍"],["English","📚"],["Hindi","✍️"],["Marathi","📖"]];
+/* SUBJECTS */
+const subjects=[
+  ["Mathematics","📐"],
+  ["Science","🔬"],
+  ["Social Science","🌍"],
+  ["English","📚"],
+  ["Hindi","✍️"],
+  ["Marathi","📖"]
+];
+
 const subjectGrid=document.getElementById("subjectGrid");
+
 subjects.forEach(([name,icon])=>{
- const card=document.createElement("article");card.className="card glass";
- card.innerHTML=`<div class="card-icon">${icon}</div><h3>${name}</h3><p>Explore learning resources.</p><button class="primary">Open Library</button>`;
- card.querySelector("button").onclick=()=>openLibrary(name);subjectGrid.appendChild(card);
+  const card=document.createElement("article");
+  card.className="card glass";
+  card.innerHTML=`<div class="card-icon">${icon}</div><h3>${name}</h3><p>Explore learning resources.</p><button class="primary">Open Library</button>`;
+  card.querySelector("button").onclick=()=>openLibrary(name);
+  subjectGrid.appendChild(card);
 });
+
 function openLibrary(subject){
- currentSubject=subject;
- document.getElementById("libraryTitle").textContent=subject+" Library";
- document.getElementById("librarySearch").value="";
- document.getElementById("libraryCategory").value="";
- showPage("library");renderLibrary();
+  currentSubject=subject;
+  document.getElementById("libraryTitle").textContent=subject+" Library";
+  document.getElementById("librarySearch").value="";
+  document.getElementById("libraryCategory").value="";
+  showPage("library");
+  renderLibrary();
 }
+
+/* SAFE MATERIAL CARD RENDERING */
 function createMaterialCard(item){
- const card=document.createElement("article");card.className="card glass";
- const type=document.createElement("small");type.textContent=item.material_type||"Notes";
- const title=document.createElement("h3");title.textContent=item.title;
- const subject=document.createElement("p");subject.textContent=item.subject;
- const open=document.createElement("button");open.className="primary";open.textContent="Open PDF";
- open.onclick=async()=>{
-  if(!db)return alert("Database connection unavailable.");
-  const {data,error}=await db.storage.from(BUCKET).createSignedUrl(item.file_path,300);
-  if(error||!data?.signedUrl)return alert("Unable to open this PDF.");
-  window.open(data.signedUrl,"_blank","noopener");
- };
- card.append(type,title,subject,open);return card;
+  const card=document.createElement("article");
+  card.className="card glass material-card";
+
+  const type=document.createElement("small");
+  type.textContent=item.material_type||"Notes";
+
+  const title=document.createElement("h3");
+  title.textContent=item.title;
+
+  const subject=document.createElement("p");
+  subject.textContent=item.subject;
+
+  const open=document.createElement("button");
+  open.className="primary";
+  open.textContent="Open PDF";
+
+  open.onclick=async()=>{
+    if(!db)return alert("Database connection unavailable.");
+    const {data,error}=await db.storage.from(BUCKET)
+      .createSignedUrl(item.file_path,300);
+
+    if(error||!data?.signedUrl){
+      alert("Unable to open this PDF.");
+      return;
+    }
+    window.open(data.signedUrl,"_blank","noopener");
+  };
+
+  card.append(type,title,subject,open);
+  return card;
 }
-function renderInto(id,list){
- const c=document.getElementById(id);c.replaceChildren();
- if(!list.length){const e=document.createElement("div");e.className="empty glass";e.textContent="No materials found.";c.append(e);return;}
- list.forEach(m=>c.append(createMaterialCard(m)));
+
+function renderInto(containerId,list){
+  const container=document.getElementById(containerId);
+  container.replaceChildren();
+
+  if(!list.length){
+    const empty=document.createElement("div");
+    empty.className="empty glass";
+    empty.textContent=db?"No materials found.":"Database connection unavailable.";
+    container.appendChild(empty);
+    return;
+  }
+
+  list.forEach(item=>container.appendChild(createMaterialCard(item)));
 }
+
 function renderLibrary(){
- const search=document.getElementById("librarySearch").value.toLowerCase();
- const category=document.getElementById("libraryCategory").value;
- renderInto("libraryGrid",materials.filter(m=>m.subject===currentSubject&&(!category||m.material_type===category)&&(m.title||"").toLowerCase().includes(search)));
+  const search=document.getElementById("librarySearch").value.toLowerCase();
+  const category=document.getElementById("libraryCategory").value;
+
+  const list=materials.filter(m=>
+    m.subject===currentSubject &&
+    (!category||m.material_type===category) &&
+    (m.title||"").toLowerCase().includes(search)
+  );
+
+  renderInto("libraryGrid",list);
 }
+
 document.getElementById("librarySearch").oninput=renderLibrary;
 document.getElementById("libraryCategory").onchange=renderLibrary;
 
-/* SUPABASE */
+/* SUPABASE INITIALISATION */
 async function initialiseSupabase(){
- try{
-  if(!window.supabase){console.error("Supabase library did not load.");return;}
-  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-  await loadMaterials();
-  await restoreAdminSession();
-  await restoreStudentSession();
- }catch(e){console.error("Supabase initialisation error",e);}
-}
-async function loadMaterials(){
- if(!db)return;
- const {data,error}=await db.from("study_materials").select("*").order("created_at",{ascending:false});
- if(error){console.error(error);return;}
- materials=data||[];
- renderLibrary();
- renderInto("notesGrid",materials.filter(m=>m.material_type==="Notes"));
- renderInto("lecturesGrid",materials.filter(m=>m.material_type==="Lectures"));
- renderInto("mcqGrid",materials.filter(m=>m.material_type==="MCQ Tests"));
-}
+  try{
+    if(!window.supabase){
+      console.error("Supabase library did not load.");
+      return;
+    }
 
-/* ADMIN */
-document.getElementById("loginButton").onclick=async()=>{
- const email=document.getElementById("adminEmail").value.trim();
- const password=document.getElementById("adminPassword").value;
- const status=document.getElementById("loginStatus");
- if(!db)return status.textContent="Database connection unavailable.";
- if(!email||!password)return status.textContent="Enter email and password.";
- status.textContent="Signing in...";
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error)return status.textContent=error.message;
- if(data.user.id!==ADMIN_UID){await db.auth.signOut();return status.textContent="Access denied.";}
- adminUser=data.user;showAdmin();
-};
-async function restoreAdminSession(){
- if(!db)return;
- const {data}=await db.auth.getSession();
- if(data.session?.user?.id===ADMIN_UID){adminUser=data.session.user;showAdmin();}
-}
-function showAdmin(){
- document.getElementById("loginBox").classList.add("hidden");
- document.getElementById("uploadBox").classList.remove("hidden");
-}
-document.getElementById("logoutButton").onclick=async()=>{
- if(db)await db.auth.signOut();adminUser=null;
- document.getElementById("loginBox").classList.remove("hidden");
- document.getElementById("uploadBox").classList.add("hidden");
-};
-document.getElementById("uploadButton").onclick=async()=>{
- const status=document.getElementById("uploadStatus");
- const title=document.getElementById("materialTitle").value.trim();
- const subject=document.getElementById("materialSubject").value;
- const type=document.getElementById("materialType").value;
- const file=document.getElementById("pdfFile").files[0];
- if(!db||!adminUser)return status.textContent="Please log in as administrator.";
- if(!title||!file)return status.textContent="Enter a title and select a PDF.";
- if(file.type!=="application/pdf")return status.textContent="Only PDF files are allowed.";
- if(file.size>50*1024*1024)return status.textContent="File exceeds the 50 MB limit.";
- const {data:sd}=await db.auth.getSession();
- if(sd.session?.user?.id!==ADMIN_UID)return status.textContent="Admin session is not valid.";
- const path=`${Date.now()}-${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
- status.textContent="Uploading PDF...";
- const {error:ue}=await db.storage.from(BUCKET).upload(path,file,{contentType:"application/pdf",upsert:false});
- if(ue)return status.textContent="Upload failed: "+ue.message;
- const {error:ie}=await db.from("study_materials").insert({title,subject,file_path:path,material_type:type});
- if(ie){await db.storage.from(BUCKET).remove([path]);return status.textContent="Database error: "+ie.message;}
- status.textContent="Upload successful!";
- document.getElementById("materialTitle").value="";
- document.getElementById("pdfFile").value="";
- await loadMaterials();
-};
-
-/* STUDENT AUTHENTICATION */
-function setStudentUI(){
- document.getElementById("studentAuth").classList.add("hidden");
- document.getElementById("quizDashboard").classList.remove("hidden");
- document.getElementById("studentWelcome").textContent=studentUser?"Welcome, "+(studentUser.user_metadata?.display_name||studentUser.email):"Welcome, Guest";
- document.getElementById("studentAccountStatus").textContent=studentUser?"Signed in — results can be saved":"Guest mode — results are not saved";
-}
-async function restoreStudentSession(){
- if(!db)return;
- const {data}=await db.auth.getSession();
- if(data.session?.user){studentUser=data.session.user;guestMode=false;setStudentUI();}
-}
-document.getElementById("studentLogin").onclick=async()=>{
- const email=document.getElementById("studentEmail").value.trim();
- const password=document.getElementById("studentPassword").value;
- const status=document.getElementById("authStatus");
- if(!db)return status.textContent="Database connection unavailable.";
- if(!email||!password)return status.textContent="Enter email and password.";
- status.textContent="Signing in...";
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error)return status.textContent=error.message;
- studentUser=data.user;guestMode=false;setStudentUI();
-};
-document.getElementById("studentSignup").onclick=async()=>{
- const name=document.getElementById("studentName").value.trim();
- const email=document.getElementById("studentEmail").value.trim();
- const password=document.getElementById("studentPassword").value;
- const status=document.getElementById("authStatus");
- if(!db)return status.textContent="Database connection unavailable.";
- if(!name||!email||password.length<6)return status.textContent="Enter a display name, email and password of at least 6 characters.";
- status.textContent="Creating account...";
- const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name}}});
- if(error)return status.textContent=error.message;
- if(data.session){studentUser=data.user;guestMode=false;setStudentUI();}
- else status.textContent="Account created. Check your email for confirmation, then sign in.";
-};
-document.getElementById("guestContinue").onclick=()=>{
- studentUser=null;guestMode=true;setStudentUI();
-};
-document.getElementById("studentLogout").onclick=async()=>{
- if(db&&studentUser)await db.auth.signOut();
- studentUser=null;guestMode=false;
- document.getElementById("quizDashboard").classList.add("hidden");
- document.getElementById("studentAuth").classList.remove("hidden");
-};
-
-/* SUBJECT TEST CARDS */
-const subjectIcons={Biology:"🧬",Physics:"⚡",Chemistry:"🧪",History:"🏛️",Civics:"⚖️",Geography:"🌍",Economics:"📈",Mathematics:"📐"};
-const testSubjects=document.getElementById("testSubjects");
-Object.keys(questionBank).forEach(subject=>{
- const card=document.createElement("article");card.className="card glass";
- const icon=document.createElement("div");icon.className="card-icon";icon.textContent=subjectIcons[subject];
- const h=document.createElement("h3");h.textContent=subject;
- const p=document.createElement("p");p.textContent="20 MCQs · 100 marks · +5 / −1";
- const b=document.createElement("button");b.className="primary";b.textContent="Start Test";
- b.onclick=()=>startTest(subject);
- card.append(icon,h,p,b);testSubjects.append(card);
-});
-
-/* TEST ENGINE */
-function startTest(subject){
- currentTest=subject;currentIndex=0;answers=Array(20).fill(null);lastResult=null;
- document.getElementById("quizDashboard").classList.add("hidden");
- document.getElementById("resultArea").classList.add("hidden");
- document.getElementById("testArea").classList.remove("hidden");
- document.getElementById("testSubjectName").textContent=subject.toUpperCase();
- document.getElementById("testHeading").textContent=subject+" Test";
- renderQuestion();
-}
-function renderQuestion(){
- const q=questionBank[currentTest][currentIndex];
- document.getElementById("questionCounter").textContent=`Question ${currentIndex+1} of 20`;
- document.getElementById("testProgress").style.width=((currentIndex+1)/20*100)+"%";
- document.getElementById("answeredCount").textContent=`Answered: ${answers.filter(x=>x!==null).length}/20`;
- document.getElementById("questionStatus").textContent=answers[currentIndex]===null?"Not answered":"Answer selected";
- document.getElementById("questionText").textContent=(currentIndex+1)+". "+q[0];
- const box=document.getElementById("questionOptions");box.replaceChildren();
- q[1].forEach((option,i)=>{
-  const b=document.createElement("button");b.className="quiz-option";
-  b.textContent=String.fromCharCode(65+i)+". "+option;
-  if(answers[currentIndex]===i)b.classList.add("selected");
-  b.onclick=()=>{answers[currentIndex]=i;renderQuestion();};
-  box.append(b);
- });
- document.getElementById("previousQuestion").disabled=currentIndex===0;
- document.getElementById("nextQuestion").disabled=currentIndex===19;
- renderNavigator();
-}
-function renderNavigator(){
- const box=document.getElementById("questionNavigator");box.replaceChildren();
- answers.forEach((a,i)=>{
-  const b=document.createElement("button");b.className=a===null?"secondary":"primary";
-  b.textContent=i+1;b.style.minHeight="42px";
-  b.onclick=()=>{currentIndex=i;renderQuestion();};
-  box.append(b);
- });
-}
-document.getElementById("previousQuestion").onclick=()=>{if(currentIndex>0){currentIndex--;renderQuestion();}};
-document.getElementById("nextQuestion").onclick=()=>{if(currentIndex<19){currentIndex++;renderQuestion();}};
-document.getElementById("submitTest").onclick=()=>{
- const unanswered=answers.filter(x=>x===null).length;
- if(unanswered&&!confirm(`You have ${unanswered} unanswered questions. Submit anyway?`))return;
- finishTest();
-};
-
-/* SCORECARD AND ANSWER REVIEW */
-async function finishTest(){
- const qs=questionBank[currentTest];
- let correct=0,wrong=0,unanswered=0;
- qs.forEach((q,i)=>{
-  if(answers[i]===null)unanswered++;
-  else if(answers[i]===q[2])correct++;
-  else wrong++;
- });
- const positive=correct*5,negative=wrong;
- const score=positive-negative;
- const percentage=score;
- lastResult={subject:currentTest,correct,wrong,unanswered,positive,negative,score,answers:[...answers]};
- document.getElementById("testArea").classList.add("hidden");
- document.getElementById("resultArea").classList.remove("hidden");
- document.getElementById("resultTitle").textContent="Test Completed!";
- document.getElementById("resultSubject").textContent=currentTest+" · CBSE Class 10";
- document.getElementById("finalScore").textContent=score+"/100";
- document.getElementById("resultCorrect").textContent=correct;
- document.getElementById("resultWrong").textContent=wrong;
- document.getElementById("resultUnanswered").textContent=unanswered;
- document.getElementById("positiveMarks").textContent="+"+positive;
- document.getElementById("negativeMarks").textContent="−"+negative;
- document.getElementById("resultPercentage").textContent=percentage+"%";
- document.getElementById("resultPercentile").textContent="—";
- document.getElementById("percentileMessage").textContent="";
-
- document.getElementById("reviewArea").classList.add("hidden");
- document.getElementById("reviewArea").replaceChildren();
-
- if(studentUser&&db){
-  document.getElementById("percentileMessage").textContent="Saving your result and calculating percentile...";
-  const {error}=await db.from("test_results").insert({
-   user_id:studentUser.id,
-   display_name:studentUser.user_metadata?.display_name||studentUser.email||"Student",
-   subject:currentTest,
-   correct_answers:correct,
-   incorrect_answers:wrong,
-   unanswered,
-   score
-  });
-  if(error){
-   document.getElementById("percentileMessage").textContent="Result shown, but database saving failed: "+error.message;
-  }else{
-   const {data:percentileData,error:percentileError}=await db.rpc("get_test_percentile",{p_subject:currentTest,p_score:score});
-   if(percentileError){
-    document.getElementById("percentileMessage").textContent="Result saved. Percentile is unavailable until the database function is configured.";
-   }else{
-    const value=Number(percentileData);
-    document.getElementById("resultPercentile").textContent=Number.isFinite(value)?value.toFixed(2)+"%":"—";
-    document.getElementById("percentileMessage").textContent="Percentile compares your score with submitted attempts in this subject.";
-   }
+    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    await loadMaterials();
+    await restoreAdminSession();
+  }catch(error){
+    console.error("Supabase initialisation error:",error);
   }
- }else{
-  document.getElementById("percentileMessage").textContent="Guest result: sign in to save your score and calculate a percentile.";
- }
 }
-document.getElementById("reviewAnswers").onclick=()=>{
- const area=document.getElementById("reviewArea");
- area.classList.toggle("hidden");
- if(area.dataset.ready==="yes")return;
- area.dataset.ready="yes";
- const heading=document.createElement("h2");heading.textContent="Answer Review";area.append(heading);
- questionBank[lastResult.subject].forEach((q,i)=>{
-  const item=document.createElement("div");item.className="review-item glass";
-  const title=document.createElement("h3");title.textContent=`${i+1}. ${q[0]}`;
-  const correct=document.createElement("p");correct.textContent="Correct answer: "+String.fromCharCode(65+q[2])+". "+q[1][q[2]];
-  const chosen=document.createElement("p");
-  chosen.textContent=lastResult.answers[i]===null?"Your answer: Not attempted":"Your answer: "+String.fromCharCode(65+lastResult.answers[i])+". "+q[1][lastResult.answers[i]];
-  chosen.style.color=lastResult.answers[i]===q[2]?"#39c98a":lastResult.answers[i]===null?"var(--muted)":"#ff6577";
-  item.append(title,correct,chosen);area.append(item);
- });
-};
-document.getElementById("retakeTest").onclick=()=>startTest(lastResult.subject);
-document.getElementById("backToTests").onclick=()=>{
- document.getElementById("resultArea").classList.add("hidden");
- document.getElementById("quizDashboard").classList.remove("hidden");
+
+async function loadMaterials(){
+  if(!db)return;
+
+  const {data,error}=await db.from("study_materials")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  materials=data||[];
+
+  renderLibrary();
+  renderInto("notesGrid",materials.filter(m=>m.material_type==="Notes"));
+  renderInto("lecturesGrid",materials.filter(m=>m.material_type==="Lectures"));
+  renderInto("mcqGrid",materials.filter(m=>m.material_type==="MCQ Tests"));
+}
+
+/* ADMIN LOGIN */
+document.getElementById("loginButton").onclick=async()=>{
+  const email=document.getElementById("adminEmail").value.trim();
+  const password=document.getElementById("adminPassword").value;
+  const status=document.getElementById("loginStatus");
+
+  if(!db)return status.textContent="Database connection unavailable.";
+  if(!email||!password)return status.textContent="Enter email and password.";
+
+  status.textContent="Signing in...";
+
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+
+  if(error){
+    status.textContent=error.message;
+    return;
+  }
+
+  if(data.user.id!==ADMIN_UID){
+    await db.auth.signOut();
+    status.textContent="Access denied. Not an authorised administrator.";
+    return;
+  }
+
+  adminUser=data.user;
+  showAdmin();
 };
 
-/* FOOTER */
+async function restoreAdminSession(){
+  if(!db)return;
+  const {data}=await db.auth.getSession();
+  if(data.session?.user?.id===ADMIN_UID){
+    adminUser=data.session.user;
+    showAdmin();
+  }
+}
+
+function showAdmin(){
+  document.getElementById("loginBox").hidden=true;
+  document.getElementById("uploadBox").hidden=false;
+}
+
+document.getElementById("logoutButton").onclick=async()=>{
+  if(db)await db.auth.signOut();
+  adminUser=null;
+  document.getElementById("loginBox").hidden=false;
+  document.getElementById("uploadBox").hidden=true;
+};
+
+/* PDF UPLOAD */
+document.getElementById("uploadButton").onclick=async()=>{
+  const status=document.getElementById("uploadStatus");
+  const title=document.getElementById("materialTitle").value.trim();
+  const subject=document.getElementById("materialSubject").value;
+  const type=document.getElementById("materialType").value;
+  const file=document.getElementById("pdfFile").files[0];
+
+  if(!db||!adminUser)return status.textContent="Please log in as administrator.";
+  if(!title||!file)return status.textContent="Enter a title and select a PDF.";
+  if(file.type!=="application/pdf")return status.textContent="Only PDF files are allowed.";
+  if(file.size>50*1024*1024)return status.textContent="File exceeds the 50 MB limit.";
+
+  const {data:sessionData}=await db.auth.getSession();
+  if(sessionData.session?.user?.id!==ADMIN_UID){
+    return status.textContent="Admin session is not valid.";
+  }
+
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path=`${Date.now()}-${crypto.randomUUID()}-${safeName}`;
+
+  status.textContent="Uploading PDF...";
+
+  const {error:uploadError}=await db.storage.from(BUCKET)
+    .upload(path,file,{contentType:"application/pdf",upsert:false});
+
+  if(uploadError){
+    status.textContent="Upload failed: "+uploadError.message;
+    return;
+  }
+
+  const {error:insertError}=await db.from("study_materials").insert({
+    title,
+    subject,
+    file_path:path,
+    material_type:type
+  });
+
+  if(insertError){
+    await db.storage.from(BUCKET).remove([path]);
+    status.textContent="Database error: "+insertError.message;
+    return;
+  }
+
+  status.textContent="Upload successful!";
+  document.getElementById("materialTitle").value="";
+  document.getElementById("pdfFile").value="";
+  await loadMaterials();
+};
+
+/* QUIZ */
+const questions=[
+  {q:"Which is the first prime number?",o:["1","2","4","6"],a:1},
+  {q:"What is the value of 5²?",o:["10","15","20","25"],a:3},
+  {q:"Which gas do plants absorb?",o:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],a:1},
+  {q:"What is the SI unit of force?",o:["Joule","Watt","Newton","Pascal"],a:2},
+  {q:"How many sides does a hexagon have?",o:["5","6","7","8"],a:1}
+];
+
+let questionIndex=0;
+let score=0;
+let answered=false;
+
+function showQuestion(){
+  answered=false;
+  const q=questions[questionIndex];
+  document.getElementById("quizQuestion").textContent=q.q;
+  document.getElementById("quizStatus").textContent=
+    `Question ${questionIndex+1} of ${questions.length} · Score: ${score}`;
+  document.getElementById("quizNext").disabled=true;
+
+  const box=document.getElementById("quizOptions");
+  box.replaceChildren();
+
+  q.o.forEach((option,index)=>{
+    const button=document.createElement("button");
+    button.className="secondary";
+    button.textContent=option;
+    button.onclick=()=>{
+      if(answered)return;
+      answered=true;
+
+      if(index===q.a){
+        score++;
+        document.getElementById("quizStatus").textContent="Correct answer!";
+      }else{
+        document.getElementById("quizStatus").textContent=
+          "Incorrect. Correct answer: "+q.o[q.a];
+      }
+
+      [...box.children].forEach((b,i)=>b.disabled=true);
+      document.getElementById("quizNext").disabled=false;
+    };
+    box.appendChild(button);
+  });
+}
+
+document.getElementById("quizStart").onclick=()=>{
+  questionIndex=0;
+  score=0;
+  showQuestion();
+};
+
+document.getElementById("quizNext").onclick=()=>{
+  questionIndex++;
+  if(questionIndex>=questions.length){
+    document.getElementById("quizQuestion").textContent="Quiz Completed!";
+    document.getElementById("quizOptions").replaceChildren();
+    document.getElementById("quizStatus").textContent=
+      `Your final score: ${score}/${questions.length}`;
+    document.getElementById("quizNext").disabled=true;
+    return;
+  }
+  showQuestion();
+};
+
+document.getElementById("quizRestart").onclick=()=>{
+  questionIndex=0;
+  score=0;
+  document.getElementById("quizQuestion").textContent="Ready to begin?";
+  document.getElementById("quizOptions").replaceChildren();
+  document.getElementById("quizStatus").textContent="Press Start Quiz to begin.";
+  document.getElementById("quizNext").disabled=true;
+};
+
 document.getElementById("year").textContent=new Date().getFullYear();
+
 initialiseSupabase();
 </script>
+
 </body>
 </html>
