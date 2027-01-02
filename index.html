@@ -423,6 +423,52 @@ body.light,body.arctic,body.sky{color-scheme:light}body:not(.light):not(.arctic)
   }
 }
 [hidden]{display:none!important}
+
+/* STUDY_X COMPLETE VISUAL REFRESH */
+:root{--glass-alpha:.42;--ui-radius:24px}
+html{scroll-behavior:smooth}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 12% 4%,color-mix(in srgb,var(--accent) 23%,transparent),transparent 36%),radial-gradient(ellipse at 90% 78%,color-mix(in srgb,var(--accent2) 19%,transparent),transparent 38%),linear-gradient(145deg,var(--bg),color-mix(in srgb,var(--bg) 78%,#17264a));background-attachment:fixed}
+header.glass,.nav.glass,.card.glass,.form-box.glass,footer.glass,.hero{background:color-mix(in srgb,var(--bg) calc(100% - var(--glass-alpha)*100%),rgba(255,255,255,.24) calc(var(--glass-alpha)*100%));border:1px solid color-mix(in srgb,var(--border) 75%,white 25%);box-shadow:0 18px 55px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(28px) saturate(155%);-webkit-backdrop-filter:blur(28px) saturate(155%)}
+header{width:min(1320px,95%);padding:15px 22px;border-radius:25px;top:10px}
+.logo{font-size:27px;letter-spacing:1.8px;text-shadow:0 0 25px color-mix(in srgb,var(--accent) 35%,transparent)}
+.header-actions{display:flex;align-items:center;gap:9px}
+.icon-btn{width:43px;height:43px;border-radius:15px;border:1px solid var(--border);background:var(--glass);color:var(--text);font-size:19px;position:relative}
+#notifyDot{position:absolute;width:7px;height:7px;border-radius:50%;background:#ff637d;top:7px;right:7px}
+.menu-btn,.primary{border-radius:15px;padding:12px 19px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 25px color-mix(in srgb,var(--accent) 24%,transparent);color:white}
+.secondary{border-radius:15px;padding:11px 17px;background:color-mix(in srgb,var(--glass) 80%,transparent);border:1px solid var(--border);color:var(--text)}
+.nav{width:min(1320px,95%);padding:10px;border-radius:22px;gap:6px;box-shadow:0 12px 35px rgba(0,0,0,.14)}
+.nav button{border-radius:14px;padding:12px 17px;font-size:13px;transition:background .2s,color .2s,border .2s}
+.nav button.active{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 25%,transparent),color-mix(in srgb,var(--accent2) 20%,transparent));border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+main{width:min(1320px,95%);margin:30px auto 70px}
+.hero{min-height:470px;padding:clamp(28px,6vw,76px);border-radius:34px;position:relative;isolation:isolate}
+.hero:after{content:"X";position:absolute;right:5%;bottom:-105px;font-size:clamp(230px,35vw,440px);font-weight:1000;line-height:1;color:color-mix(in srgb,var(--accent) 8%,transparent);z-index:-1;pointer-events:none}
+.hero h1{font-size:clamp(44px,7vw,82px);letter-spacing:-3px}
+.hero p{font-size:clamp(16px,2vw,19px)}
+.eyebrow{letter-spacing:2.5px;font-size:11px}
+.section-heading{margin:38px 0 25px}.section-heading h2{font-size:clamp(27px,4vw,39px);letter-spacing:-1px}
+.grid{gap:20px}
+.card,.form-box{border-radius:25px;padding:24px;transition:transform .22s,border-color .22s,box-shadow .22s}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 50%,var(--border));box-shadow:0 22px 55px rgba(0,0,0,.24)}
+.card-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:18px;background:color-mix(in srgb,var(--accent) 15%,transparent);font-size:27px;margin-bottom:18px}
+.card h3{font-size:19px}.card p{margin:8px 0 15px}
+.field{width:100%;border:1px solid var(--border);border-radius:14px;padding:13px 15px;background:color-mix(in srgb,var(--bg) 76%,transparent);color:var(--text);outline:none;margin:7px 0}
+.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.field option{background:var(--bg);color:var(--text)}
+.menu-panel{right:0;top:62px;width:min(390px,92vw);padding:19px;border-radius:22px;display:none;box-shadow:0 22px 65px rgba(0,0,0,.4)}
+.menu-panel.open{display:block}.menu-panel button{margin:4px 3px;border-radius:12px}
+.notification-panel{border-radius:22px;box-shadow:0 22px 65px rgba(0,0,0,.4)}
+.theme-grid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.theme-grid button{border-radius:15px;padding:14px;background:rgba(9,15,31,.94)!important;transition:.2s}.theme-grid button:hover,.theme-grid button.selected{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+#transparency,#brightness{accent-color:var(--accent);height:7px;padding:0;background:transparent;border:0}
+.setting-control{margin-top:18px}.setting-control label{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700}
+.test-panel,.test-result{border-radius:26px}.test-option{border-radius:15px;padding:16px 18px;transition:.18s}.test-option:hover{border-color:var(--accent);transform:translateX(3px)}
+.progress{height:9px;border-radius:20px}.progress span{border-radius:20px}
+.pill{background:color-mix(in srgb,var(--accent) 13%,transparent)}
+.timer-display{font-variant-numeric:tabular-nums}
+footer{width:min(1320px,95%);margin:25px auto;border-radius:24px!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:650px){header{width:96%;padding:12px 14px}.logo{font-size:22px}.nav{width:96%;margin:10px auto}.nav button{padding:10px 13px}main{width:94%;margin-top:18px}.hero{min-height:390px;padding:28px;border-radius:25px}.hero h1{letter-spacing:-2px}.card,.form-box{padding:19px}.section-heading{margin:25px 0 18px}.test-top{align-items:flex-start;flex-direction:column}.row{gap:8px}.row button{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
 </style>
 </head>
 
@@ -431,7 +477,7 @@ body.light,body.arctic,body.sky{color-scheme:light}body:not(.light):not(.arctic)
 <header class="glass">
   <div class="logo">STUDY<span>_X</span></div>
 
-  <div class="header-actions"><button class="icon-btn" id="notifyButton" aria-label="Notifications">🔔<i id="notifyDot"></i></button><button class="menu-btn" id="menuButton">☰</button></div>
+  <div class="header-actions"><button class="icon-btn" id="notifyButton" aria-label="Notifications">🔔<i id="notifyDot"></i></button><button class="icon-btn" id="fullscreenToggle" aria-label="Toggle full screen" title="Full screen">⛶</button><button class="menu-btn" id="menuButton">☰</button></div>
 
   <div class="notification-panel glass" id="notificationPanel"><h3>🔔 Notifications</h3><p>Welcome to the upgraded STUDY_X learning space.</p><p>Explore the 8-subject MCQ Test Centre and Focus Timer.</p></div>
   <div class="menu-panel glass" id="menuPanel">
@@ -533,7 +579,7 @@ body.light,body.arctic,body.sky{color-scheme:light}body:not(.light):not(.arctic)
 </section>
 <section class="page" id="settings">
  <div class="section-heading"><div class="eyebrow">PERSONALISE YOUR SPACE</div><h2>Settings & Focus</h2><p>Choose a theme, adjust glass transparency and focus on your learning.</p></div>
- <div class="grid"><div class="card glass"><h3>🎨 Colour themes</h3><div class="theme-grid" id="themeChoices"></div><label for="transparency">Glass transparency <strong id="transparencyValue">75%</strong></label><input id="transparency" type="range" min="25" max="95" value="75" class="field"></div>
+ <div class="grid"><div class="card glass"><h3>🎨 Colour themes</h3><div class="theme-grid" id="themeChoices"></div><label for="transparency">Glass transparency <strong id="transparencyValue">75%</strong></label><input id="transparency" type="range" min="25" max="95" value="75" class="field"><div class="setting-control"><label for="brightness">☀️ Display brightness <strong id="brightnessValue">100%</strong></label><input id="brightness" type="range" min="55" max="120" value="100" class="field"></div><div class="setting-control"><label>🫧 iPhone-style glass interface</label><p>Adjust the transparency above to control the frosted-glass effect.</p></div><button class="secondary" id="settingsSoundToggle" type="button">🔊 Sound settings</button><button class="secondary" id="settingsFullscreen" type="button">⛶ Enter full screen</button></div>
  <div class="card glass"><h3>⏱️ Focus Study Timer</h3><p>Study for 25 minutes, then take a 5-minute break.</p><div id="timerMode" class="pill">FOCUS SESSION</div><div id="timerDisplay" class="timer-display">25:00</div><div class="row"><button class="primary" id="timerStart">Start</button><button class="secondary" id="timerPause">Pause</button><button class="secondary" id="timerReset">Reset</button></div><button class="secondary" id="timerSwitch">Switch to Break</button></div></div>
 </section>
 
@@ -785,77 +831,76 @@ function renderLibrary(){
 document.getElementById("librarySearch").oninput=renderLibrary;
 document.getElementById("libraryCategory").onchange=renderLibrary;
 
-/* SUPABASE INITIALISATION */
+/* SUPABASE INITIALISATION + RESILIENT ADMIN AUTH */
 async function initialiseSupabase(){
+  const loginStatus=document.getElementById("loginStatus");
   try{
-    if(!window.supabase){
-      console.error("Supabase library did not load.");
+    if(!window.supabase?.createClient){
+      loginStatus.textContent="Supabase library did not load. Check your internet connection and refresh.";
       return;
     }
-
-    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-    await loadMaterials();
+    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+      auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+    });
+    loginStatus.textContent="Connecting to secure admin login…";
     await restoreAdminSession();
+    await loadMaterials();
+    if(!adminUser) loginStatus.textContent="Sign in with the authorised administrator account.";
   }catch(error){
     console.error("Supabase initialisation error:",error);
+    loginStatus.textContent="Connection error: "+(error.message||"Please refresh and try again.");
   }
 }
 
 async function loadMaterials(){
   if(!db)return;
-
-  const {data,error}=await db.from("study_materials")
-    .select("*")
-    .order("created_at",{ascending:false});
-
-  if(error){
-    console.error(error);
-    return;
-  }
-
-  materials=data||[];
-
-  renderLibrary();
-  renderInto("notesGrid",materials.filter(m=>m.material_type==="Notes"));
-  renderInto("lecturesGrid",materials.filter(m=>m.material_type==="Lectures"));
-  renderInto("mcqGrid",materials.filter(m=>m.material_type==="MCQ Tests"));
+  try{
+    const {data,error}=await db.from("study_materials").select("*").order("created_at",{ascending:false});
+    if(error){console.error("Material loading error:",error);return;}
+    materials=data||[];
+    renderLibrary();
+    renderInto("notesGrid",materials.filter(m=>m.material_type==="Notes"));
+    renderInto("lecturesGrid",materials.filter(m=>m.material_type==="Lectures"));
+    renderInto("mcqGrid",materials.filter(m=>m.material_type==="MCQ Tests"));
+  }catch(error){console.error("Material loading failed:",error);}
 }
 
-/* ADMIN LOGIN */
+/* ADMIN LOGIN — only the configured admin UID is allowed */
 document.getElementById("loginButton").onclick=async()=>{
   const email=document.getElementById("adminEmail").value.trim();
   const password=document.getElementById("adminPassword").value;
   const status=document.getElementById("loginStatus");
-
-  if(!db)return status.textContent="Database connection unavailable.";
-  if(!email||!password)return status.textContent="Enter email and password.";
-
-  status.textContent="Signing in...";
-
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-
-  if(error){
-    status.textContent=error.message;
-    return;
-  }
-
-  if(data.user.id!==ADMIN_UID){
-    await db.auth.signOut();
-    status.textContent="Access denied. Not an authorised administrator.";
-    return;
-  }
-
-  adminUser=data.user;
-  showAdmin();
+  const button=document.getElementById("loginButton");
+  if(!db){status.textContent="Database is still connecting. Refresh the page and try again.";return;}
+  if(!email||!password){status.textContent="Enter your administrator email and password.";return;}
+  button.disabled=true; status.textContent="Verifying administrator account…";
+  try{
+    const {data,error}=await db.auth.signInWithPassword({email,password});
+    if(error){status.textContent="Login failed: "+error.message;return;}
+    if(!data?.user){status.textContent="Login failed: Supabase did not return a user.";return;}
+    if(data.user.id!==ADMIN_UID){
+      await db.auth.signOut();
+      adminUser=null;
+      status.textContent="Access denied. This account is not the STUDY_X administrator account.";
+      return;
+    }
+    adminUser=data.user;
+    status.textContent="Administrator verified.";
+    showAdmin();
+  }catch(error){
+    console.error("Admin login error:",error);
+    status.textContent="Login error: "+(error.message||"Check your connection and try again.");
+  }finally{button.disabled=false;}
 };
 
 async function restoreAdminSession(){
   if(!db)return;
-  const {data}=await db.auth.getSession();
-  if(data.session?.user?.id===ADMIN_UID){
-    adminUser=data.session.user;
-    showAdmin();
-  }
+  try{
+    const {data,error}=await db.auth.getSession();
+    if(error)throw error;
+    if(data.session?.user?.id===ADMIN_UID){adminUser=data.session.user;showAdmin();}
+    else{adminUser=null;document.getElementById("loginBox").hidden=false;document.getElementById("uploadBox").hidden=true;}
+  }catch(error){console.error("Session restore error:",error);}
 }
 
 function showAdmin(){
@@ -864,60 +909,45 @@ function showAdmin(){
 }
 
 document.getElementById("logoutButton").onclick=async()=>{
-  if(db)await db.auth.signOut();
+  try{if(db)await db.auth.signOut();}catch(error){console.error(error);}
   adminUser=null;
   document.getElementById("loginBox").hidden=false;
   document.getElementById("uploadBox").hidden=true;
+  document.getElementById("loginStatus").textContent="Signed out.";
 };
 
-/* PDF UPLOAD */
+/* PDF UPLOAD — report storage and database policy errors clearly */
 document.getElementById("uploadButton").onclick=async()=>{
   const status=document.getElementById("uploadStatus");
+  const button=document.getElementById("uploadButton");
   const title=document.getElementById("materialTitle").value.trim();
   const subject=document.getElementById("materialSubject").value;
   const type=document.getElementById("materialType").value;
   const file=document.getElementById("pdfFile").files[0];
-
-  if(!db||!adminUser)return status.textContent="Please log in as administrator.";
-  if(!title||!file)return status.textContent="Enter a title and select a PDF.";
-  if(file.type!=="application/pdf")return status.textContent="Only PDF files are allowed.";
-  if(file.size>50*1024*1024)return status.textContent="File exceeds the 50 MB limit.";
-
-  const {data:sessionData}=await db.auth.getSession();
-  if(sessionData.session?.user?.id!==ADMIN_UID){
-    return status.textContent="Admin session is not valid.";
-  }
-
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const path=`${Date.now()}-${crypto.randomUUID()}-${safeName}`;
-
-  status.textContent="Uploading PDF...";
-
-  const {error:uploadError}=await db.storage.from(BUCKET)
-    .upload(path,file,{contentType:"application/pdf",upsert:false});
-
-  if(uploadError){
-    status.textContent="Upload failed: "+uploadError.message;
-    return;
-  }
-
-  const {error:insertError}=await db.from("study_materials").insert({
-    title,
-    subject,
-    file_path:path,
-    material_type:type
-  });
-
-  if(insertError){
-    await db.storage.from(BUCKET).remove([path]);
-    status.textContent="Database error: "+insertError.message;
-    return;
-  }
-
-  status.textContent="Upload successful!";
-  document.getElementById("materialTitle").value="";
-  document.getElementById("pdfFile").value="";
-  await loadMaterials();
+  if(!db||!adminUser){status.textContent="Please sign in with the administrator account first.";return;}
+  if(!title||!file){status.textContent="Enter a title and select a PDF.";return;}
+  if(file.type!=="application/pdf"){status.textContent="Only PDF files are allowed.";return;}
+  if(file.size>50*1024*1024){status.textContent="File exceeds the 50 MB limit.";return;}
+  button.disabled=true;status.textContent="Checking administrator session…";
+  let path=null;
+  try{
+    const {data:sessionData,error:sessionError}=await db.auth.getSession();
+    if(sessionError)throw sessionError;
+    if(sessionData.session?.user?.id!==ADMIN_UID){adminUser=null;document.getElementById("loginBox").hidden=false;document.getElementById("uploadBox").hidden=true;throw new Error("Admin session expired. Please sign in again.");}
+    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+    path=`${Date.now()}-${crypto.randomUUID()}-${safeName}`;
+    status.textContent="Uploading PDF…";
+    const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{contentType:"application/pdf",upsert:false});
+    if(uploadError)throw new Error("Storage upload failed: "+uploadError.message);
+    status.textContent="Saving material details…";
+    const {error:insertError}=await db.from("study_materials").insert({title,subject,file_path:path,material_type:type});
+    if(insertError){await db.storage.from(BUCKET).remove([path]);throw new Error("Database save failed: "+insertError.message);}
+    status.textContent="Upload successful!";
+    document.getElementById("materialTitle").value="";
+    document.getElementById("pdfFile").value="";
+    await loadMaterials();
+  }catch(error){console.error("Upload error:",error);status.textContent=error.message||"Upload failed. Please try again.";}
+  finally{button.disabled=false;}
 };
 
 /* 8-SUBJECT MCQ TEST CENTRE — 20 QUESTIONS EACH */
@@ -1033,7 +1063,7 @@ const themeList=[['midnight','🌑 Midnight'],['ocean','🌊 Ocean'],['deep-spac
 const themeChoices=document.getElementById('themeChoices');function applyTheme(t){document.body.className=t==='midnight'?'':t;localStorage.setItem('studyx-theme',t);document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('selected',b.dataset.theme===t));document.querySelectorAll('#themeChoices button').forEach(b=>b.classList.toggle('selected',b.dataset.theme===t));}
 themeList.forEach(([key,label])=>{const b=document.createElement('button');b.textContent=label;b.dataset.theme=key;b.onclick=()=>applyTheme(key);themeChoices.appendChild(b)});
 const oldTheme=localStorage.getItem('studyx-theme')||'midnight';applyTheme(oldTheme);document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>applyTheme(b.dataset.theme));
-const transparency=document.getElementById('transparency');const savedAlpha=localStorage.getItem('studyx-transparency')||'75';transparency.value=savedAlpha;function setAlpha(v){const alpha=Number(v)/100;document.documentElement.style.setProperty('--glass-alpha',alpha);document.documentElement.style.setProperty('--glass',`rgba(255,255,255,${alpha*.1})`);document.getElementById('transparencyValue').textContent=v+'%';localStorage.setItem('studyx-transparency',v)}setAlpha(savedAlpha);transparency.oninput=()=>setAlpha(transparency.value);
+const transparency=document.getElementById('transparency');const savedAlpha=localStorage.getItem('studyx-transparency')||'75';transparency.value=savedAlpha;function setAlpha(v){const alpha=Number(v)/100;document.documentElement.style.setProperty('--glass-alpha',alpha);document.documentElement.style.setProperty('--glass',`rgba(255,255,255,${alpha*.22})`);document.documentElement.style.setProperty('--glass-alpha',alpha*.72);document.getElementById('transparencyValue').textContent=v+'%';localStorage.setItem('studyx-transparency',v)}setAlpha(savedAlpha);transparency.oninput=()=>setAlpha(transparency.value);
 /* NOTIFICATIONS */
 document.getElementById('notifyButton').onclick=()=>{document.getElementById('notificationPanel').classList.toggle('open');document.getElementById('notifyDot').style.display='none'};document.addEventListener('click',e=>{if(!e.target.closest('#notifyButton')&&!e.target.closest('#notificationPanel'))document.getElementById('notificationPanel').classList.remove('open')});
 /* FOCUS TIMER */
@@ -1041,6 +1071,31 @@ let timerSeconds=1500,timerInterval=null,breakMode=false;const timerDisplay=docu
 document.getElementById("year").textContent=new Date().getFullYear();
 
 initialiseSupabase();
+</script>
+
+
+<script>
+/* DISPLAY CONTROLS: persistent brightness and native fullscreen */
+(function(){
+ const slider=document.getElementById('brightness');
+ const value=document.getElementById('brightnessValue');
+ const topButton=document.getElementById('fullscreenToggle');
+ const settingsButton=document.getElementById('settingsFullscreen');
+ const soundSettings=document.getElementById('settingsSoundToggle');
+ if(slider){
+   const saved=localStorage.getItem('studyx-brightness')||'100';
+   slider.value=saved;
+   function setBrightness(v){document.documentElement.style.filter=`brightness(${Number(v)/100})`;value.textContent=v+'%';localStorage.setItem('studyx-brightness',v)}
+   setBrightness(saved);slider.addEventListener('input',()=>setBrightness(slider.value));
+ }
+ async function toggleFullscreen(){
+   try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen()}else{await document.exitFullscreen()}}
+   catch(err){alert('Full screen is not available in this browser window. Try pressing F11.');}
+ }
+ function syncFullscreen(){const on=!!document.fullscreenElement;if(topButton)topButton.textContent=on?'⛶':'⛶';if(settingsButton)settingsButton.textContent=on?'⛶ Exit full screen':'⛶ Enter full screen'}
+ topButton?.addEventListener('click',toggleFullscreen);settingsButton?.addEventListener('click',toggleFullscreen);document.addEventListener('fullscreenchange',syncFullscreen);syncFullscreen();
+ soundSettings?.addEventListener('click',()=>document.getElementById('soundToggle')?.click());
+})();
 </script>
 
 </body>
