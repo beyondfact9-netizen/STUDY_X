@@ -422,6 +422,7 @@ body.light,body.arctic,body.sky{color-scheme:light}body:not(.light):not(.arctic)
     margin-top:10px;
   }
 }
+[hidden]{display:none!important}
 </style>
 </head>
 
@@ -940,11 +941,93 @@ const bank={
 };
 let activeSubject='',activeQuestions=[],testIndex=0,testAnswers=[],testSubmitted=false;
 const testSubjects=document.getElementById('testSubjects');
-Object.keys(bank).forEach((name,i)=>{const c=document.createElement('article');c.className='card glass';c.innerHTML=`<div class="card-icon">${['🧬','⚡','🧪','📜','🏛️','🌍','📈','📐'][i]}</div><h3>${name}</h3><p>20 questions · +5 correct · −1 incorrect</p><button class="primary">Start Test</button>`;c.querySelector('button').onclick=()=>startTest(name);testSubjects.appendChild(c)});
-function startTest(subject){activeSubject=subject;activeQuestions=bank[subject];testIndex=0;testAnswers=Array(20).fill(null);testSubmitted=false;document.getElementById('testResult').hidden=true;document.getElementById('testPanel').hidden=false;document.getElementById('testTitle').textContent=subject+' Test';document.getElementById('testSubjectLabel').textContent='CBSE CLASS X · 2026–27';showTestQuestion();}
-function showTestQuestion(){const q=activeQuestions[testIndex];document.getElementById('testProgress').textContent=`Question ${testIndex+1}/20`;document.getElementById('testProgressBar').style.width=((testIndex+1)/20*100)+'%';document.getElementById('testQuestion').textContent=(testIndex+1)+'. '+q[0];document.getElementById('testFeedback').textContent=testAnswers[testIndex]===null?'Choose one answer.':'Your answer is saved.';const box=document.getElementById('testOptions');box.replaceChildren();q[1].forEach((opt,i)=>{const b=document.createElement('button');b.className='test-option'+(testAnswers[testIndex]===i?' chosen':'');b.textContent=String.fromCharCode(65+i)+'. '+opt;b.onclick=()=>{testAnswers[testIndex]=i;showTestQuestion()};box.appendChild(b)});document.getElementById('testPrev').disabled=testIndex===0;document.getElementById('testNext').hidden=testIndex===19;document.getElementById('testSubmit').hidden=testIndex!==19;}
-document.getElementById('testPrev').onclick=()=>{if(testIndex>0){testIndex--;showTestQuestion()}};document.getElementById('testNext').onclick=()=>{if(testIndex<19){testIndex++;showTestQuestion()}};
-document.getElementById('testSubmit').onclick=()=>{let correct=0,wrong=0,blank=0;testAnswers.forEach((a,i)=>{if(a===null)blank++;else if(a===activeQuestions[i][2])correct++;else wrong++});const score=correct*5-wrong;const pct=Math.max(0,Math.round(score));document.getElementById('testPanel').hidden=true;document.getElementById('testResult').hidden=false;document.getElementById('scoreNumber').textContent=score+'/100';document.getElementById('scoreDetails').textContent=`Correct: ${correct} · Incorrect: ${wrong} · Unanswered: ${blank} · Maximum: 100`;document.getElementById('percentileText').textContent='Estimated performance percentile: '+Math.min(99,Math.max(1,Math.round(pct)))+'th (indicative only; actual percentile requires results from other students).';};document.getElementById('testHome').onclick=()=>{document.getElementById('testResult').hidden=true;showPage('tests')};
+const testPanel=document.getElementById('testPanel');
+const testResult=document.getElementById('testResult');
+const byId=id=>document.getElementById(id);
+
+function showTestQuestion(){
+  if(!activeQuestions.length || !activeQuestions[testIndex]){
+    byId('testFeedback').textContent='Unable to load this question. Please return and start the test again.';
+    return;
+  }
+  const q=activeQuestions[testIndex];
+  byId('testProgress').textContent=`Question ${testIndex+1}/20`;
+  byId('testProgressBar').style.width=((testIndex+1)/activeQuestions.length*100)+'%';
+  byId('testQuestion').textContent=(testIndex+1)+'. '+q[0];
+  byId('testFeedback').textContent=testAnswers[testIndex]===null?'Choose one answer.':'Your answer is saved.';
+  const box=byId('testOptions');
+  box.replaceChildren();
+  q[1].forEach((opt,i)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='test-option'+(testAnswers[testIndex]===i?' chosen':'');
+    b.textContent=String.fromCharCode(65+i)+'. '+opt;
+    b.addEventListener('click',()=>{testAnswers[testIndex]=i;showTestQuestion()});
+    box.appendChild(b);
+  });
+  byId('testPrev').disabled=testIndex===0;
+  byId('testNext').hidden=testIndex===activeQuestions.length-1;
+  byId('testSubmit').hidden=testIndex!==activeQuestions.length-1;
+}
+
+function startTest(subject){
+  try{
+    if(!bank[subject] || bank[subject].length!==20) throw new Error('The '+subject+' question set could not be loaded.');
+    activeSubject=subject;
+    activeQuestions=bank[subject];
+    testIndex=0;
+    testAnswers=Array(activeQuestions.length).fill(null);
+    testSubmitted=false;
+    testResult.hidden=true;
+    testResult.style.display='none';
+    testPanel.hidden=false;
+    testPanel.style.display='block';
+    byId('testTitle').textContent=subject+' Test';
+    byId('testSubjectLabel').textContent='CBSE CLASS X · 2026–27';
+    showPage('tests');
+    showTestQuestion();
+    requestAnimationFrame(()=>testPanel.scrollIntoView({behavior:'smooth',block:'start'}));
+  }catch(err){
+    console.error('STUDY_X test start error:',err);
+    alert('Test could not start: '+(err.message||'Unknown error')+'. Please refresh the page and try again.');
+  }
+}
+
+if(testSubjects){
+  testSubjects.replaceChildren();
+  Object.keys(bank).forEach((name,i)=>{
+    const card=document.createElement('article');
+    card.className='card glass';
+    const icon=['🧬','⚡','🧪','📜','🏛️','🌍','📈','📐'][i];
+    card.innerHTML=`<div class="card-icon">${icon}</div><h3>${name}</h3><p>20 questions · +5 correct · −1 incorrect</p><button type="button" class="primary start-test-button">Start Test</button>`;
+    card.querySelector('button').addEventListener('click',()=>startTest(name));
+    testSubjects.appendChild(card);
+  });
+}
+
+byId('testPrev').addEventListener('click',()=>{if(testIndex>0){testIndex--;showTestQuestion()}});
+byId('testNext').addEventListener('click',()=>{if(testIndex<activeQuestions.length-1){testIndex++;showTestQuestion()}});
+byId('testSubmit').addEventListener('click',()=>{
+  if(testSubmitted || !activeQuestions.length)return;
+  testSubmitted=true;
+  let correct=0,wrong=0,blank=0;
+  testAnswers.forEach((a,i)=>{if(a===null)blank++;else if(a===activeQuestions[i][2])correct++;else wrong++});
+  const score=correct*5-wrong;
+  testPanel.hidden=true;testPanel.style.display='none';
+  testResult.hidden=false;testResult.style.display='block';
+  byId('scoreNumber').textContent=score+'/100';
+  byId('scoreDetails').textContent=`Correct: ${correct} · Incorrect: ${wrong} · Unanswered: ${blank} · Maximum: 100`;
+  const pct=Math.round((score/100)*100);
+  byId('percentileText').textContent='Performance: '+pct+'% of maximum marks. A true percentile can only be calculated by comparing results with other students.';
+  testResult.scrollIntoView({behavior:'smooth',block:'start'});
+});
+byId('testHome').addEventListener('click',()=>{
+  testResult.hidden=true;testResult.style.display='none';
+  testPanel.hidden=true;testPanel.style.display='none';
+  showPage('tests');
+  testSubjects.scrollIntoView({behavior:'smooth',block:'start'});
+});
+
 /* THEMES, PANEL CONTRAST AND TRANSPARENCY */
 const themeList=[['midnight','🌑 Midnight'],['ocean','🌊 Ocean'],['deep-space','🌌 Deep Space'],['arctic','🤍 Arctic'],['golden','💛 Golden'],['neon','💜 Neon'],['forest','🌿 Forest'],['sunset','🌅 Sunset'],['sky','🩵 Sky'],['light','☀️ Light']];
 const themeChoices=document.getElementById('themeChoices');function applyTheme(t){document.body.className=t==='midnight'?'':t;localStorage.setItem('studyx-theme',t);document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('selected',b.dataset.theme===t));document.querySelectorAll('#themeChoices button').forEach(b=>b.classList.toggle('selected',b.dataset.theme===t));}
