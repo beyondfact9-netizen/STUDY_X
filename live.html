@@ -1,9 +1,11 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1b">
+
 <title>STUDY_X | Live Classroom</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -20,7 +22,11 @@
   --accent2:#b18cff;
 }
 
-* {box-sizing:border-box;margin:0;padding:0}
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
 body {
   min-height:100vh;
@@ -33,10 +39,18 @@ body {
   color:var(--text);
 }
 
-button,input {font:inherit}
-button {cursor:pointer}
+button,input {
+  font:inherit;
+}
 
-.container {max-width:1150px;margin:auto}
+button {
+  cursor:pointer;
+}
+
+.container {
+  max-width:1150px;
+  margin:auto;
+}
 
 header {
   padding:20px;
@@ -50,8 +64,14 @@ header {
   margin-bottom:22px;
 }
 
-.logo {font-size:24px;font-weight:900}
-.logo span {color:var(--accent)}
+.logo {
+  font-size:24px;
+  font-weight:900;
+}
+
+.logo span {
+  color:var(--accent);
+}
 
 .badge {
   background:rgba(255,60,80,.15);
@@ -70,9 +90,20 @@ header {
   margin-bottom:20px;
 }
 
-h1 {font-size:32px;margin-bottom:10px}
-h2 {font-size:21px;margin-bottom:15px}
-p {color:var(--muted);line-height:1.6}
+h1 {
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+h2 {
+  font-size:21px;
+  margin-bottom:15px;
+}
+
+p {
+  color:var(--muted);
+  line-height:1.6;
+}
 
 input {
   width:100%;
@@ -98,8 +129,14 @@ button.secondary {
   border:1px solid var(--border);
 }
 
-button.danger {background:#d83b52}
-button:disabled {opacity:.5;cursor:not-allowed}
+button.danger {
+  background:#d83b52;
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
 
 .controls {
   display:flex;
@@ -134,7 +171,9 @@ button:disabled {opacity:.5;cursor:not-allowed}
   padding:30px;
 }
 
-.placeholder h2 {font-size:25px}
+.placeholder h2 {
+  font-size:25px;
+}
 
 .status {
   margin-top:12px;
@@ -142,6 +181,7 @@ button:disabled {opacity:.5;cursor:not-allowed}
   background:rgba(255,255,255,.05);
   border-radius:12px;
   color:var(--muted);
+  overflow-wrap:anywhere;
 }
 
 #chatMessages {
@@ -159,16 +199,22 @@ button:disabled {opacity:.5;cursor:not-allowed}
   overflow-wrap:anywhere;
 }
 
-.message strong {color:var(--accent)}
+.message strong {
+  color:var(--accent);
+}
 
 .chat-input {
   display:flex;
   gap:8px;
 }
 
-.chat-input input {margin:0}
+.chat-input input {
+  margin:0;
+}
 
-.hidden {display:none!important}
+.hidden {
+  display:none!important;
+}
 
 footer {
   text-align:center;
@@ -178,16 +224,31 @@ footer {
 }
 
 @media(max-width:600px) {
-  body {padding:10px}
-  header {padding:15px}
-  h1 {font-size:25px}
-  .video-area {min-height:230px}
-  .chat-input {flex-direction:column}
+  body {
+    padding:10px;
+  }
+
+  header {
+    padding:15px;
+  }
+
+  h1 {
+    font-size:25px;
+  }
+
+  .video-area {
+    min-height:230px;
+  }
+
+  .chat-input {
+    flex-direction:column;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
 <header>
@@ -202,15 +263,19 @@ footer {
 </section>
 
 <section class="card" id="loginCard">
+
   <h2>Student / Teacher Login</h2>
+
   <p>Sign in with your existing STUDY_X account.</p>
 
   <input id="email" type="email" placeholder="Email address">
+
   <input id="password" type="password" placeholder="Password">
 
   <div class="controls">
-    <button onclick="login()">Sign In</button>
+    <button id="loginButton" onclick="login()">Sign In</button>
   </div>
+
 </section>
 
 <section class="card hidden" id="classCard">
@@ -218,15 +283,18 @@ footer {
   <h2 id="roleHeading">Classroom</h2>
 
   <div class="video-area">
+
     <video id="classVideo" autoplay playsinline controls></video>
 
     <div class="placeholder" id="placeholder">
       <h2>🎓 STUDY_X</h2>
       <p>Your classroom screen will appear here.</p>
     </div>
+
   </div>
 
-  <div class="controls" id="teacherControls">
+  <div class="controls hidden" id="teacherControls">
+
     <button id="startButton" onclick="startClass()">
       🔴 START LIVE CLASS
     </button>
@@ -245,44 +313,70 @@ footer {
       onclick="endClass()" disabled>
       End Class
     </button>
+
   </div>
 
   <div class="status" id="roomStatus">
     Not connected to classroom.
   </div>
+
 </section>
 
 <section class="card hidden" id="chatCard">
+
   <h2>💬 Classroom Chat</h2>
+
   <div id="chatMessages"></div>
 
   <div class="chat-input">
+
     <input id="chatInput" maxlength="500"
       placeholder="Ask your teacher a question...">
+
     <button onclick="sendMessage()">Send</button>
+
   </div>
+
 </section>
 
 <section class="card">
-  <button class="secondary" onclick="logout()">Sign Out</button>
-  <button class="secondary" onclick="location.href='index.html'">
-    Back to STUDY_X
-  </button>
+
+  <div class="controls">
+
+    <button class="secondary" onclick="logout()">
+      Sign Out
+    </button>
+
+    <button class="secondary" onclick="location.href='index.html'">
+      Back to STUDY_X
+    </button>
+
+  </div>
+
 </section>
 
-<footer>STUDY_X | Learn. Practise. Grow.</footer>
+<footer>
+  STUDY_X | Learn. Practise. Grow.
+</footer>
 
 </div>
 
 <script>
+
+/* =====================================
+   1. SUPABASE CONFIGURATION
+===================================== */
+
 const SUPABASE_URL =
 "https://qcujscovpxdundkenwej.supabase.co";
 
 const SUPABASE_KEY =
 "sb_publishable_M9W9eNYTcsT7lmL_IFiidA_fh1IIMMr";
 
+/* Correct Edge Function */
+
 const TOKEN_FUNCTION =
-SUPABASE_URL + "/functions/v1/livekit-token";
+SUPABASE_URL + "/functions/v1/livekit-token-v2";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
@@ -291,189 +385,561 @@ const db = window.supabase.createClient(
 
 const ROOM_NAME = "studyx-live-class";
 
+
+/* =====================================
+   2. GLOBAL VARIABLES
+===================================== */
+
 let room = null;
+
 let currentUser = null;
+
 let isTeacher = false;
+
 let screenOn = false;
+
 let micOn = false;
 
+let connecting = false;
+
+let intentionalDisconnect = false;
+
+
+/* =====================================
+   3. ELEMENT SELECTOR
+===================================== */
+
 const $ = id => document.getElementById(id);
+
 
 function status(message) {
   $("status").textContent = message;
 }
 
+
 function roomStatus(message) {
   $("roomStatus").textContent = message;
 }
 
+
+function setBadge(message, color) {
+
+  $("liveBadge").textContent = message;
+
+  $("liveBadge").style.color = color;
+
+}
+
+
+/* =====================================
+   4. LOGIN
+===================================== */
+
 async function login() {
+
   const email = $("email").value.trim();
+
   const password = $("password").value;
 
   if (!email || !password) {
+
     status("Enter your email and password.");
+
     return;
+
   }
+
+  $("loginButton").disabled = true;
 
   status("Signing in...");
 
-  const {data,error} =
-    await db.auth.signInWithPassword({email,password});
+  try {
 
-  if (error) {
-    status(error.message);
-    return;
+    const {data,error} =
+      await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    currentUser = data.user;
+
+    await initialise();
+
+  } catch(error) {
+
+    status(error.message || "Login failed.");
+
+  } finally {
+
+    $("loginButton").disabled = false;
+
   }
 
-  currentUser = data.user;
-  await initialise();
 }
+
+
+/* =====================================
+   5. INITIALISE APPLICATION
+===================================== */
 
 async function initialise() {
-  const {data,error} = await db.auth.getSession();
-
-  if (error || !data.session) {
-    $("loginCard").classList.remove("hidden");
-    $("classCard").classList.add("hidden");
-    $("chatCard").classList.add("hidden");
-    status("Please sign in using your STUDY_X account.");
-    return;
-  }
-
-  currentUser = data.session.user;
-
-  $("loginCard").classList.add("hidden");
-  $("classCard").classList.remove("hidden");
-  $("chatCard").classList.remove("hidden");
-
-  status("Signed in as " + currentUser.email);
-  roomStatus("Ready to connect.");
-
-  $("teacherControls").classList.add("hidden");
 
   try {
+
+    const {data,error} = await db.auth.getSession();
+
+    if (error) throw error;
+
+    if (!data.session) {
+
+      $("loginCard").classList.remove("hidden");
+
+      $("classCard").classList.add("hidden");
+
+      $("chatCard").classList.add("hidden");
+
+      status("Please sign in using your STUDY_X account.");
+
+      return;
+
+    }
+
+    currentUser = data.session.user;
+
+    $("loginCard").classList.add("hidden");
+
+    $("classCard").classList.remove("hidden");
+
+    $("chatCard").classList.remove("hidden");
+
+    $("teacherControls").classList.add("hidden");
+
+    status("Signed in as " + currentUser.email);
+
+    roomStatus("Preparing classroom connection...");
+
     await connectRoom();
-  } catch (error) {
-    roomStatus(error.message || "Connection failed.");
+
+  } catch(error) {
+
+    roomStatus("Connection error: " + error.message);
+
   }
+
 }
+
+
+/* =====================================
+   6. CONNECT TO LIVEKIT
+===================================== */
 
 async function connectRoom() {
-  const {data:{session}} = await db.auth.getSession();
 
-  if (!session) throw new Error("Please sign in again.");
+  if (connecting) return;
 
-  roomStatus("Requesting classroom access...");
+  connecting = true;
 
-  const response = await fetch(TOKEN_FUNCTION,{
-    method:"POST",
-    headers:{
-      "Content-Type":"application/json",
-      "Authorization":"Bearer " + session.access_token,
-      "apikey":SUPABASE_KEY
-    },
-    body:JSON.stringify({})
-  });
+  try {
 
-  const result = await response.json();
+    if (!window.LivekitClient) {
 
-  if (!response.ok) {
-    throw new Error(result.error || "Token request failed.");
-  }
+      throw new Error("LiveKit library failed to load.");
 
-  isTeacher = result.role === "teacher";
-
-  room = new LivekitClient.Room({
-    adaptiveStream:true,
-    dynacast:true
-  });
-
-  room.on(
-    LivekitClient.RoomEvent.TrackSubscribed,
-    (track,publication,participant) => {
-      if (track.kind === "video") {
-        showVideo(track);
-        roomStatus("Live screen received from " + participant.identity);
-      }
     }
-  );
 
-  room.on(
-    LivekitClient.RoomEvent.TrackUnsubscribed,
-    track => {
-      track.detach();
-      $("classVideo").style.display = "none";
-      $("placeholder").classList.remove("hidden");
+    const {data,error} = await db.auth.getSession();
+
+    if (error) throw error;
+
+    const session = data.session;
+
+    if (!session) {
+
+      throw new Error("Please sign in again.");
+
     }
-  );
 
-  room.on(
-    LivekitClient.RoomEvent.ParticipantConnected,
-    participant => {
-      addMessage("SYSTEM",participant.identity + " joined the classroom.");
+    roomStatus("Requesting classroom access...");
+
+
+    /* Request token */
+
+    const response = await fetch(TOKEN_FUNCTION, {
+
+      method:"POST",
+
+      headers:{
+
+        "Content-Type":"application/json",
+
+        "Authorization":"Bearer " + session.access_token,
+
+        "apikey":SUPABASE_KEY
+
+      },
+
+      body:JSON.stringify({})
+
+    });
+
+
+    /* Safely read server response */
+
+    const responseText = await response.text();
+
+    let result;
+
+    try {
+
+      result = JSON.parse(responseText);
+
+    } catch(error) {
+
+      throw new Error(
+        "Token function returned an invalid response. Check its deployment and configuration."
+      );
+
     }
-  );
 
-  room.on(
-    LivekitClient.RoomEvent.ParticipantDisconnected,
-    participant => {
-      addMessage("SYSTEM",participant.identity + " left the classroom.");
+
+    if (!response.ok) {
+
+      throw new Error(
+        result.error ||
+        result.message ||
+        "Token request failed. HTTP " + response.status
+      );
+
     }
-  );
 
-  room.on(
-    LivekitClient.RoomEvent.DataReceived,
-    payload => {
-      try {
-        const data = JSON.parse(new TextDecoder().decode(payload));
-        if (data.type === "chat") {
-          addMessage(data.name,data.message);
+
+    /*
+      Support common response property names.
+      The deployed function must return a valid
+      LiveKit URL and access token.
+    */
+
+    const payload = result.data || result;
+
+    const serverUrl =
+      payload.serverUrl ||
+      payload.server_url ||
+      payload.url ||
+      payload.wsUrl ||
+      payload.ws_url ||
+      payload.livekit_url ||
+      payload.livekitUrl;
+
+    const token =
+      payload.token ||
+      payload.accessToken ||
+      payload.access_token;
+
+
+    /* IMPORTANT: Validate before LiveKit connect */
+
+    if (
+      typeof serverUrl !== "string" ||
+      !serverUrl.trim()
+    ) {
+
+      throw new Error(
+        "LiveKit server URL is missing from the token function response."
+      );
+
+    }
+
+    if (
+      typeof token !== "string" ||
+      !token.trim()
+    ) {
+
+      throw new Error(
+        "LiveKit access token is missing from the token function response."
+      );
+
+    }
+
+
+    /*
+      Prevent the undefined.endsWith error.
+    */
+
+    if (
+      !serverUrl.startsWith("wss://") &&
+      !serverUrl.startsWith("ws://") &&
+      !serverUrl.startsWith("https://") &&
+      !serverUrl.startsWith("http://")
+    ) {
+
+      throw new Error(
+        "Invalid LiveKit server URL received."
+      );
+
+    }
+
+
+    /* Determine teacher permission */
+
+    isTeacher =
+      payload.role === "teacher" ||
+      payload.isTeacher === true ||
+      payload.is_teacher === true;
+
+
+    /* Create classroom */
+
+    room = new LivekitClient.Room({
+
+      adaptiveStream:true,
+
+      dynacast:true
+
+    });
+
+
+    /* =====================================
+       VIDEO RECEIVED
+    ===================================== */
+
+    room.on(
+      LivekitClient.RoomEvent.TrackSubscribed,
+
+      (track,publication,participant) => {
+
+        if (track.kind === "video") {
+
+          showVideo(track);
+
+          roomStatus(
+            "Live screen received from " +
+            participant.identity
+          );
+
+          setBadge("● LIVE NOW","#ff6478");
+
         }
-      } catch (_) {}
+
+      }
+    );
+
+
+    /* =====================================
+       VIDEO STOPPED
+    ===================================== */
+
+    room.on(
+      LivekitClient.RoomEvent.TrackUnsubscribed,
+
+      track => {
+
+        track.detach();
+
+        $("classVideo").style.display = "none";
+
+        $("placeholder").classList.remove("hidden");
+
+      }
+    );
+
+
+    /* =====================================
+       PARTICIPANT JOINED
+    ===================================== */
+
+    room.on(
+      LivekitClient.RoomEvent.ParticipantConnected,
+
+      participant => {
+
+        addMessage(
+          "SYSTEM",
+          participant.identity + " joined the classroom."
+        );
+
+      }
+    );
+
+
+    /* =====================================
+       PARTICIPANT LEFT
+    ===================================== */
+
+    room.on(
+      LivekitClient.RoomEvent.ParticipantDisconnected,
+
+      participant => {
+
+        addMessage(
+          "SYSTEM",
+          participant.identity + " left the classroom."
+        );
+
+      }
+    );
+
+
+    /* =====================================
+       CLASSROOM CHAT
+    ===================================== */
+
+    room.on(
+      LivekitClient.RoomEvent.DataReceived,
+
+      payload => {
+
+        try {
+
+          const data = JSON.parse(
+            new TextDecoder().decode(payload)
+          );
+
+          if (data.type === "chat") {
+
+            addMessage(data.name,data.message);
+
+          }
+
+        } catch(error) {
+
+          console.error("Chat message error:",error);
+
+        }
+
+      }
+    );
+
+
+    /* =====================================
+       DISCONNECTED
+    ===================================== */
+
+    room.on(
+      LivekitClient.RoomEvent.Disconnected,
+
+      () => {
+
+        roomStatus("Disconnected from classroom.");
+
+        setBadge("● CLASS OFFLINE","#ff6478");
+
+        room = null;
+
+        screenOn = false;
+
+        micOn = false;
+
+      }
+    );
+
+
+    /* =====================================
+       CONNECT
+    ===================================== */
+
+    roomStatus("Connecting to LiveKit server...");
+
+    await room.connect(serverUrl.trim(),token);
+
+
+    setBadge("● CONNECTED","#60d69b");
+
+    roomStatus("Connected to STUDY_X classroom.");
+
+
+    /* =====================================
+       ROLE DISPLAY
+    ===================================== */
+
+    if (isTeacher) {
+
+      $("roleHeading").textContent =
+        "Teacher Control Room";
+
+      $("teacherControls").classList.remove("hidden");
+
+      $("startButton").disabled = false;
+
+    } else {
+
+      $("roleHeading").textContent =
+        "Student Classroom";
+
+      $("teacherControls").classList.add("hidden");
+
     }
-  );
 
-  room.on(
-    LivekitClient.RoomEvent.Disconnected,
-    () => {
-      roomStatus("Disconnected from classroom.");
-      $("liveBadge").textContent = "● CLASS OFFLINE";
-      $("liveBadge").style.color = "#ff6478";
+  } catch(error) {
+
+    console.error("Live Classroom Error:",error);
+
+    roomStatus(
+      "Connection failed: " +
+      (error.message || "Unknown error")
+    );
+
+    setBadge("● CONNECTION ERROR","#ff6478");
+
+    if (room) {
+
+      try {
+
+        await room.disconnect();
+
+      } catch(_) {}
+
+      room = null;
+
     }
-  );
 
-  await room.connect(result.serverUrl,result.token);
+  } finally {
 
-  $("liveBadge").textContent = "● CONNECTED";
-  $("liveBadge").style.color = "#60d69b";
+    connecting = false;
 
-  roomStatus("Connected to STUDY_X classroom.");
-
-  if (isTeacher) {
-    $("roleHeading").textContent = "Teacher Control Room";
-    $("teacherControls").classList.remove("hidden");
-  } else {
-    $("roleHeading").textContent = "Student Classroom";
   }
 
-  $("startButton").disabled = false;
 }
 
+
+/* =====================================
+   7. DISPLAY VIDEO
+===================================== */
+
 function showVideo(track) {
+
   const video = $("classVideo");
 
   track.attach(video);
 
   video.style.display = "block";
+
   $("placeholder").classList.add("hidden");
+
 }
 
+
+/* =====================================
+   8. START LIVE CLASS
+===================================== */
+
 async function startClass() {
-  if (!isTeacher || !room) return;
+
+  if (!isTeacher || !room) {
+
+    roomStatus("Teacher is not connected.");
+
+    return;
+
+  }
+
+  $("startButton").disabled = true;
 
   try {
+
     await room.localParticipant.setMicrophoneEnabled(true);
+
     micOn = true;
 
     await room.localParticipant.setScreenShareEnabled(true);
@@ -481,137 +947,78 @@ async function startClass() {
     screenOn = true;
 
     $("screenButton").textContent = "Stop Sharing";
+
     $("micButton").textContent = "🎙️ Microphone ON";
+
     $("screenButton").disabled = false;
+
     $("micButton").disabled = false;
+
     $("endButton").disabled = false;
 
-    $("startButton").disabled = true;
-
-    $("liveBadge").textContent = "● LIVE NOW";
-    $("liveBadge").style.color = "#ff6478";
+    setBadge("● LIVE NOW","#ff6478");
 
     roomStatus("Your live class is running.");
 
-  } catch (error) {
-    roomStatus("Unable to start sharing: " + error.message);
+  } catch(error) {
+
+    roomStatus(
+      "Unable to start live class: " + error.message
+    );
+
+    $("startButton").disabled = false;
+
   }
+
 }
 
+
+/* =====================================
+   9. SCREEN SHARING
+===================================== */
+
 async function toggleScreen() {
+
   if (!room) return;
 
   try {
-    await room.localParticipant.setScreenShareEnabled(!screenOn);
+
+    await room.localParticipant.setScreenShareEnabled(
+      !screenOn
+    );
+
     screenOn = !screenOn;
 
     $("screenButton").textContent =
       screenOn ? "Stop Sharing" : "🖥️ Share Screen";
 
-    if (!screenOn) {
-      roomStatus("Screen sharing stopped.");
-    }
-  } catch (error) {
+    roomStatus(
+      screenOn
+        ? "Screen sharing is active."
+        : "Screen sharing stopped."
+    );
+
+  } catch(error) {
+
     roomStatus(error.message);
+
   }
+
 }
 
+
+/* =====================================
+   10. MICROPHONE
+===================================== */
+
 async function toggleMic() {
+
   if (!room) return;
 
   try {
-    await room.localParticipant.setMicrophoneEnabled(!micOn);
-    micOn = !micOn;
 
-    $("micButton").textContent =
-      micOn ? "🎙️ Microphone ON" : "🎙️ Microphone OFF";
-  } catch (error) {
-    roomStatus(error.message);
-  }
-}
+    await room.localParticipant.setMicrophoneEnabled(
+      !micOn
+    );
 
-async function endClass() {
-  if (!room || !isTeacher) return;
-
-  try {
-    await room.localParticipant.setScreenShareEnabled(false);
-    await room.localParticipant.setMicrophoneEnabled(false);
-  } catch (_) {}
-
-  await room.disconnect();
-
-  room = null;
-  screenOn = false;
-  micOn = false;
-
-  $("startButton").disabled = false;
-  $("screenButton").disabled = true;
-  $("micButton").disabled = true;
-  $("endButton").disabled = true;
-
-  $("liveBadge").textContent = "● CLASS ENDED";
-  roomStatus("You ended the live class.");
-}
-
-function addMessage(name,message) {
-  const div = document.createElement("div");
-  div.className = "message";
-
-  const strong = document.createElement("strong");
-  strong.textContent = name + ": ";
-
-  const span = document.createElement("span");
-  span.textContent = message;
-
-  div.append(strong,span);
-  $("chatMessages").appendChild(div);
-  $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
-}
-
-async function sendMessage() {
-  if (!room || !room.localParticipant) {
-    roomStatus("Connect to the classroom first.");
-    return;
-  }
-
-  const input = $("chatInput");
-  const message = input.value.trim();
-
-  if (!message) return;
-
-  const payload = new TextEncoder().encode(
-    JSON.stringify({
-      type:"chat",
-      name:String(currentUser.user_metadata?.display_name ||
-        currentUser.email.split("@")[0]).slice(0,60),
-      message:message.slice(0,500)
-    })
-  );
-
-  try {
-    await room.localParticipant.publishData(payload,{
-      reliable:true
-    });
-
-    addMessage("You",message);
-    input.value = "";
-  } catch (error) {
-    roomStatus("Message could not be sent.");
-  }
-}
-
-async function logout() {
-  if (room) {
-    await room.disconnect();
-    room = null;
-  }
-
-  await db.auth.signOut();
-  location.reload();
-}
-
-initialise();
-</script>
-
-</body>
-</html>
+    mic
