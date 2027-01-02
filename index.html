@@ -379,6 +379,27 @@ a {
   text-align:left;
 }
 
+
+/* FUTURISTIC STUDY_X UPGRADE */
+:root{--glass-alpha:.075}
+body{background-attachment:fixed}
+header{isolation:isolate}
+.logo{background:linear-gradient(110deg,var(--text),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 28px color-mix(in srgb,var(--accent) 35%,transparent)}
+.logo span{color:var(--accent)}
+.card,.hero,.form-box,.nav,header,footer{box-shadow:0 16px 50px rgba(0,0,0,.22),0 0 0 1px color-mix(in srgb,var(--accent) 7%,transparent)}
+.primary,.menu-btn{box-shadow:0 7px 24px color-mix(in srgb,var(--accent) 25%,transparent)}
+.header-actions{display:flex;gap:9px;align-items:center}.icon-btn{position:relative;border:1px solid var(--border);background:var(--glass);color:var(--text);border-radius:13px;padding:10px 13px}.icon-btn i{position:absolute;right:7px;top:6px;width:7px;height:7px;border-radius:50%;background:#ff5577}
+.menu-panel{background:rgba(10,15,32,.97)!important;color:#f5f7ff!important;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(28px);z-index:150}.menu-panel button{color:#f5f7ff!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.16)}
+.notification-panel{display:none;position:absolute;right:65px;top:65px;width:min(330px,85vw);padding:20px;border-radius:18px;background:rgba(10,15,32,.97)!important;color:#fff!important;z-index:160}.notification-panel.open{display:block}.notification-panel p{color:#d5d9e8;margin-top:10px}
+body.deep-space{--bg:#050b25;--text:#f1f4ff;--muted:#a9b9e8;--glass:rgba(74,104,255,.10);--border:rgba(115,145,255,.24);--accent:#6c9dff;--accent2:#9d73ff}
+body.arctic{--bg:#eaf4fb;--text:#15283b;--muted:#526b80;--glass:rgba(255,255,255,.78);--border:rgba(255,255,255,.95);--accent:#398ac7;--accent2:#8a9fe8}
+body.golden{--bg:#1c1709;--text:#fff8df;--muted:#d2c59c;--glass:rgba(255,211,100,.09);--border:rgba(255,211,100,.22);--accent:#f5c64e;--accent2:#d98b35}
+body.neon{--bg:#130b22;--text:#fff2ff;--muted:#c9b1df;--glass:rgba(194,91,255,.10);--border:rgba(210,120,255,.24);--accent:#d36aff;--accent2:#6e7bff}
+body.sky{--bg:#dff3ff;--text:#123047;--muted:#55758a;--glass:rgba(255,255,255,.72);--border:rgba(255,255,255,.9);--accent:#229bd4;--accent2:#668fe8}
+body.light,body.arctic,body.sky{color-scheme:light}body:not(.light):not(.arctic):not(.sky){color-scheme:dark}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.theme-grid button{padding:11px;border:1px solid var(--border);border-radius:12px;background:rgba(12,18,38,.9);color:white;text-align:left}.theme-grid button.selected{outline:2px solid var(--accent)}
+#transparency{accent-color:var(--accent)}.live-card{max-width:500px;margin:15px 0 28px}.live-link{display:inline-block;margin-top:16px;text-decoration:none}.pill{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:7px 12px;color:var(--accent);font-size:12px;font-weight:800}.progress{height:7px;background:var(--glass);border-radius:9px;overflow:hidden;margin:18px 0}.progress span{display:block;height:100%;width:5%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}.test-question{font-size:21px;line-height:1.5;margin:20px 0}.test-option{display:block;width:100%;text-align:left;margin:9px 0;padding:14px;border-radius:13px;border:1px solid var(--border);background:var(--glass);color:var(--text)}.test-option.chosen{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 20%,var(--glass))}.test-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.score-number{font-size:48px;font-weight:900;color:var(--accent);margin:12px 0}.timer-display{font-size:58px;font-weight:900;letter-spacing:3px;margin:18px 0;color:var(--accent)}
+
 @media(max-width:600px) {
   .hero {
     padding:30px 22px;
@@ -409,8 +430,9 @@ a {
 <header class="glass">
   <div class="logo">STUDY<span>_X</span></div>
 
-  <button class="menu-btn" id="menuButton">☰</button>
+  <div class="header-actions"><button class="icon-btn" id="notifyButton" aria-label="Notifications">🔔<i id="notifyDot"></i></button><button class="menu-btn" id="menuButton">☰</button></div>
 
+  <div class="notification-panel glass" id="notificationPanel"><h3>🔔 Notifications</h3><p>Welcome to the upgraded STUDY_X learning space.</p><p>Explore the 8-subject MCQ Test Centre and Focus Timer.</p></div>
   <div class="menu-panel glass" id="menuPanel">
     <h3>Appearance</h3>
     <button class="secondary" data-theme="midnight">🌙 Midnight</button>
@@ -418,6 +440,7 @@ a {
     <button class="secondary" data-theme="ocean">🌊 Ocean</button>
     <button class="secondary" data-theme="sunset">🌅 Sunset</button>
     <button class="secondary" data-theme="forest">🌿 Forest</button>
+    <button class="secondary" data-theme="deep-space">🌌 Deep Space</button><button class="secondary" data-theme="arctic">🤍 Arctic</button><button class="secondary" data-theme="golden">💛 Golden</button><button class="secondary" data-theme="neon">💜 Neon</button><button class="secondary" data-theme="sky">🩵 Sky</button>
     <hr style="margin:12px 0;opacity:.2">
     <button class="secondary" id="soundToggle">🔇 Sound: OFF</button>
     <a href="community.html" class="secondary" style="display:block;padding:12px;border-radius:12px;margin-top:8px">Community Chat</a>
@@ -429,10 +452,10 @@ a {
   <button data-page="subjects">Subjects</button>
   <button data-page="notes">Notes</button>
   <button data-page="lectures">Lectures</button>
-  <button id="liveClassNav">🎥 Live Classroom</button>
   <button data-page="mcq">MCQ Tests</button>
-  <button data-page="quiz">Quiz</button>
+  
   <button data-page="upload">Upload</button>
+  <button data-page="settings">⚙️ Settings</button>
   <button data-page="about">About</button>
   <button id="communityNav">Community</button>
 </nav>
@@ -485,37 +508,32 @@ a {
 </section>
 
 <section class="page" id="lectures">
-  <div class="section-heading"><h2>Lectures</h2><p>Access your lecture resources.</p></div>
-  <div class="grid" id="lecturesGrid"></div>
-  <div class="card glass" style="margin-top:20px">
-    <div class="card-icon">🎥</div>
-    <h3>STUDY_X Live Classroom</h3>
-    <p>Join live classes and view the teacher’s screen.</p>
-    <button class="primary" id="openLiveClassroom">Enter Live Classroom</button>
-  </div>
+  <div class="section-heading"><div class="eyebrow">LEARN LIVE · LEARN TOGETHER</div><h2>Lectures & Live Classroom</h2><p>Watch lecture resources or join the teacher's live screen-sharing class.</p></div>
+  <article class="card glass live-card"><div class="card-icon">🎥</div><h3>STUDY_X Live Classroom</h3><p>Join the live class to watch the teacher's screen and follow the lesson.</p><a class="primary live-link" href="live.html">Enter Live Classroom ↗</a></article>
+  <h2 class="section-heading">Recorded Lectures</h2><div class="grid" id="lecturesGrid"></div>
 </section>
 
 <section class="page" id="mcq">
-  <div class="section-heading"><h2>MCQ Tests</h2><p>Access practice tests and question papers.</p></div>
-  <div class="grid" id="mcqGrid"></div>
+  <div class="section-heading"><h2>MCQ Tests & Question Papers</h2><p>Choose a subject test above or access uploaded question papers below.</p></div>
+  <button class="primary" data-go="tests">Open 8-Subject Test Centre</button><div class="grid" id="mcqGrid" style="margin-top:20px"></div>
 </section>
 
-<section class="page" id="quiz">
-  <div class="section-heading">
-    <div class="eyebrow">TEST YOUR KNOWLEDGE</div>
-    <h2>Quick Knowledge Check</h2>
+<section class="page" id="tests">
+  <div class="section-heading"><div class="eyebrow">CBSE CLASS X · SESSION 2026–27</div><h2>MCQ Test Centre</h2><p>Eight subjects · 20 questions each · 100 marks per test.</p></div>
+  <div class="grid" id="testSubjects"></div>
+  <div class="form-box glass test-panel" id="testPanel" hidden>
+    <div class="test-top"><div><div class="eyebrow" id="testSubjectLabel">SUBJECT TEST</div><h2 id="testTitle">Test</h2></div><span class="pill" id="testProgress">Question 1/20</span></div>
+    <div class="progress"><span id="testProgressBar"></span></div>
+    <h3 id="testQuestion" class="test-question"></h3><div id="testOptions"></div>
+    <p class="status" id="testFeedback">Choose one answer.</p>
+    <div class="row"><button class="secondary" id="testPrev">← Previous</button><button class="primary" id="testNext">Next →</button><button class="primary" id="testSubmit" hidden>Submit Test</button></div>
   </div>
-
-  <div class="form-box glass">
-    <h3 id="quizQuestion">Ready to begin?</h3>
-    <div id="quizOptions"></div>
-    <p id="quizStatus" class="status">Press Start Quiz to begin.</p>
-    <div class="row">
-      <button class="primary" id="quizStart">Start Quiz</button>
-      <button class="secondary" id="quizNext" disabled>Next</button>
-      <button class="secondary" id="quizRestart">Restart</button>
-    </div>
-  </div>
+  <div class="form-box glass" id="testResult" hidden><div class="eyebrow">TEST COMPLETED</div><h2>Your Scorecard</h2><div class="score-number" id="scoreNumber">0/100</div><p id="scoreDetails"></p><p id="percentileText"></p><button class="primary" id="testHome">Back to Subjects</button></div>
+</section>
+<section class="page" id="settings">
+ <div class="section-heading"><div class="eyebrow">PERSONALISE YOUR SPACE</div><h2>Settings & Focus</h2><p>Choose a theme, adjust glass transparency and focus on your learning.</p></div>
+ <div class="grid"><div class="card glass"><h3>🎨 Colour themes</h3><div class="theme-grid" id="themeChoices"></div><label for="transparency">Glass transparency <strong id="transparencyValue">75%</strong></label><input id="transparency" type="range" min="25" max="95" value="75" class="field"></div>
+ <div class="card glass"><h3>⏱️ Focus Study Timer</h3><p>Study for 25 minutes, then take a 5-minute break.</p><div id="timerMode" class="pill">FOCUS SESSION</div><div id="timerDisplay" class="timer-display">25:00</div><div class="row"><button class="primary" id="timerStart">Start</button><button class="secondary" id="timerPause">Pause</button><button class="secondary" id="timerReset">Reset</button></div><button class="secondary" id="timerSwitch">Switch to Break</button></div></div>
 </section>
 
 <section class="page" id="upload">
@@ -606,7 +624,7 @@ function showPage(id) {
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-navButtons.forEach(b => b.addEventListener("click",()=>showPage(b.dataset.page)));
+navButtons.forEach(b => b.addEventListener("click",()=>showPage(b.dataset.page === "mcq" ? "tests" : b.dataset.page)));
 
 document.querySelectorAll("[data-go]").forEach(b=>{
   b.addEventListener("click",()=>showPage(b.dataset.go));
@@ -614,14 +632,6 @@ document.querySelectorAll("[data-go]").forEach(b=>{
 
 document.getElementById("communityNav").onclick=()=>{
   location.href="community.html";
-};
-
-document.getElementById("liveClassNav").onclick=()=>{
-  location.href="live.html";
-};
-
-document.getElementById("openLiveClassroom").onclick=()=>{
-  location.href="live.html";
 };
 
 document.getElementById("menuButton").onclick=()=>{
@@ -909,81 +919,42 @@ document.getElementById("uploadButton").onclick=async()=>{
   await loadMaterials();
 };
 
-/* QUIZ */
-const questions=[
-  {q:"Which is the first prime number?",o:["1","2","4","6"],a:1},
-  {q:"What is the value of 5²?",o:["10","15","20","25"],a:3},
-  {q:"Which gas do plants absorb?",o:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],a:1},
-  {q:"What is the SI unit of force?",o:["Joule","Watt","Newton","Pascal"],a:2},
-  {q:"How many sides does a hexagon have?",o:["5","6","7","8"],a:1}
-];
-
-let questionIndex=0;
-let score=0;
-let answered=false;
-
-function showQuestion(){
-  answered=false;
-  const q=questions[questionIndex];
-  document.getElementById("quizQuestion").textContent=q.q;
-  document.getElementById("quizStatus").textContent=
-    `Question ${questionIndex+1} of ${questions.length} · Score: ${score}`;
-  document.getElementById("quizNext").disabled=true;
-
-  const box=document.getElementById("quizOptions");
-  box.replaceChildren();
-
-  q.o.forEach((option,index)=>{
-    const button=document.createElement("button");
-    button.className="secondary";
-    button.textContent=option;
-    button.onclick=()=>{
-      if(answered)return;
-      answered=true;
-
-      if(index===q.a){
-        score++;
-        document.getElementById("quizStatus").textContent="Correct answer!";
-      }else{
-        document.getElementById("quizStatus").textContent=
-          "Incorrect. Correct answer: "+q.o[q.a];
-      }
-
-      [...box.children].forEach((b,i)=>b.disabled=true);
-      document.getElementById("quizNext").disabled=false;
-    };
-    box.appendChild(button);
-  });
-}
-
-document.getElementById("quizStart").onclick=()=>{
-  questionIndex=0;
-  score=0;
-  showQuestion();
+/* 8-SUBJECT MCQ TEST CENTRE — 20 QUESTIONS EACH */
+const bank={
+ Biology:[
+ ['Which cell organelle is known as the powerhouse of the cell?',['Nucleus','Mitochondrion','Ribosome','Vacuole'],1],['Which tissue transports water in plants?',['Phloem','Xylem','Epidermis','Meristem'],1],['Which pigment absorbs light for photosynthesis?',['Haemoglobin','Chlorophyll','Melanin','Keratin'],1],['The functional unit of the kidney is the:',['Neuron','Nephron','Alveolus','Villus'],1],['Which blood component helps in clotting?',['RBC','WBC','Platelets','Plasma'],2],['The site of aerobic respiration is mainly the:',['Mitochondrion','Nucleus','Golgi body','Chloroplast'],0],['Which hormone regulates blood sugar?',['Thyroxine','Insulin','Adrenaline','Auxin'],1],['Which part of the brain controls balance?',['Cerebrum','Cerebellum','Medulla','Spinal cord'],1],['In humans, fertilisation normally occurs in the:',['Uterus','Ovary','Oviduct','Vagina'],2],['The male reproductive part of a flower is the:',['Pistil','Stamen','Sepal','Petal'],1],['Which organism reproduces by budding?',['Amoeba','Yeast','Plasmodium','Leishmania'],1],['The green plants in a food chain are:',['Consumers','Decomposers','Producers','Parasites'],2],['Which gas is released during photosynthesis?',['Carbon dioxide','Oxygen','Nitrogen','Methane'],1],['The basic unit of heredity is the:',['Cell','Gene','Tissue','Organ'],1],['Which blood vessel carries blood away from the heart?',['Vein','Artery','Capillary','Venule'],1],['The breakdown of glucose without oxygen is:',['Aerobic respiration','Anaerobic respiration','Transpiration','Digestion'],1],['Which part absorbs most digested food?',['Stomach','Large intestine','Small intestine','Oesophagus'],2],['A reflex action is mainly coordinated by the:',['Spinal cord','Cerebrum','Cerebellum','Pancreas'],0],['Which plant hormone promotes cell elongation?',['Auxin','Abscisic acid','Ethylene','Insulin'],0],['The loss of water vapour from leaves is called:',['Respiration','Transpiration','Translocation','Excretion'],1]],
+ Physics:[
+ ['The SI unit of electric current is:',['Volt','Ampere','Ohm','Watt'],1],['The SI unit of resistance is:',['Ohm','Volt','Ampere','Joule'],0],['A convex lens is also called a:',['Diverging lens','Converging lens','Plane lens','Cylindrical mirror'],1],['The image formed by a plane mirror is:',['Real and inverted','Virtual and erect','Real and erect','Virtual and inverted'],1],['The SI unit of power is:',['Joule','Watt','Newton','Coulomb'],1],['Ohm’s law is represented by:',['V=IR','P=VI','I=Q/t','R=V+I'],0],['The reciprocal of focal length (in metres) is:',['Magnification','Power of lens','Resistance','Current'],1],['A device that converts electrical energy into mechanical energy is:',['Generator','Motor','Cell','Fuse'],1],['The magnetic field lines around a straight current wire are:',['Straight','Concentric circles','Parallel','Elliptical'],1],['The safety device in an electric circuit is:',['Rheostat','Fuse','Ammeter','Voltmeter'],1],['The speed of light is greatest in:',['Water','Glass','Vacuum','Diamond'],2],['The unit of potential difference is:',['Ampere','Volt','Ohm','Watt'],1],['A concave mirror can form a:',['Only virtual image','Only diminished image','Real or virtual image','Only erect image'],2],['The splitting of white light is called:',['Reflection','Dispersion','Diffusion','Refraction'],1],['The angle of incidence equals angle of:',['Refraction','Deviation','Reflection','Dispersion'],2],['A current-carrying conductor experiences force in a:',['Magnetic field','Vacuum only','Gravitational field only','Sound field'],0],['The commercial unit of electrical energy is:',['Watt','Kilowatt-hour','Ampere-hour','Volt'],1],['A convex mirror is used as a rear-view mirror because it gives:',['Large field of view','Real image','Inverted image','No image'],0],['The direction of force on a conductor is found by:',['Fleming’s left-hand rule','Right-hand thumb rule','Snell’s law','Ohm’s law'],0],['The filament of an electric bulb is usually made of:',['Copper','Aluminium','Tungsten','Iron'],2]],
+ Chemistry:[
+ ['The pH of a neutral solution at room temperature is:',['0','5','7','14'],2],['Which gas is produced when acids react with metals?',['Oxygen','Hydrogen','Nitrogen','Carbon dioxide'],1],['The chemical formula of baking soda is:',['Na2CO3','NaHCO3','CaCO3','NaCl'],1],['Which is an amphoteric oxide?',['CO2','SO2','Al2O3','Na2O'],2],['The process of adding oxygen is called:',['Reduction','Oxidation','Neutralisation','Displacement'],1],['A solution that turns red litmus blue is:',['Acidic','Basic','Neutral','Salty only'],1],['The most reactive metal among these is:',['Copper','Silver','Potassium','Gold'],2],['The functional group of alcohols is:',['–COOH','–CHO','–OH','–CO–'],2],['Which is a saturated hydrocarbon?',['Ethene','Ethyne','Ethane','Benzene'],2],['The reaction between acid and base is:',['Combustion','Neutralisation','Decomposition','Addition'],1],['Rust is mainly hydrated:',['Copper oxide','Iron(III) oxide','Zinc oxide','Aluminium oxide'],1],['Which metal is stored in kerosene?',['Iron','Sodium','Copper','Zinc'],1],['The gas that turns limewater milky is:',['O2','H2','CO2','N2'],2],['The chemical formula of washing soda is:',['Na2CO3·10H2O','NaHCO3','CaSO4','NaOH'],0],['Which non-metal is liquid at room temperature?',['Sulphur','Bromine','Carbon','Iodine'],1],['An ionic compound conducts electricity when:',['Solid','Molten or in solution','Dry powder','Frozen'],1],['The bond in methane is:',['Ionic','Covalent','Metallic','Hydrogen'],1],['Which is a decomposition reaction?',['CaO+H2O→Ca(OH)2','2H2+O2→2H2O','CaCO3→CaO+CO2','NaOH+HCl→NaCl+H2O'],2],['The ore of mercury is:',['Cinnabar','Bauxite','Haematite','Galena'],0],['The common name of calcium oxychloride is:',['Baking soda','Bleaching powder','Plaster of Paris','Washing soda'],1]],
+ History:[
+ ['The French Revolution began in:',['1776','1789','1815','1848'],1],['The Civil Code of 1804 is also known as the:',['Vienna Code','Napoleonic Code','Roman Code','Berlin Code'],1],['The Congress of Vienna was held in:',['1815','1848','1871','1919'],0],['Who founded Young Italy?',['Cavour','Mazzini','Garibaldi','Bismarck'],1],['The unification of Germany was led by:',['Napoleon','Bismarck','Mazzini','Metternich'],1],['The Frankfurt Parliament met in:',['1848','1789','1871','1905'],0],['The first World War began in:',['1905','1914','1918','1939'],1],['The Rowlatt Act was passed in:',['1917','1919','1922','1930'],1],['The Jallianwala Bagh incident occurred in:',['1915','1919','1921','1930'],1],['The Non-Cooperation Movement began in:',['1919','1920','1930','1942'],1],['The Dandi March was associated with:',['Salt law','Forest law','Land tax','Railways'],0],['The Simon Commission arrived in India in:',['1927','1928','1930','1932'],1],['The Great Depression began in:',['1914','1929','1939','1945'],1],['The Khilafat Movement was led by:',['Ali brothers','Nehru brothers','Tagore brothers','Lal-Bal-Pal'],0],['The image of Germania symbolised:',['France','Germany','Italy','Britain'],1],['The Treaty of Versailles was signed in:',['1918','1919','1920','1921'],1],['Who wrote Hind Swaraj?',['B. R. Ambedkar','Mahatma Gandhi','Jawaharlal Nehru','Rabindranath Tagore'],1],['The Swadeshi movement gained strength after the partition of:',['Punjab','Bengal','Bombay','Madras'],1],['The Balkan region was a source of tension in:',['Asia','Europe','Africa','America'],1],['The Indian National Congress was founded in:',['1857','1885','1905','1919'],1]],
+ Civics:[
+ ['Power sharing is desirable because it:',['Increases conflict','Reduces conflict','Ends elections','Weakens democracy'],1],['Belgium adopted a power-sharing arrangement among:',['Only two communities','Different language groups','Only regions','Only political parties'],1],['The major social division in Sri Lanka was between:',['Dutch and French','Sinhala and Tamil','Hindi and Urdu','Hindu and Sikh'],1],['A federal system has:',['One level only','Two or more levels of government','No constitution','No courts'],1],['The Union List contains subjects of:',['Local importance','National importance','Village councils','Private companies'],1],['Defence is generally included in the:',['State List','Union List','Concurrent List','Residuary local list'],1],['The third tier of government in India is:',['Union','State','Local government','Judiciary'],2],['A coalition government is formed by:',['One judge','Several political parties','Only civil servants','The army'],1],['A pressure group mainly seeks to:',['Capture territory','Influence government policies','Conduct court trials','Replace the constitution'],1],['The system of reserved constituencies helps:',['Exclude minorities','Ensure representation','End voting','Reduce participation'],1],['The constitutional head of India is the:',['Prime Minister','President','Chief Justice','Speaker'],1],['The real executive authority at Union level is exercised by:',['Prime Minister and Council of Ministers','Governor','President alone','Election Commission'],0],['A political party is a group that:',['Contests elections','Only runs businesses','Appoints judges','Controls courts'],0],['Which is a key feature of democracy?',['Hereditary rule','Accountable government','No elections','Military control'],1],['The Election Commission conducts:',['School exams','Elections','Court hearings','Census only'],1],['Decentralisation means:',['Concentrating power','Transferring power to lower levels','Ending local bodies','Removing states'],1],['The Gram Sabha consists of:',['All adult voters in the village','Only elected MPs','Only teachers','Only officials'],0],['Gender division is often rooted in:',['Biological differences alone','Social expectations and roles','Climate','Trade'],1],['Communal politics is based on the idea that:',['Religion is the principal basis of community','All citizens are identical','Language has no role','Regions cannot vote'],0],['The outcome of democracy includes:',['Dignity and freedom','No accountability','No public debate','One-party rule'],0]],
+ Geography:[
+ ['Resource planning is essential for:',['Wasteful use','Sustainable development','Resource depletion','Pollution only'],1],['Black soil is especially suitable for:',['Cotton','Tea','Jute','Coffee'],0],['Alluvial soil is mainly found in:',['Northern plains','Deccan plateau only','Thar desert only','Himalayan peaks'],0],['The Chipko Movement was related to:',['Water conservation','Forest conservation','Mining','Transport'],1],['A multipurpose river project can provide:',['Only fishing','Irrigation and electricity','Only roads','Only minerals'],1],['Which is a non-renewable resource?',['Solar energy','Wind','Coal','Tidal energy'],2],['The largest producer of bauxite in India is traditionally:',['Odisha','Punjab','Haryana','Goa'],0],['Rabi crops are generally sown in:',['Rainy season','Winter','Summer only','Autumn only'],1],['Kharif crops are associated with:',['Monsoon','Winter frost','Spring only','Snowfall'],0],['The main source of irrigation in Punjab is:',['Canals and tube wells','Glaciers only','Tanks only','Springs only'],0],['Which mineral is used in the electrical industry?',['Mica','Limestone','Gypsum','Salt'],0],['Iron ore is a:',['Ferrous mineral','Non-metallic mineral','Fuel mineral','Organic resource'],0],['The Golden Quadrilateral connects:',['Four major metropolitan cities','Four ports only','Four hill stations','Four dams'],0],['The most widely used mode of transport for freight over long distances is:',['Railways','Bullock carts','Pipelines only','Bicycles'],0],['A major conventional source of energy is:',['Coal','Solar','Wind','Tidal'],0],['Rainwater harvesting helps to:',['Increase runoff','Recharge groundwater','Increase erosion','Waste water'],1],['The main cause of land degradation in many areas is:',['Afforestation','Overgrazing','Terracing','Shelter belts'],1],['Which crop requires high temperature and heavy rainfall?',['Rice','Wheat','Gram','Mustard'],0],['The first cement industry in India was established in:',['1914','1857','1947','2001'],0],['Which is a communication service?',['Telecommunication','Mining','Fishing','Farming'],0]],
+ Economics:[
+ ['Development goals are:',['Same for everyone','Different for different people','Only about income','Only about factories'],1],['Per capita income is calculated by:',['Total income × population','Total income ÷ population','Population ÷ total income','Exports minus imports'],1],['The Human Development Report is published by:',['WHO','UNDP','WTO','IMF'],1],['The primary sector is related to:',['Natural resources','Manufacturing','Services','Banking'],0],['Which belongs to the tertiary sector?',['Farming','Mining','Transport','Fishing'],2],['GDP measures the value of:',['All intermediate goods','Final goods and services','Only imports','Only agriculture'],1],['Disguised unemployment is common in:',['Agriculture','IT services','Banking','Air transport'],0],['The organised sector generally provides:',['No job security','Fixed working conditions','No benefits','Unregulated wages'],1],['MNC stands for:',['Multi-National Corporation','Maximum National Council','Modern Network Company','Market National Currency'],0],['Globalisation is supported by:',['Trade barriers only','Improved technology and liberalisation','Closing markets','Ending communication'],1],['A formal source of credit is:',['Moneylender','Bank','Trader','Employer'],1],['The Reserve Bank of India supervises:',['Formal sources of credit','Only farmers','Foreign schools','Local markets only'],0],['Collateral is:',['A loan repayment','An asset used as security','A type of currency','A bank employee'],1],['Self-help groups mainly encourage:',['Small savings and loans','Large imports','Stock speculation','Tax evasion'],0],['The barter system requires:',['Double coincidence of wants','A central bank','Paper currency','Digital wallets'],0],['Money acts as a:',['Medium of exchange','Natural resource','Consumer good only','Tax'],0],['Consumer rights include the right to:',['Be informed','Be misled','Pay hidden charges','Lose choice'],0],['The consumer movement grew due to:',['Unfair trade practices','Perfect markets','No demand','Free goods'],0],['A trade barrier is:',['A restriction on imports','A road bridge','A bank account','A local festival'],0],['Sustainable development considers:',['Only present needs','Future generations too','Only profit','Only exports'],1]],
+ Mathematics:[
+ ['The zero of polynomial x−7 is:',['0','7','−7','1'],1],['The degree of polynomial 5x³+2x−1 is:',['1','2','3','5'],2],['The roots of x²−5x+6=0 are:',['1 and 6','2 and 3','−2 and −3','3 and 4'],1],['The discriminant of ax²+bx+c is:',['b²−4ac','a²−4bc','c²−4ab','b−4ac'],0],['If the discriminant is zero, roots are:',['Real and equal','Real and unequal','Non-real','Always zero'],0],['The common difference of AP 3,7,11,15 is:',['3','4','7','11'],1],['The 10th term of AP 2,5,8,... is:',['26','27','29','32'],2],['Distance between (0,0) and (3,4) is:',['3','4','5','7'],2],['The midpoint of (2,4) and (6,8) is:',['(4,6)','(8,12)','(2,2)','(6,4)'],0],['sin 30° equals:',['0','1/2','√3/2','1'],1],['tan 45° equals:',['0','1','√3','1/√3'],1],['The value of cos 0° is:',['0','1/2','1','−1'],2],['The HCF of 12 and 18 is:',['3','6','9','12'],1],['If two numbers have HCF 12 and LCM 180, their product is:',['2160','1800','1920','2400'],0],['The sum of probabilities of all elementary outcomes is:',['0','1','2','100'],1],['A tangent to a circle is perpendicular to the:',['Radius at point of contact','Diameter everywhere','Chord','Arc'],0],['The area of a circle is:',['2πr','πr²','πd','r²'],1],['The volume of a cylinder is:',['πr²h','2πrh','πrl','4πr²'],0],['The mean of 2,4,6 is:',['3','4','5','6'],1],['The pair of linear equations has a unique solution when lines are:',['Parallel','Coincident','Intersecting','Perpendicular only'],2]]
 };
-
-document.getElementById("quizNext").onclick=()=>{
-  questionIndex++;
-  if(questionIndex>=questions.length){
-    document.getElementById("quizQuestion").textContent="Quiz Completed!";
-    document.getElementById("quizOptions").replaceChildren();
-    document.getElementById("quizStatus").textContent=
-      `Your final score: ${score}/${questions.length}`;
-    document.getElementById("quizNext").disabled=true;
-    return;
-  }
-  showQuestion();
-};
-
-document.getElementById("quizRestart").onclick=()=>{
-  questionIndex=0;
-  score=0;
-  document.getElementById("quizQuestion").textContent="Ready to begin?";
-  document.getElementById("quizOptions").replaceChildren();
-  document.getElementById("quizStatus").textContent="Press Start Quiz to begin.";
-  document.getElementById("quizNext").disabled=true;
-};
-
+let activeSubject='',activeQuestions=[],testIndex=0,testAnswers=[],testSubmitted=false;
+const testSubjects=document.getElementById('testSubjects');
+Object.keys(bank).forEach((name,i)=>{const c=document.createElement('article');c.className='card glass';c.innerHTML=`<div class="card-icon">${['🧬','⚡','🧪','📜','🏛️','🌍','📈','📐'][i]}</div><h3>${name}</h3><p>20 questions · +5 correct · −1 incorrect</p><button class="primary">Start Test</button>`;c.querySelector('button').onclick=()=>startTest(name);testSubjects.appendChild(c)});
+function startTest(subject){activeSubject=subject;activeQuestions=bank[subject];testIndex=0;testAnswers=Array(20).fill(null);testSubmitted=false;document.getElementById('testResult').hidden=true;document.getElementById('testPanel').hidden=false;document.getElementById('testTitle').textContent=subject+' Test';document.getElementById('testSubjectLabel').textContent='CBSE CLASS X · 2026–27';showTestQuestion();}
+function showTestQuestion(){const q=activeQuestions[testIndex];document.getElementById('testProgress').textContent=`Question ${testIndex+1}/20`;document.getElementById('testProgressBar').style.width=((testIndex+1)/20*100)+'%';document.getElementById('testQuestion').textContent=(testIndex+1)+'. '+q[0];document.getElementById('testFeedback').textContent=testAnswers[testIndex]===null?'Choose one answer.':'Your answer is saved.';const box=document.getElementById('testOptions');box.replaceChildren();q[1].forEach((opt,i)=>{const b=document.createElement('button');b.className='test-option'+(testAnswers[testIndex]===i?' chosen':'');b.textContent=String.fromCharCode(65+i)+'. '+opt;b.onclick=()=>{testAnswers[testIndex]=i;showTestQuestion()};box.appendChild(b)});document.getElementById('testPrev').disabled=testIndex===0;document.getElementById('testNext').hidden=testIndex===19;document.getElementById('testSubmit').hidden=testIndex!==19;}
+document.getElementById('testPrev').onclick=()=>{if(testIndex>0){testIndex--;showTestQuestion()}};document.getElementById('testNext').onclick=()=>{if(testIndex<19){testIndex++;showTestQuestion()}};
+document.getElementById('testSubmit').onclick=()=>{let correct=0,wrong=0,blank=0;testAnswers.forEach((a,i)=>{if(a===null)blank++;else if(a===activeQuestions[i][2])correct++;else wrong++});const score=correct*5-wrong;const pct=Math.max(0,Math.round(score));document.getElementById('testPanel').hidden=true;document.getElementById('testResult').hidden=false;document.getElementById('scoreNumber').textContent=score+'/100';document.getElementById('scoreDetails').textContent=`Correct: ${correct} · Incorrect: ${wrong} · Unanswered: ${blank} · Maximum: 100`;document.getElementById('percentileText').textContent='Estimated performance percentile: '+Math.min(99,Math.max(1,Math.round(pct)))+'th (indicative only; actual percentile requires results from other students).';};document.getElementById('testHome').onclick=()=>{document.getElementById('testResult').hidden=true;showPage('tests')};
+/* THEMES, PANEL CONTRAST AND TRANSPARENCY */
+const themeList=[['midnight','🌑 Midnight'],['ocean','🌊 Ocean'],['deep-space','🌌 Deep Space'],['arctic','🤍 Arctic'],['golden','💛 Golden'],['neon','💜 Neon'],['forest','🌿 Forest'],['sunset','🌅 Sunset'],['sky','🩵 Sky'],['light','☀️ Light']];
+const themeChoices=document.getElementById('themeChoices');function applyTheme(t){document.body.className=t==='midnight'?'':t;localStorage.setItem('studyx-theme',t);document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('selected',b.dataset.theme===t));document.querySelectorAll('#themeChoices button').forEach(b=>b.classList.toggle('selected',b.dataset.theme===t));}
+themeList.forEach(([key,label])=>{const b=document.createElement('button');b.textContent=label;b.dataset.theme=key;b.onclick=()=>applyTheme(key);themeChoices.appendChild(b)});
+const oldTheme=localStorage.getItem('studyx-theme')||'midnight';applyTheme(oldTheme);document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>applyTheme(b.dataset.theme));
+const transparency=document.getElementById('transparency');const savedAlpha=localStorage.getItem('studyx-transparency')||'75';transparency.value=savedAlpha;function setAlpha(v){const alpha=Number(v)/100;document.documentElement.style.setProperty('--glass-alpha',alpha);document.documentElement.style.setProperty('--glass',`rgba(255,255,255,${alpha*.1})`);document.getElementById('transparencyValue').textContent=v+'%';localStorage.setItem('studyx-transparency',v)}setAlpha(savedAlpha);transparency.oninput=()=>setAlpha(transparency.value);
+/* NOTIFICATIONS */
+document.getElementById('notifyButton').onclick=()=>{document.getElementById('notificationPanel').classList.toggle('open');document.getElementById('notifyDot').style.display='none'};document.addEventListener('click',e=>{if(!e.target.closest('#notifyButton')&&!e.target.closest('#notificationPanel'))document.getElementById('notificationPanel').classList.remove('open')});
+/* FOCUS TIMER */
+let timerSeconds=1500,timerInterval=null,breakMode=false;const timerDisplay=document.getElementById('timerDisplay');function renderTimer(){timerDisplay.textContent=String(Math.floor(timerSeconds/60)).padStart(2,'0')+':'+String(timerSeconds%60).padStart(2,'0')}document.getElementById('timerStart').onclick=()=>{if(timerInterval)return;timerInterval=setInterval(()=>{timerSeconds--;renderTimer();if(timerSeconds<=0){clearInterval(timerInterval);timerInterval=null;alert(breakMode?'Break complete. Ready to focus?':'Focus session complete. Time for a break!')}},1000)};document.getElementById('timerPause').onclick=()=>{clearInterval(timerInterval);timerInterval=null};document.getElementById('timerReset').onclick=()=>{clearInterval(timerInterval);timerInterval=null;timerSeconds=breakMode?300:1500;renderTimer()};document.getElementById('timerSwitch').onclick=()=>{clearInterval(timerInterval);timerInterval=null;breakMode=!breakMode;timerSeconds=breakMode?300:1500;document.getElementById('timerMode').textContent=breakMode?'BREAK SESSION':'FOCUS SESSION';document.getElementById('timerSwitch').textContent=breakMode?'Switch to Focus':'Switch to Break';renderTimer()};renderTimer();
 document.getElementById("year").textContent=new Date().getFullYear();
 
 initialiseSupabase();
