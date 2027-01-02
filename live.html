@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>STUDY_X | Live Classroom</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
+
+<style>
+:root {
+  --bg:#080d1b;
+  --glass:rgba(255,255,255,.075);
+  --border:rgba(255,255,255,.14);
+  --text:#f5f7ff;
+  --muted:#a6b0c7;
+  --accent:#8b9cff;
+  --accent2:#b18cff;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  min-height:100vh;
+  padding:20px;
+  font-family:Inter,Segoe UI,sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(100,110,255,.18),transparent 35%),
+    radial-gradient(circle at 85% 80%,rgba(170,90,255,.12),transparent 35%),
+    var(--bg);
+  color:var(--text);
+}
+
+button,input {font:inherit}
+button {cursor:pointer}
+
+.container {max-width:1150px;margin:auto}
+
+header {
+  padding:20px;
+  border:1px solid var(--border);
+  background:var(--glass);
+  border-radius:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.logo {font-size:24px;font-weight:900}
+.logo span {color:var(--accent)}
+
+.badge {
+  background:rgba(255,60,80,.15);
+  color:#ff6478;
+  padding:8px 13px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.card {
+  border:1px solid var(--border);
+  background:var(--glass);
+  border-radius:22px;
+  padding:22px;
+  margin-bottom:20px;
+}
+
+h1 {font-size:32px;margin-bottom:10px}
+h2 {font-size:21px;margin-bottom:15px}
+p {color:var(--muted);line-height:1.6}
+
+input {
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  background:rgba(0,0,0,.2);
+  color:white;
+  border-radius:12px;
+  margin:10px 0;
+}
+
+button {
+  border:0;
+  border-radius:12px;
+  padding:12px 17px;
+  font-weight:750;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:white;
+}
+
+button.secondary {
+  background:rgba(255,255,255,.09);
+  border:1px solid var(--border);
+}
+
+button.danger {background:#d83b52}
+button:disabled {opacity:.5;cursor:not-allowed}
+
+.controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:15px;
+}
+
+.video-area {
+  width:100%;
+  min-height:350px;
+  background:#030712;
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+#classVideo {
+  width:100%;
+  max-height:70vh;
+  object-fit:contain;
+  display:none;
+  background:#030712;
+}
+
+.placeholder {
+  text-align:center;
+  padding:30px;
+}
+
+.placeholder h2 {font-size:25px}
+
+.status {
+  margin-top:12px;
+  padding:12px;
+  background:rgba(255,255,255,.05);
+  border-radius:12px;
+  color:var(--muted);
+}
+
+#chatMessages {
+  height:200px;
+  overflow-y:auto;
+  background:rgba(0,0,0,.18);
+  border-radius:12px;
+  padding:12px;
+  margin-bottom:12px;
+}
+
+.message {
+  padding:8px;
+  border-bottom:1px solid var(--border);
+  overflow-wrap:anywhere;
+}
+
+.message strong {color:var(--accent)}
+
+.chat-input {
+  display:flex;
+  gap:8px;
+}
+
+.chat-input input {margin:0}
+
+.hidden {display:none!important}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:20px;
+  font-size:13px;
+}
+
+@media(max-width:600px) {
+  body {padding:10px}
+  header {padding:15px}
+  h1 {font-size:25px}
+  .video-area {min-height:230px}
+  .chat-input {flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">STUDY<span>_X</span></div>
+  <div class="badge" id="liveBadge">● CLASS OFFLINE</div>
+</header>
+
+<section class="card">
+  <h1>Live Classroom</h1>
+  <p>Join your teacher's live lesson and watch screen presentations.</p>
+  <div class="status" id="status">Checking your login...</div>
+</section>
+
+<section class="card" id="loginCard">
+  <h2>Student / Teacher Login</h2>
+  <p>Sign in with your existing STUDY_X account.</p>
+
+  <input id="email" type="email" placeholder="Email address">
+  <input id="password" type="password" placeholder="Password">
+
+  <div class="controls">
+    <button onclick="login()">Sign In</button>
+  </div>
+</section>
+
+<section class="card hidden" id="classCard">
+
+  <h2 id="roleHeading">Classroom</h2>
+
+  <div class="video-area">
+    <video id="classVideo" autoplay playsinline controls></video>
+
+    <div class="placeholder" id="placeholder">
+      <h2>🎓 STUDY_X</h2>
+      <p>Your classroom screen will appear here.</p>
+    </div>
+  </div>
+
+  <div class="controls" id="teacherControls">
+    <button id="startButton" onclick="startClass()">
+      🔴 START LIVE CLASS
+    </button>
+
+    <button class="secondary" id="screenButton"
+      onclick="toggleScreen()" disabled>
+      🖥️ Share Screen
+    </button>
+
+    <button class="secondary" id="micButton"
+      onclick="toggleMic()" disabled>
+      🎙️ Microphone
+    </button>
+
+    <button class="danger" id="endButton"
+      onclick="endClass()" disabled>
+      End Class
+    </button>
+  </div>
+
+  <div class="status" id="roomStatus">
+    Not connected to classroom.
+  </div>
+</section>
+
+<section class="card hidden" id="chatCard">
+  <h2>💬 Classroom Chat</h2>
+  <div id="chatMessages"></div>
+
+  <div class="chat-input">
+    <input id="chatInput" maxlength="500"
+      placeholder="Ask your teacher a question...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</section>
+
+<section class="card">
+  <button class="secondary" onclick="logout()">Sign Out</button>
+  <button class="secondary" onclick="location.href='index.html'">
+    Back to STUDY_X
+  </button>
+</section>
+
+<footer>STUDY_X | Learn. Practise. Grow.</footer>
+
+</div>
+
+<script>
+const SUPABASE_URL =
+"https://qcujscovpxdundkenwej.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_M9W9eNYTcsT7lmL_IFiidA_fh1IIMMr";
+
+const TOKEN_FUNCTION =
+SUPABASE_URL + "/functions/v1/livekit-token";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const ROOM_NAME = "studyx-live-class";
+
+let room = null;
+let currentUser = null;
+let isTeacher = false;
+let screenOn = false;
+let micOn = false;
+
+const $ = id => document.getElementById(id);
+
+function status(message) {
+  $("status").textContent = message;
+}
+
+function roomStatus(message) {
+  $("roomStatus").textContent = message;
+}
+
+async function login() {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if (!email || !password) {
+    status("Enter your email and password.");
+    return;
+  }
+
+  status("Signing in...");
+
+  const {data,error} =
+    await db.auth.signInWithPassword({email,password});
+
+  if (error) {
+    status(error.message);
+    return;
+  }
+
+  currentUser = data.user;
+  await initialise();
+}
+
+async function initialise() {
+  const {data,error} = await db.auth.getSession();
+
+  if (error || !data.session) {
+    $("loginCard").classList.remove("hidden");
+    $("classCard").classList.add("hidden");
+    $("chatCard").classList.add("hidden");
+    status("Please sign in using your STUDY_X account.");
+    return;
+  }
+
+  currentUser = data.session.user;
+
+  $("loginCard").classList.add("hidden");
+  $("classCard").classList.remove("hidden");
+  $("chatCard").classList.remove("hidden");
+
+  status("Signed in as " + currentUser.email);
+  roomStatus("Ready to connect.");
+
+  $("teacherControls").classList.add("hidden");
+
+  try {
+    await connectRoom();
+  } catch (error) {
+    roomStatus(error.message || "Connection failed.");
+  }
+}
+
+async function connectRoom() {
+  const {data:{session}} = await db.auth.getSession();
+
+  if (!session) throw new Error("Please sign in again.");
+
+  roomStatus("Requesting classroom access...");
+
+  const response = await fetch(TOKEN_FUNCTION,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "Authorization":"Bearer " + session.access_token,
+      "apikey":SUPABASE_KEY
+    },
+    body:JSON.stringify({})
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error || "Token request failed.");
+  }
+
+  isTeacher = result.role === "teacher";
+
+  room = new LivekitClient.Room({
+    adaptiveStream:true,
+    dynacast:true
+  });
+
+  room.on(
+    LivekitClient.RoomEvent.TrackSubscribed,
+    (track,publication,participant) => {
+      if (track.kind === "video") {
+        showVideo(track);
+        roomStatus("Live screen received from " + participant.identity);
+      }
+    }
+  );
+
+  room.on(
+    LivekitClient.RoomEvent.TrackUnsubscribed,
+    track => {
+      track.detach();
+      $("classVideo").style.display = "none";
+      $("placeholder").classList.remove("hidden");
+    }
+  );
+
+  room.on(
+    LivekitClient.RoomEvent.ParticipantConnected,
+    participant => {
+      addMessage("SYSTEM",participant.identity + " joined the classroom.");
+    }
+  );
+
+  room.on(
+    LivekitClient.RoomEvent.ParticipantDisconnected,
+    participant => {
+      addMessage("SYSTEM",participant.identity + " left the classroom.");
+    }
+  );
+
+  room.on(
+    LivekitClient.RoomEvent.DataReceived,
+    payload => {
+      try {
+        const data = JSON.parse(new TextDecoder().decode(payload));
+        if (data.type === "chat") {
+          addMessage(data.name,data.message);
+        }
+      } catch (_) {}
+    }
+  );
+
+  room.on(
+    LivekitClient.RoomEvent.Disconnected,
+    () => {
+      roomStatus("Disconnected from classroom.");
+      $("liveBadge").textContent = "● CLASS OFFLINE";
+      $("liveBadge").style.color = "#ff6478";
+    }
+  );
+
+  await room.connect(result.serverUrl,result.token);
+
+  $("liveBadge").textContent = "● CONNECTED";
+  $("liveBadge").style.color = "#60d69b";
+
+  roomStatus("Connected to STUDY_X classroom.");
+
+  if (isTeacher) {
+    $("roleHeading").textContent = "Teacher Control Room";
+    $("teacherControls").classList.remove("hidden");
+  } else {
+    $("roleHeading").textContent = "Student Classroom";
+  }
+
+  $("startButton").disabled = false;
+}
+
+function showVideo(track) {
+  const video = $("classVideo");
+
+  track.attach(video);
+
+  video.style.display = "block";
+  $("placeholder").classList.add("hidden");
+}
+
+async function startClass() {
+  if (!isTeacher || !room) return;
+
+  try {
+    await room.localParticipant.setMicrophoneEnabled(true);
+    micOn = true;
+
+    await room.localParticipant.setScreenShareEnabled(true);
+
+    screenOn = true;
+
+    $("screenButton").textContent = "Stop Sharing";
+    $("micButton").textContent = "🎙️ Microphone ON";
+    $("screenButton").disabled = false;
+    $("micButton").disabled = false;
+    $("endButton").disabled = false;
+
+    $("startButton").disabled = true;
+
+    $("liveBadge").textContent = "● LIVE NOW";
+    $("liveBadge").style.color = "#ff6478";
+
+    roomStatus("Your live class is running.");
+
+  } catch (error) {
+    roomStatus("Unable to start sharing: " + error.message);
+  }
+}
+
+async function toggleScreen() {
+  if (!room) return;
+
+  try {
+    await room.localParticipant.setScreenShareEnabled(!screenOn);
+    screenOn = !screenOn;
+
+    $("screenButton").textContent =
+      screenOn ? "Stop Sharing" : "🖥️ Share Screen";
+
+    if (!screenOn) {
+      roomStatus("Screen sharing stopped.");
+    }
+  } catch (error) {
+    roomStatus(error.message);
+  }
+}
+
+async function toggleMic() {
+  if (!room) return;
+
+  try {
+    await room.localParticipant.setMicrophoneEnabled(!micOn);
+    micOn = !micOn;
+
+    $("micButton").textContent =
+      micOn ? "🎙️ Microphone ON" : "🎙️ Microphone OFF";
+  } catch (error) {
+    roomStatus(error.message);
+  }
+}
+
+async function endClass() {
+  if (!room || !isTeacher) return;
+
+  try {
+    await room.localParticipant.setScreenShareEnabled(false);
+    await room.localParticipant.setMicrophoneEnabled(false);
+  } catch (_) {}
+
+  await room.disconnect();
+
+  room = null;
+  screenOn = false;
+  micOn = false;
+
+  $("startButton").disabled = false;
+  $("screenButton").disabled = true;
+  $("micButton").disabled = true;
+  $("endButton").disabled = true;
+
+  $("liveBadge").textContent = "● CLASS ENDED";
+  roomStatus("You ended the live class.");
+}
+
+function addMessage(name,message) {
+  const div = document.createElement("div");
+  div.className = "message";
+
+  const strong = document.createElement("strong");
+  strong.textContent = name + ": ";
+
+  const span = document.createElement("span");
+  span.textContent = message;
+
+  div.append(strong,span);
+  $("chatMessages").appendChild(div);
+  $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
+}
+
+async function sendMessage() {
+  if (!room || !room.localParticipant) {
+    roomStatus("Connect to the classroom first.");
+    return;
+  }
+
+  const input = $("chatInput");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  const payload = new TextEncoder().encode(
+    JSON.stringify({
+      type:"chat",
+      name:String(currentUser.user_metadata?.display_name ||
+        currentUser.email.split("@")[0]).slice(0,60),
+      message:message.slice(0,500)
+    })
+  );
+
+  try {
+    await room.localParticipant.publishData(payload,{
+      reliable:true
+    });
+
+    addMessage("You",message);
+    input.value = "";
+  } catch (error) {
+    roomStatus("Message could not be sent.");
+  }
+}
+
+async function logout() {
+  if (room) {
+    await room.disconnect();
+    room = null;
+  }
+
+  await db.auth.signOut();
+  location.reload();
+}
+
+initialise();
+</script>
+
+</body>
+</html>
